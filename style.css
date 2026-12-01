@@ -1408,13 +1408,41 @@ footer {
 
 .resume-download-btn:hover { opacity: 0.85; }
 
-.resume-download-btn svg {
-  flex-shrink: 0;
-  transition: transform 0.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+/* Download icon animation — arrow bounces into tray */
+@keyframes dl-bounce {
+  0%   { transform: translateY(0); }
+  30%  { transform: translateY(3px); }
+  55%  { transform: translateY(-2px); }
+  75%  { transform: translateY(2px); }
+  90%  { transform: translateY(-1px); }
+  100% { transform: translateY(0); }
 }
 
-.resume-download-btn:hover svg {
-  transform: translateX(3px);
+@keyframes dl-tray-pulse {
+  0%   { stroke-dashoffset: 12; opacity: 0.5; }
+  40%  { stroke-dashoffset: 0;  opacity: 1; }
+  100% { stroke-dashoffset: 0;  opacity: 1; }
+}
+
+.resume-download-btn svg {
+  flex-shrink: 0;
+}
+
+.resume-download-btn .dl-arrow {
+  transition: none;
+}
+
+.resume-download-btn .dl-tray {
+  stroke-dasharray: 12;
+  stroke-dashoffset: 0;
+}
+
+.resume-download-btn:hover .dl-arrow {
+  animation: dl-bounce 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+
+.resume-download-btn:hover .dl-tray {
+  animation: dl-tray-pulse 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
 }
 
 @media (max-width: 640px) {
