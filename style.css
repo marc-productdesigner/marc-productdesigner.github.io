@@ -662,6 +662,24 @@ aside {
   max-width: 900px;
 }
 
+/* Testimonial phrase highlights */
+.t-hl {
+  background: rgba(59, 110, 240, 0.12);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+@media (prefers-color-scheme: dark) {
+  .t-hl {
+    background: rgba(120, 160, 255, 0.22);
+  }
+}
+[data-theme="dark"] .t-hl {
+  background: rgba(120, 160, 255, 0.22);
+}
+[data-theme="light"] .t-hl {
+  background: rgba(59, 110, 240, 0.12);
+}
+
 .testimonial-author {
   display: flex;
   align-items: center;
@@ -1833,3 +1851,51 @@ a[href]:not(.nav-links a):not(.nav-logo):not(.footer-links a):not(.hero-learn-mo
 a[href]:not(.nav-links a):not(.nav-logo):not(.footer-links a):not(.hero-learn-more):not(.view-project):not(.project-link):not(.about-links a):not(.resume-download-btn):not(.filter-btn):not(.btn):not(.case-nav a):not(.photo-subnav a):not(.mobile-menu a):hover {
   color: var(--blue);
 }
+
+/* Wyndham case study — competitor cards & stat card (dark mode safe) */
+.comp-card {
+  background: var(--card, #f4f4f0);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text, inherit);
+}
+.result-stat-card {
+  background: var(--card, #f4f4f0);
+  border-radius: 12px;
+  padding: 40px;
+  margin: 32px 0;
+  text-align: center;
+  color: var(--text, inherit);
+}
+@media (prefers-color-scheme: dark) {
+  .comp-card, .result-stat-card {
+    background: #1e1e1e;
+    color: var(--foreground, #e8e3d9);
+  }
+}
+[data-theme="dark"] .comp-card,
+[data-theme="dark"] .result-stat-card {
+  background: #1e1e1e;
+  color: var(--foreground, #e8e3d9);
+}
+[data-theme="light"] .comp-card,
+[data-theme="light"] .result-stat-card {
+  background: #f4f4f0;
+  color: inherit;
+}
+/* Case study info cards (bmchat, etc.) — dark mode safe */
+.case-info-card {
+  background: #f4f4f0;
+  border-radius: 12px;
+  padding: 24px;
+  color: inherit;
+}
+@media (prefers-color-scheme: dark) {
+  .case-info-card { background: #1e1e1e; }
+}
+[data-theme="dark"] .case-info-card { background: #1e1e1e; }
+[data-theme="light"] .case-info-card { background: #f4f4f0; }
+
