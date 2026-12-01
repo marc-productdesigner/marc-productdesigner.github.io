@@ -312,12 +312,12 @@ body.dark .hero h1 .highlight:nth-child(4) {
 .case-study {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 60px 40px 80px;
+  padding: 80px 40px 120px;
 }
 
 .case-hero {
   max-width: var(--content-width);
-  margin-bottom: 40px;
+  margin-bottom: 56px;
 }
 
 .project-tag {
@@ -326,29 +326,29 @@ body.dark .hero h1 .highlight:nth-child(4) {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gray);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .case-hero h1 {
   font-family: 'DM Serif Display', serif;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
   font-weight: 400;
-  line-height: 1.2;
-  margin-bottom: 20px;
+  line-height: 1.18;
+  margin-bottom: 24px;
   color: var(--black);
 }
 
 .case-hero p {
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   color: var(--gray);
-  line-height: 1.7;
+  line-height: 1.85;
   max-width: 600px;
 }
 
 .case-cover {
   width: 100%;
   border-radius: 12px;
-  margin-bottom: 60px;
+  margin-bottom: 80px;
 }
 
 .case-body {
@@ -359,24 +359,43 @@ body.dark .hero h1 .highlight:nth-child(4) {
 
 .case-content h2 {
   font-family: 'DM Serif Display', serif;
-  font-size: 1.6rem;
+  font-size: 1.85rem;
   font-weight: 400;
-  margin: 48px 0 16px;
+  margin: 96px 0 24px;
   color: var(--black);
 }
 
 .case-content h2:first-child { margin-top: 0; }
 
+.case-content h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 52px 0 16px;
+  color: var(--black);
+}
+
 .case-content p {
-  margin-bottom: 16px;
-  line-height: 1.75;
+  margin-bottom: 20px;
+  line-height: 1.9;
   font-size: 1rem;
+}
+
+.case-content ul,
+.case-content ol {
+  margin-bottom: 20px;
+  padding-left: 20px;
+}
+
+.case-content ul li,
+.case-content ol li {
+  line-height: 1.9;
+  margin-bottom: 6px;
 }
 
 .case-content img {
   width: 100%;
   border-radius: 8px;
-  margin: 24px 0;
+  margin: 48px 0;
 }
 
 .project-link {
@@ -399,7 +418,7 @@ aside {
   position: static;
   display: flex;
   flex-wrap: wrap;
-  gap: 20px 36px;
+  gap: 20px 40px;
   background: var(--white);
   border-radius: 12px;
   padding: 20px 24px;
@@ -407,17 +426,22 @@ aside {
   margin-bottom: 48px;
 }
 
-/* Each dt starts a new visual group; dd follows inline */
+/* Each meta-group is one label + its values, stacked as a column */
+.meta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 100px;
+}
+
 .case-sidebar dt {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gray);
-  /* Force dt to take its own row within the group */
-  flex-basis: 100%;
   margin: 0;
-  /* But we want dt+dds to group as a column — use a wrapper approach via float trick */
+  line-height: 1.4;
 }
 
 .case-sidebar dd {
@@ -426,39 +450,13 @@ aside {
   line-height: 1.5;
 }
 
-/* Group each label+values as a flex column using CSS magic:
-   dt gets display:contents so its following dd elements sit in the flex flow.
-   We rely on the dt having a break before it via clear or margin on the aside flex container.
-   Cleanest: wrap each group. Since HTML has no wrapper, use column-count on the dl. */
-.case-sidebar {
-  columns: auto;
-  display: block;
-  column-gap: 36px;
-}
-
-.case-sidebar dt {
-  break-before: column;
-  display: block;
-  padding-top: 0;
-}
-
-.case-sidebar dt:first-child {
-  break-before: avoid;
-}
-
-.case-sidebar dd {
-  display: block;
-  break-before: avoid;
-  break-inside: avoid;
-}
-
 /* Case nav */
 .case-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 80px;
-  padding-top: 40px;
+  margin-top: 120px;
+  padding-top: 48px;
   border-top: 1px solid var(--light-gray);
   font-size: 0.875rem;
   font-weight: 500;
@@ -1191,9 +1189,12 @@ footer {
   .about-photo-wrap { order: -1; }
   .about-photo { max-width: 220px; }
 
-  .case-study { padding: 40px 24px 60px; }
-  .case-body { grid-template-columns: 1fr; }
-  .case-sidebar { position: static; order: -1; }
+  .case-study { padding: 48px 24px 80px; }
+  .case-content h2 { font-size: 1.55rem; margin: 72px 0 20px; }
+  .case-content h3 { margin: 40px 0 14px; }
+  .case-content img { margin: 36px 0; }
+  .case-sidebar { gap: 16px 24px; }
+  .meta-group { min-width: 80px; }
 
   .logos-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
 
@@ -1460,6 +1461,9 @@ body.dark .logo-card img {
 body.dark .case-sidebar {
   background: #1e1e1c;
   border-color: #2e2e2c;
+}
+body.dark .case-sidebar dd {
+  color: #e0e0e0;
 }
 
 /* Resume download button — invert on dark */
