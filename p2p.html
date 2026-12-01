@@ -237,14 +237,14 @@
           .vbar-chart {
             display: flex;
             align-items: flex-end;
-            gap: 32px;
-            padding-bottom: 32px;
+            gap: 48px;
+            padding-bottom: 40px;
             position: relative;
           }
           .vbar-chart::after {
             content: "";
             position: absolute;
-            bottom: 32px; left: 0; right: 0;
+            bottom: 40px; left: 0; right: 0;
             height: 1px;
             background: rgba(0,0,0,0.1);
           }
@@ -258,8 +258,8 @@
           .vbar-bars {
             display: flex;
             align-items: flex-end;
-            gap: 6px;
-            height: 168px;
+            gap: 10px;
+            height: 180px;
             width: 100%;
             justify-content: center;
           }
@@ -272,28 +272,30 @@
             flex: 1;
           }
           .vbar-pct {
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             font-weight: 700;
             color: #111;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
             opacity: 0;
             transition: opacity 0.3s 0.65s;
+            white-space: nowrap;
           }
           body.dark .vbar-pct { color: #ddd; }
           .vbar-pct.visible { opacity: 1; }
           .vbar-bar {
             width: 100%;
-            max-width: 48px;
-            border-radius: 5px 5px 0 0;
+            max-width: 72px;
+            border-radius: 6px 6px 0 0;
             height: 0;
             transition: height 0.75s cubic-bezier(0.16,1,0.3,1);
-            min-width: 24px;
+            min-width: 40px;
           }
           .vbar-label {
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             color: #888;
             text-align: center;
-            margin-top: 8px;
+            margin-top: 10px;
+            white-space: nowrap;
             line-height: 1.3;
           }
           body.dark .vbar-label { color: #666; }
@@ -345,9 +347,10 @@
           .hbar-fill.visible span { opacity: 1; }
           @media (max-width: 600px) {
             .hbar-label { width: 110px; font-size: 0.7rem; }
-            .vbar-chart { gap: 16px; }
-            .vbar-bar { max-width: 36px; }
-            .vbar-pct { font-size: 0.65rem; }
+            .vbar-chart { gap: 20px; }
+            .vbar-bar { max-width: 52px; min-width: 28px; }
+            .vbar-pct { font-size: 0.68rem; }
+            .vbar-label { font-size: 0.68rem; white-space: normal; }
           }
         </style>
 
