@@ -223,31 +223,29 @@ body.dark .hero h1 .highlight:nth-child(4) {
 .hero-learn-more {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 0.9rem;
   color: var(--black);
   text-decoration: none;
   font-weight: 500;
-  padding: 8px 16px;
-  border-radius: 100px;
+  padding: 10px 20px;
+  border-radius: 60px;
   background: transparent;
-  transition: background 0.22s ease;
+  transition: background 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
-.hero-learn-more::before {
-  content: '\2197';
-  font-size: 1em;
-  display: inline-block;
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-  line-height: 1;
+.hero-learn-more .btn-arrow {
+  transform: rotate(-45deg);
+  transition: transform 0.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+  flex-shrink: 0;
 }
 
 .hero-learn-more:hover {
   background: var(--light-gray);
 }
 
-.hero-learn-more:hover::before {
-  transform: translate(2px, -2px);
+.hero-learn-more:hover .btn-arrow {
+  transform: rotate(0deg);
 }
 
 /* ===== PROJECT LIST ===== */
@@ -321,30 +319,29 @@ body.dark .hero h1 .highlight:nth-child(4) {
 .view-project {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
   color: var(--black);
-  padding: 7px 14px;
-  border-radius: 100px;
+  padding: 10px 20px;
+  border-radius: 60px;
   background: transparent;
-  transition: background 0.22s ease;
+  transition: background 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
-.view-project::before {
-  content: '\2192';
-  display: inline-block;
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-  line-height: 1;
+.view-project .btn-arrow {
+  transform: rotate(-45deg);
+  transition: transform 0.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+  flex-shrink: 0;
 }
 
 .view-project:hover {
   background: var(--light-gray);
 }
 
-.view-project:hover::before {
-  transform: translateX(3px);
+.view-project:hover .btn-arrow {
+  transform: rotate(0deg);
 }
 
 /* ===== CASE STUDY ===== */
@@ -440,29 +437,28 @@ body.dark .hero h1 .highlight:nth-child(4) {
 .project-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-weight: 500;
   border-bottom: none;
   text-decoration: none;
-  padding: 7px 14px;
-  border-radius: 100px;
+  padding: 10px 20px;
+  border-radius: 60px;
   background: transparent;
-  transition: background 0.22s ease;
+  transition: background 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
-.project-link::before {
-  content: '\2197';
-  display: inline-block;
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-  line-height: 1;
+.project-link .btn-arrow {
+  transform: rotate(-45deg);
+  transition: transform 0.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+  flex-shrink: 0;
 }
 
 .project-link:hover {
   background: var(--light-gray);
 }
 
-.project-link:hover::before {
-  transform: translate(2px, -2px);
+.project-link:hover .btn-arrow {
+  transform: rotate(0deg);
 }
 
 /* Project metadata strip — horizontal, full width */
@@ -597,30 +593,29 @@ aside {
 .about-links a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 0.875rem;
   font-weight: 500;
   border-bottom: none;
   text-decoration: none;
-  padding: 8px 16px;
-  border-radius: 100px;
+  padding: 10px 20px;
+  border-radius: 60px;
   background: transparent;
-  transition: background 0.22s ease;
+  transition: background 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
-.about-links a::before {
-  content: '\2192';
-  display: inline-block;
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-  line-height: 1;
+.about-links a .btn-arrow {
+  transform: rotate(-45deg);
+  transition: transform 0.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+  flex-shrink: 0;
 }
 
 .about-links a:hover {
   background: var(--light-gray);
 }
 
-.about-links a:hover::before {
-  transform: translateX(3px);
+.about-links a:hover .btn-arrow {
+  transform: rotate(0deg);
 }
 
 /* Testimonials */
@@ -1403,9 +1398,9 @@ footer {
   font-size: 0.875rem;
   font-weight: 500;
   padding: 12px 24px;
-  border-radius: 100px;
+  border-radius: 60px;
   text-decoration: none;
-  transition: opacity 0.2s, background 0.22s ease;
+  transition: opacity 0.3s cubic-bezier(0.215, 0.61, 0.355, 1), background 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
   letter-spacing: 0.01em;
   white-space: nowrap;
   flex-shrink: 0;
@@ -1415,7 +1410,7 @@ footer {
 
 .resume-download-btn svg {
   flex-shrink: 0;
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.2s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
 .resume-download-btn:hover svg {
