@@ -49,19 +49,19 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px 24px 0; flex-shrink: 0; }
-    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
     .stat-label { font-size: 11px; font-weight: 500; color: var(--fg3); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
     .stat-value { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; line-height: 1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
     .stat-sub { font-size: 11px; color: var(--fg3); }
 
     /* Date filter cards */
     .date-cards-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 12px 24px 0; flex-shrink: 0; }
-    .date-card { background: var(--surface); border: 2px solid var(--border); border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: border-color .15s, background .15s; user-select: none; }
+    .date-card { background: var(--surface); border: 2px solid var(--border); border-radius: 10px; padding: 10px 14px; cursor: pointer; transition: border-color .15s, background .15s; user-select: none; }
     .date-card:hover { border-color: var(--accent); background: var(--accent-light); }
     .date-card.active { border-color: var(--accent); background: var(--accent-light); }
-    .date-card-label { font-size: 11px; font-weight: 600; color: var(--fg3); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+    .date-card-label { font-size: 11px; font-weight: 600; color: var(--fg3); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
     .date-card.active .date-card-label { color: var(--accent); }
-    .date-card-value { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: var(--fg); font-variant-numeric: tabular-nums; }
+    .date-card-value { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; line-height: 1; color: var(--fg); font-variant-numeric: tabular-nums; }
     .date-card.active .date-card-value { color: var(--accent); }
     .date-card-sub { font-size: 11px; color: var(--fg3); margin-top: 4px; }
 
@@ -96,6 +96,7 @@
     .scroll-bar { width: 60px; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; flex-shrink: 0; }
     .scroll-fill { height: 100%; background: var(--accent); border-radius: 3px; }
     .scroll-pct { font-size: 12px; color: var(--fg2); min-width: 28px; }
+    .time-cell { white-space: nowrap; }
     .time-cell { color: var(--fg2); font-size: 12px; }
     .empty-state { padding: 60px 20px; text-align: center; color: var(--fg3); display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .empty-state svg { width: 36px; height: 36px; opacity: .3; }
@@ -113,14 +114,21 @@
     @media (max-width: 700px) {
       .stats-row { grid-template-columns: repeat(2,1fr); }
       .date-cards-row { grid-template-columns: repeat(3,1fr); gap: 8px; padding: 10px 16px 0; }
-      .date-card { padding: 10px 12px; }
+      .date-card { padding: 8px 10px; }
       .date-card-value { font-size: 20px; }
       .bottom-row { grid-template-columns: 1fr; }
-      .hide-mobile { display: none; }
+      .hide-mobile { display: table-cell; }
       .header, .main, .stats-row { padding-left: 16px; padding-right: 16px; }
       .table-scroll { overflow-x: auto; overflow-y: auto; -webkit-overflow-scrolling: touch; height: 45vh; }
-      table { min-width: 480px; }
+      table { width: 100%; min-width: 480px; }
       .table-wrap { overflow: hidden; }
+      thead th { padding: 6px 8px; font-size: 9px; letter-spacing: 0; }
+      tbody td { padding: 8px 8px; font-size: 11px; }
+      .page-pill { max-width: 100px; font-size: 10px; padding: 2px 6px; }
+      .scroll-bar { width: 32px; }
+      .scroll-pct { font-size: 10px; min-width: 20px; }
+      .bar-label { min-width: 80px; }
+      .time-cell { font-size: 10px; }
     }
   </style>
 </head>
