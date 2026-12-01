@@ -511,7 +511,7 @@
         <!-- ===== END ANIMATED CHARTS ===== -->
 
         <script>
-        (function() {
+        document.addEventListener('DOMContentLoaded', function() {
           var items = Array.from(document.querySelectorAll('.wg-item'));
           var lb = document.getElementById('wg-lightbox');
           var lbImg = document.getElementById('wg-lb-img');
@@ -547,7 +547,7 @@
             if (e.key === 'ArrowRight') showNext();
             if (e.key === 'ArrowLeft') showPrev();
           });
-        })();
+        });
         </script>
 
         <style>
@@ -724,25 +724,27 @@
         <h3>User Feedback</h3>
         <p>We did another round of user interviews to get feedback. I moderated five 30-minute user interview sessions. The users came from Cars.com consumer panel.</p>
 
-        <img src="images/p2p/Ongoing+user+interview.webp" alt="Ongoing user interviews" />
-
-        <p><strong>What went well:</strong></p>
-        <ul>
-          <li>Users easily figured out where to put their VIN or license plate number to start the listing.</li>
-          <li>Users easily figured out the next button to go from one step to the next.</li>
-          <li>Some users were able to accurately guess what the next step would be.</li>
-          <li>Most of the users are familiar with the information we were asking for.</li>
-          <li>The users found the whole listing flow easy to understand and engage with.</li>
-          <li>Users found the number of steps comfortable and weren't too long.</li>
-        </ul>
-
-        <p><strong>Improvements made or being planned:</strong></p>
-        <ul>
-          <li>Copy on the Sell index page were revised to emphasize the benefits of selling with us including making it clear that listing is free.</li>
-          <li>A/T and M/T are going to be spelled out: "Automatic" and "Manual".</li>
-          <li>Exploring revising the submit screen to directly go to Your Garage.</li>
-          <li>Will be exploring more usability testing on how users get back to their "garage" to complete their listing.</li>
-        </ul>
+        <div class="insight-row">
+          <img src="images/p2p/Ongoing+user+interview.webp" alt="Ongoing user interviews" />
+          <div class="insight-copy">
+            <p><strong>What went well:</strong></p>
+            <ul>
+              <li>Users easily figured out where to put their VIN or license plate number to start the listing.</li>
+              <li>Users easily figured out the next button to go from one step to the next.</li>
+              <li>Some users were able to accurately guess what the next step would be.</li>
+              <li>Most of the users are familiar with the information we were asking for.</li>
+              <li>The users found the whole listing flow easy to understand and engage with.</li>
+              <li>Users found the number of steps comfortable and weren't too long.</li>
+            </ul>
+            <p><strong>Improvements made or being planned:</strong></p>
+            <ul>
+              <li>Copy on the Sell index page were revised to emphasize the benefits of selling with us including making it clear that listing is free.</li>
+              <li>A/T and M/T are going to be spelled out: "Automatic" and "Manual".</li>
+              <li>Exploring revising the submit screen to directly go to Your Garage.</li>
+              <li>Will be exploring more usability testing on how users get back to their "garage" to complete their listing.</li>
+            </ul>
+          </div>
+        </div>
 
         <h2>Product Launch</h2>
         <p><strong>The product was 100% launched on March 31, 2022.</strong></p>

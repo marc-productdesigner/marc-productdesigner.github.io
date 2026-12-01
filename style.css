@@ -352,10 +352,9 @@ body.dark .hero h1 .highlight:nth-child(4) {
 }
 
 .case-body {
-  display: grid;
-  grid-template-columns: 1fr 260px;
-  gap: 60px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
 .case-content h2 {
@@ -390,31 +389,67 @@ body.dark .hero h1 .highlight:nth-child(4) {
 
 .project-link:hover { opacity: 0.6; }
 
-/* Sidebar */
-.case-sidebar {
-  position: sticky;
-  top: 90px;
-  background: var(--white);
-  border-radius: 12px;
-  padding: 28px;
-  font-size: 0.875rem;
+/* Project metadata strip — horizontal, full width */
+aside {
+  order: -1;
+  width: 100%;
 }
 
+.case-sidebar {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 36px;
+  background: var(--white);
+  border-radius: 12px;
+  padding: 20px 24px;
+  font-size: 0.875rem;
+  margin-bottom: 48px;
+}
+
+/* Each dt starts a new visual group; dd follows inline */
 .case-sidebar dt {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gray);
-  margin-top: 20px;
+  /* Force dt to take its own row within the group */
+  flex-basis: 100%;
+  margin: 0;
+  /* But we want dt+dds to group as a column — use a wrapper approach via float trick */
 }
-
-.case-sidebar dt:first-child { margin-top: 0; }
 
 .case-sidebar dd {
   color: var(--black);
-  margin: 4px 0 0;
+  margin: 0;
   line-height: 1.5;
+}
+
+/* Group each label+values as a flex column using CSS magic:
+   dt gets display:contents so its following dd elements sit in the flex flow.
+   We rely on the dt having a break before it via clear or margin on the aside flex container.
+   Cleanest: wrap each group. Since HTML has no wrapper, use column-count on the dl. */
+.case-sidebar {
+  columns: auto;
+  display: block;
+  column-gap: 36px;
+}
+
+.case-sidebar dt {
+  break-before: column;
+  display: block;
+  padding-top: 0;
+}
+
+.case-sidebar dt:first-child {
+  break-before: avoid;
+}
+
+.case-sidebar dd {
+  display: block;
+  break-before: avoid;
+  break-inside: avoid;
 }
 
 /* Case nav */
