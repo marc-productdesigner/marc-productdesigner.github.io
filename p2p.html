@@ -259,18 +259,18 @@
           .vbar-chart {
             display: flex;
             align-items: flex-end;
-            gap: 48px;
-            padding-bottom: 40px;
+            gap: 32px;
+            padding-bottom: 0;
             position: relative;
           }
           .vbar-chart::after {
             content: "";
             position: absolute;
-            bottom: 40px; left: 0; right: 0;
+            bottom: 36px; left: 0; right: 0;
             height: 1px;
-            background: rgba(0,0,0,0.1);
+            background: rgba(0,0,0,0.12);
           }
-          body.dark .vbar-chart::after { background: rgba(255,255,255,0.1); }
+          body.dark .vbar-chart::after { background: rgba(255,255,255,0.12); }
           .vbar-group {
             flex: 1;
             display: flex;
@@ -280,7 +280,7 @@
           .vbar-bars {
             display: flex;
             align-items: flex-end;
-            gap: 10px;
+            gap: 6px;
             height: 180px;
             width: 100%;
             justify-content: center;
@@ -294,29 +294,33 @@
             flex: 1;
           }
           .vbar-pct {
-            font-size: 0.75rem;
+            font-size: 1rem;
             font-weight: 700;
             color: #111;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
             opacity: 0;
             transition: opacity 0.3s 0.65s;
             white-space: nowrap;
           }
-          body.dark .vbar-pct { color: #ddd; }
+          body.dark .vbar-pct { color: #e0e0e0; }
           .vbar-pct.visible { opacity: 1; }
           .vbar-bar {
             width: 100%;
-            max-width: 72px;
+            max-width: 120px;
             border-radius: 6px 6px 0 0;
             height: 0;
             transition: height 0.75s cubic-bezier(0.16,1,0.3,1);
-            min-width: 40px;
+            min-width: 48px;
           }
           .vbar-label {
-            font-size: 0.75rem;
-            color: #888;
+            font-size: 0.72rem;
+            color: #aaa;
             text-align: center;
             margin-top: 10px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             white-space: nowrap;
             line-height: 1.3;
           }
@@ -369,10 +373,10 @@
           .hbar-fill.visible span { opacity: 1; }
           @media (max-width: 600px) {
             .hbar-label { width: 110px; font-size: 0.7rem; }
-            .vbar-chart { gap: 20px; }
-            .vbar-bar { max-width: 52px; min-width: 28px; }
-            .vbar-pct { font-size: 0.68rem; }
-            .vbar-label { font-size: 0.68rem; white-space: normal; }
+            .vbar-chart { gap: 16px; }
+            .vbar-bar { max-width: 72px; min-width: 32px; }
+            .vbar-pct { font-size: 0.8rem; }
+            .vbar-label { font-size: 0.65rem; white-space: normal; height: auto; }
           }
         </style>
 
@@ -506,6 +510,46 @@
         </script>
         <!-- ===== END ANIMATED CHARTS ===== -->
 
+        <script>
+        (function() {
+          var items = Array.from(document.querySelectorAll('.wg-item'));
+          var lb = document.getElementById('wg-lightbox');
+          var lbImg = document.getElementById('wg-lb-img');
+          var lbCap = document.getElementById('wg-lb-caption');
+          var current = 0;
+
+          function openLightbox(idx) {
+            current = idx;
+            var el = items[current];
+            lbImg.src = el.getAttribute('data-src');
+            lbImg.alt = el.getAttribute('data-caption') || '';
+            lbCap.textContent = el.getAttribute('data-caption') || '';
+            lb.classList.add('open');
+            document.body.style.overflow = 'hidden';
+          }
+          function closeLightbox() {
+            lb.classList.remove('open');
+            document.body.style.overflow = '';
+          }
+          function showNext() { openLightbox((current + 1) % items.length); }
+          function showPrev() { openLightbox((current - 1 + items.length) % items.length); }
+
+          items.forEach(function(el, i) {
+            el.addEventListener('click', function() { openLightbox(i); });
+          });
+          document.getElementById('wg-lb-close').addEventListener('click', closeLightbox);
+          document.getElementById('wg-lb-next').addEventListener('click', showNext);
+          document.getElementById('wg-lb-prev').addEventListener('click', showPrev);
+          lb.addEventListener('click', function(e) { if (e.target === lb) closeLightbox(); });
+          document.addEventListener('keydown', function(e) {
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') showNext();
+            if (e.key === 'ArrowLeft') showPrev();
+          });
+        })();
+        </script>
+
         <style>
           .insight-row {
             display: flex;
@@ -559,19 +603,17 @@
           }
           .wg-item img {
             width: 100%;
-            height: 130px;
-            object-fit: cover;
+            height: auto;
             display: block;
           }
           .wg-item figcaption {
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             color: #888;
-            padding: 6px 8px 8px;
+            padding: 7px 10px 10px;
             line-height: 1.3;
           }
           @media (max-width: 600px) {
             .workshop-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-            .wg-item img { height: 90px; }
           }
 
           /* Lightbox */
@@ -579,52 +621,58 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.88);
+            background: rgba(0,0,0,0.92);
             z-index: 9999;
             align-items: center;
             justify-content: center;
-            padding: 20px;
           }
           #wg-lightbox.open { display: flex; }
           #wg-lb-inner {
-            max-width: 90vw;
-            max-height: 90vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
+            width: 100%;
+            padding: 60px 72px 40px;
+            box-sizing: border-box;
           }
           #wg-lb-img {
             max-width: 100%;
-            max-height: 80vh;
+            max-height: calc(100vh - 120px);
             border-radius: 10px;
             object-fit: contain;
+            display: block;
           }
           #wg-lb-caption {
-            color: rgba(255,255,255,0.75);
+            color: rgba(255,255,255,0.65);
             font-size: 0.8rem;
             margin: 0;
             text-align: center;
           }
           #wg-lb-close {
             position: fixed;
-            top: 18px;
-            right: 22px;
-            background: none;
+            top: 16px;
+            right: 20px;
+            background: rgba(255,255,255,0.1);
             border: none;
             color: #fff;
-            font-size: 1.6rem;
+            font-size: 1.3rem;
             cursor: pointer;
             line-height: 1;
-            opacity: 0.8;
-            padding: 4px 8px;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
           }
-          #wg-lb-close:hover { opacity: 1; }
+          #wg-lb-close:hover { background: rgba(255,255,255,0.22); }
           #wg-lb-prev, #wg-lb-next {
             position: fixed;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.1);
             border: none;
             color: #fff;
             font-size: 1.4rem;
@@ -637,8 +685,8 @@
             justify-content: center;
             transition: background 0.15s;
           }
-          #wg-lb-prev { left: 16px; }
-          #wg-lb-next { right: 16px; }
+          #wg-lb-prev { left: 14px; }
+          #wg-lb-next { right: 14px; }
           #wg-lb-prev:hover, #wg-lb-next:hover { background: rgba(255,255,255,0.25); }
         </style>
 
