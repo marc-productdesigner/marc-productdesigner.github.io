@@ -1807,3 +1807,19 @@ body.dark .about-links a:hover,
 body.dark .project-link:hover {
   background: var(--light-gray);
 }
+/* ===== TYPED.JS CURSOR ===== */
+.typed-name {
+  color: var(--black);
+}
+.typed-cursor {
+  color: var(--gray);
+  font-weight: 300;
+  opacity: 1;
+  animation: typed-blink 0.75s step-end infinite;
+}
+@keyframes typed-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+body.dark .typed-name { color: var(--black); }
+body.dark .typed-cursor { color: var(--gray); }

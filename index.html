@@ -68,7 +68,7 @@
   <script src="nav.js"></script>
 
   <section class="hero">
-    <p class="hero-greeting">Hello, I'm Marc –</p>
+    <p class="hero-greeting">Hello, I'm <span class="typed-name"></span></p>
     <h1 class="hero-h1">I'm a product designer who is passionate about solving digital dilemmas through <span class="highlight">research</span>, <span class="highlight">user data</span>, <span class="highlight">iterative design</span>, and <span class="highlight" style="white-space: nowrap;">AI&#8209;assisted workflows</span>.</h1>
     <a href="about.html" class="hero-learn-more"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>Learn more</a>
   </section>
@@ -172,6 +172,21 @@
         e.stopPropagation();
         window.open(el.getAttribute('data-href'), '_blank');
       });
+    });
+  </script>
+
+  <!-- Typed.js typing animation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.10/typed.min.js"></script>
+  <script>
+    new Typed('.typed-name', {
+      strings: ['Marc –', 'a product designer –', 'based in New Jersey –'],
+      typeSpeed: 70,
+      backSpeed: 50,
+      backDelay: 2000,
+      startDelay: 600,
+      loop: true,
+      showCursor: true,
+      cursorChar: '|',
     });
   </script>
 </body>
