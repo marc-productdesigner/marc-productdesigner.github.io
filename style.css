@@ -18,7 +18,7 @@ body {
   font-family: 'DM Sans', sans-serif;
   background: var(--bg);
   color: var(--black);
-  line-height: 1.6;
+  line-height: 1.9;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -372,6 +372,10 @@ body.dark .hero h1 .highlight:nth-child(4) {
   font-weight: 600;
   margin: 52px 0 16px;
   color: var(--black);
+}
+
+.case-content h2 + h3 {
+  margin-top: 20px;
 }
 
 .case-content p {
