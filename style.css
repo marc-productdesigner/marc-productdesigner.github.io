@@ -8,6 +8,7 @@
   --bg: #f9f9f7;
   --white: #ffffff;
   --accent: #e2e2de;
+  --blue: #3b6ef0;
   --max-width: 1100px;
   --content-width: 720px;
 }
@@ -73,8 +74,8 @@ nav {
 }
 
 .nav-links a:hover {
-  color: var(--black);
-  border-bottom-color: var(--black);
+  color: var(--blue);
+  border-bottom-color: var(--blue);
 }
 
 .nav-links a.active {
@@ -522,7 +523,7 @@ aside {
   transition: color 0.2s;
 }
 
-.case-nav a:hover { color: var(--black); }
+.case-nav a:hover { color: var(--blue); }
 
 /* ===== NAV LOGO IMAGE ===== */
 .nav-logo-img {
@@ -973,6 +974,7 @@ aside {
 }
 
 .photo-subnav a:hover {
+  color: var(--blue);
   color: var(--black);
 }
 
@@ -1234,7 +1236,7 @@ footer {
   transition: color 0.2s;
 }
 
-.footer-links a:hover { color: var(--black); }
+.footer-links a:hover { color: var(--blue); }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
@@ -1823,3 +1825,11 @@ body.dark .project-link:hover {
 }
 body.dark .typed-name { color: var(--black); }
 body.dark .typed-cursor { color: var(--gray); }
+
+/* ===== GLOBAL TEXT LINK HOVER — BLUE ===== */
+a[href]:not(.nav-links a):not(.nav-logo):not(.footer-links a):not(.hero-learn-more):not(.view-project):not(.project-link):not(.about-links a):not(.resume-download-btn):not(.filter-btn):not(.btn):not(.case-nav a):not(.photo-subnav a):not(.mobile-menu a) {
+  transition: color 0.2s;
+}
+a[href]:not(.nav-links a):not(.nav-logo):not(.footer-links a):not(.hero-learn-more):not(.view-project):not(.project-link):not(.about-links a):not(.resume-download-btn):not(.filter-btn):not(.btn):not(.case-nav a):not(.photo-subnav a):not(.mobile-menu a):hover {
+  color: var(--blue);
+}
