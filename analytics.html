@@ -54,7 +54,18 @@
     .stat-value { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; line-height: 1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
     .stat-sub { font-size: 11px; color: var(--fg3); }
 
-    .main { flex: 1; overflow: hidden; display: flex; flex-direction: column; padding: 16px 24px; gap: 12px; min-height: 0; }
+    /* Date filter cards */
+    .date-cards-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 12px 24px 0; flex-shrink: 0; }
+    .date-card { background: var(--surface); border: 2px solid var(--border); border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: border-color .15s, background .15s; user-select: none; }
+    .date-card:hover { border-color: var(--accent); background: var(--accent-light); }
+    .date-card.active { border-color: var(--accent); background: var(--accent-light); }
+    .date-card-label { font-size: 11px; font-weight: 600; color: var(--fg3); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+    .date-card.active .date-card-label { color: var(--accent); }
+    .date-card-value { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: var(--fg); font-variant-numeric: tabular-nums; }
+    .date-card.active .date-card-value { color: var(--accent); }
+    .date-card-sub { font-size: 11px; color: var(--fg3); margin-top: 4px; }
+
+    .main { display: flex; flex-direction: column; padding: 16px 24px; gap: 12px; }
     .filter-bar { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
     .filter-label { font-size: 12px; color: var(--fg3); font-weight: 500; }
     .filter-btn { padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); color: var(--fg2); font-size: 12px; font-weight: 500; cursor: pointer; font-family: 'Inter', sans-serif; transition: all .15s; }
@@ -69,11 +80,11 @@
     .toggle-thumb { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: white; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s; }
     .toggle-switch input:checked ~ .toggle-thumb { transform: translateX(16px); }
 
-    .table-wrap { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
     .table-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
     .table-title { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; }
     .table-count { font-size: 12px; color: var(--fg3); }
-    .table-scroll { overflow-y: auto; flex: 1; min-height: 0; }
+    .table-scroll { overflow-y: auto; height: 50vh; }
     table { width: 100%; border-collapse: collapse; }
     thead th { position: sticky; top: 0; background: var(--surface2); padding: 9px 14px; text-align: left; font-size: 11px; font-weight: 600; color: var(--fg3); text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid var(--border); white-space: nowrap; }
     tbody tr { border-bottom: 1px solid var(--border); transition: background .1s; }
@@ -101,10 +112,13 @@
     .bar-count { font-size: 12px; color: var(--fg3); min-width: 20px; text-align: right; font-variant-numeric: tabular-nums; }
     @media (max-width: 700px) {
       .stats-row { grid-template-columns: repeat(2,1fr); }
+      .date-cards-row { grid-template-columns: repeat(3,1fr); gap: 8px; padding: 10px 16px 0; }
+      .date-card { padding: 10px 12px; }
+      .date-card-value { font-size: 20px; }
       .bottom-row { grid-template-columns: 1fr; }
       .hide-mobile { display: none; }
       .header, .main, .stats-row { padding-left: 16px; padding-right: 16px; }
-      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .table-scroll { overflow-x: auto; overflow-y: auto; -webkit-overflow-scrolling: touch; height: 45vh; }
       table { min-width: 480px; }
       .table-wrap { overflow: hidden; }
     }
@@ -152,6 +166,33 @@
     <div class="stat-card"><div class="stat-label">Unique Sessions</div><div class="stat-value" id="statUnique">—</div><div class="stat-sub">distinct visitors</div></div>
     <div class="stat-card"><div class="stat-label">Avg. Time on Page</div><div class="stat-value" id="statAvgTime">—</div><div class="stat-sub">seconds</div></div>
     <div class="stat-card"><div class="stat-label">Avg. Scroll Depth</div><div class="stat-value" id="statAvgScroll">—</div><div class="stat-sub">percent</div></div>
+  </div>
+
+  <div class="date-cards-row">
+    <div class="date-card active" id="dateCardAll" onclick="setDateFilter('all', this)">
+      <div class="date-card-label">
+        <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2a1 1 0 0 0-1 1v1H2a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-1V3a1 1 0 0 0-2 0v1H5V3a1 1 0 0 0-1-1zm0 5h8v1H4V7z"/></svg>
+        All Time
+      </div>
+      <div class="date-card-value" id="dateCountAll">—</div>
+      <div class="date-card-sub">total views</div>
+    </div>
+    <div class="date-card" id="dateCardToday" onclick="setDateFilter('today', this)">
+      <div class="date-card-label">
+        <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7"/><path fill="white" d="M8 4v4l3 2"/></svg>
+        Today
+      </div>
+      <div class="date-card-value" id="dateCountToday">—</div>
+      <div class="date-card-sub" id="dateSubToday">views today</div>
+    </div>
+    <div class="date-card" id="dateCardYesterday" onclick="setDateFilter('yesterday', this)">
+      <div class="date-card-label">
+        <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 2a5 5 0 1 1 0 10A5 5 0 0 1 8 3zm-.5 2v4.25l3 1.5.5-.87-2.5-1.25V5H7.5z"/></svg>
+        Yesterday
+      </div>
+      <div class="date-card-value" id="dateCountYesterday">—</div>
+      <div class="date-card-sub" id="dateSubYesterday">views yesterday</div>
+    </div>
   </div>
 
   <div class="main">
@@ -215,7 +256,7 @@
   const SUPABASE_URL = 'https://xzprnvdfvzvwuumqythy.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_LdH4UHznTdm6dcs8g6UcTw_Lm1MR23j';
   const PASSWORD = 'demo';
-  let allData = [], currentFilter = 'all', hideMe = true;
+  let allData = [], currentFilter = 'all', currentDateFilter = 'all', hideMe = true;
 
   if (sessionStorage.getItem('analytics_auth') === '1') showDashboard();
 
@@ -246,14 +287,29 @@
     currentFilter = filter;
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    renderTable(allData);
+    refreshAll();
+  }
+
+  function setDateFilter(dateKey, card) {
+    currentDateFilter = dateKey;
+    document.querySelectorAll('.date-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    refreshAll();
+  }
+
+  function refreshAll() {
+    const filtered = getFiltered(allData);
+    renderTable(filtered);
+    updateStats(filtered);
+    renderTopPages(filtered);
+    renderTopLocations(filtered);
   }
 
   function formatTime(ts) {
     const d = new Date(ts), now = new Date();
     const timeStr = d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true}).toLowerCase();
-    const isToday = d.toDateString() === now.toDateString();
-    if (isToday) return timeStr;
+    const sameDay = d.toDateString() === now.toDateString();
+    if (sameDay) return timeStr;
     return d.toLocaleDateString('en-US',{month:'short',day:'numeric'}) + ' ' + timeStr;
   }
 
@@ -276,8 +332,23 @@
     catch { return ref.slice(0,20); }
   }
 
+  function isToday(ts) {
+    const d = new Date(ts), now = new Date();
+    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+  }
+
+  function isYesterday(ts) {
+    const d = new Date(ts), yest = new Date();
+    yest.setDate(yest.getDate() - 1);
+    return d.getFullYear() === yest.getFullYear() && d.getMonth() === yest.getMonth() && d.getDate() === yest.getDate();
+  }
+
   function getFiltered(data) {
     let d = hideMe ? data.filter(r => !(r.city && r.city.toLowerCase().includes('rahway'))) : data;
+    // Date filter
+    if (currentDateFilter === 'today') d = d.filter(r => isToday(r.created_at));
+    else if (currentDateFilter === 'yesterday') d = d.filter(r => isYesterday(r.created_at));
+    // Page filter
     if (currentFilter === 'all') return d;
     if (currentFilter === 'cta_download') return d.filter(r => r.referrer === 'cta_download');
     return d.filter(r => {
@@ -289,21 +360,18 @@
   function toggleMe() {
     hideMe = document.getElementById('hideMeCheck').checked;
     document.getElementById('hideMeLabel').textContent = hideMe ? 'Hiding my visits' : 'Showing my visits';
-    renderTable(allData);
-    updateStats(getFiltered(allData));
-    renderTopPages(getFiltered(allData));
-    renderTopLocations(getFiltered(allData));
+    updateDateCounts(allData);
+    refreshAll();
   }
 
   function renderTable(data) {
-    const filtered = getFiltered(data);
-    document.getElementById('tableCount').textContent = filtered.length + ' visit' + (filtered.length !== 1 ? 's' : '');
+    document.getElementById('tableCount').textContent = data.length + ' visit' + (data.length !== 1 ? 's' : '');
     const tbody = document.getElementById('visitorTable');
-    if (!filtered.length) {
+    if (!data.length) {
       tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><div class="empty-title">No visits yet</div><div class="empty-sub">Visit your site and come back — hits will appear here within seconds.</div></div></td></tr>';
       return;
     }
-    tbody.innerHTML = filtered.map(r => {
+    tbody.innerHTML = data.map(r => {
       const page = shortenPage(r.page);
       const scroll = r.scroll_depth != null ? r.scroll_depth : null;
       const loc = [r.city, r.country].filter(Boolean).join(', ') || '—';
@@ -352,6 +420,20 @@
     document.getElementById('statAvgScroll').textContent = scrolls.length ? Math.round(scrolls.reduce((a,b)=>a+b,0)/scrolls.length) + '%' : '—';
   }
 
+  function updateDateCounts(data) {
+    const base = hideMe ? data.filter(r => !(r.city && r.city.toLowerCase().includes('rahway'))) : data;
+    const todayCount = base.filter(r => isToday(r.created_at)).length;
+    const yesterdayCount = base.filter(r => isYesterday(r.created_at)).length;
+    document.getElementById('dateCountAll').textContent = base.length;
+    document.getElementById('dateCountToday').textContent = todayCount;
+    document.getElementById('dateCountYesterday').textContent = yesterdayCount;
+    // Set date sub labels
+    const now = new Date();
+    document.getElementById('dateSubToday').textContent = now.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const yest = new Date(); yest.setDate(yest.getDate()-1);
+    document.getElementById('dateSubYesterday').textContent = yest.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  }
+
   async function loadData() {
     const btn = document.getElementById('refreshBtn');
     btn.classList.add('spinning'); btn.disabled = true;
@@ -361,11 +443,8 @@
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       allData = await res.json();
-      const filtered = getFiltered(allData);
-      updateStats(filtered);
-      renderTable(allData);
-      renderTopPages(filtered);
-      renderTopLocations(filtered);
+      updateDateCounts(allData);
+      refreshAll();
       document.getElementById('lastUpdated').textContent = 'Last updated ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'});
     } catch(e) {
       document.getElementById('visitorTable').innerHTML = '<tr><td colspan="6"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div class="empty-title">Could not connect</div><div class="empty-sub">' + e.message + '</div></div></td></tr>';

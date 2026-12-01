@@ -138,7 +138,7 @@ nav {
 .hero {
   max-width: 820px;
   margin: 0 auto;
-  padding: 72px 40px 48px;
+  padding: 100px 40px 72px;
   text-align: center;
 }
 
@@ -235,7 +235,7 @@ body.dark .hero h1 .highlight:nth-child(4) {
 .projects-section {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 20px 40px 80px;
+  padding: 20px 40px 120px;
 }
 
 .projects-list {
@@ -288,9 +288,9 @@ body.dark .hero h1 .highlight:nth-child(4) {
 
 .project-row-info p {
   font-size: 0.9rem;
-  line-height: 1.65;
+  line-height: 1.9;
   color: var(--gray);
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .project-link-inline {
@@ -372,10 +372,6 @@ body.dark .hero h1 .highlight:nth-child(4) {
   font-weight: 600;
   margin: 52px 0 16px;
   color: var(--black);
-}
-
-.case-content h2 + h3 {
-  margin-top: 20px;
 }
 
 .case-content p {
@@ -488,7 +484,7 @@ aside {
 .about-section {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 60px 40px 80px;
+  padding: 80px 40px 120px;
 }
 
 .about-grid {
@@ -519,14 +515,14 @@ aside {
   font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 400;
   line-height: 1.2;
-  margin-bottom: 28px;
+  margin-bottom: 36px;
 }
 
 .about-text p {
   font-size: 1rem;
-  line-height: 1.75;
+  line-height: 1.9;
   color: var(--black);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .about-text a {
@@ -558,7 +554,7 @@ aside {
 /* Testimonials */
 .testimonials-section {
   border-top: 1px solid var(--light-gray);
-  padding-top: 60px;
+  padding-top: 80px;
   margin-top: 20px;
 }
 
@@ -637,7 +633,7 @@ aside {
 .resume-section {
   max-width: 860px;
   margin: 0 auto;
-  padding: 60px 40px 100px;
+  padding: 80px 40px 120px;
 }
 
 .resume-section h1 {
@@ -711,9 +707,9 @@ aside {
 
 .resume-job li {
   font-size: 0.9rem;
-  line-height: 1.65;
+  line-height: 1.9;
   color: var(--black);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .resume-skills-grid {
@@ -775,20 +771,20 @@ aside {
 .logos-section {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 60px 40px 80px;
+  padding: 80px 40px 120px;
 }
 
 .logos-section h1 {
   font-family: 'DM Serif Display', serif;
   font-size: clamp(1.8rem, 3vw, 2.4rem);
   font-weight: 400;
-  margin-bottom: 12px;
+  margin-bottom: 20px;
 }
 
 .logos-section .subtitle {
   font-size: 1rem;
   color: var(--gray);
-  margin-bottom: 48px;
+  margin-bottom: 56px;
 }
 
 .logos-grid {
@@ -830,20 +826,20 @@ aside {
 .gallery-section {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 60px 40px 80px;
+  padding: 80px 40px 120px;
 }
 
 .gallery-section h1 {
   font-family: 'DM Serif Display', serif;
   font-size: clamp(1.8rem, 3vw, 2.4rem);
   font-weight: 400;
-  margin-bottom: 12px;
+  margin-bottom: 20px;
 }
 
 .gallery-section .subtitle {
   font-size: 1rem;
   color: var(--gray);
-  margin-bottom: 40px;
+  margin-bottom: 56px;
 }
 
 .photo-grid {
@@ -867,11 +863,11 @@ aside {
 .photo-page {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 60px 40px 80px;
+  padding: 80px 40px 120px;
 }
 
 .photo-hero {
-  margin-bottom: 40px;
+  margin-bottom: 56px;
 }
 
 .photo-hero h1 {
@@ -981,7 +977,7 @@ aside {
 .video-page {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 60px 40px 80px;
+  padding: 80px 40px 120px;
 }
 
 /* Shared video wrapper — always 16:9 */
@@ -1002,7 +998,7 @@ aside {
 
 /* Video block base */
 .video-block {
-  margin-bottom: 80px;
+  margin-bottom: 100px;
 }
 
 /* Title / description header */
@@ -1079,7 +1075,7 @@ aside {
 .video-section {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 60px 40px 80px;
+  padding: 80px 40px 120px;
 }
 
 /* ===== LIGHTBOX ===== */
@@ -1179,8 +1175,8 @@ footer {
   .nav-links { display: none; }
   .nav-toggle { display: flex; }
 
-  .hero { padding: 48px 24px 36px; }
-  .projects-section { padding: 0 24px 60px; }
+  .hero { padding: 64px 24px 48px; }
+  .projects-section { padding: 0 24px 80px; }
 
   .project-row {
     grid-template-columns: 1fr;
@@ -1204,11 +1200,14 @@ footer {
 
   .photo-grid { columns: 2; }
 
+  .about-section { padding: 56px 24px 80px; }
+  .resume-section { padding: 56px 24px 80px; }
+
   .gallery-section,
   .logos-section,
   .video-section,
   .video-page,
-  .photo-page { padding: 40px 24px 60px; }
+  .photo-page { padding: 56px 24px 80px; }
 
   .video-block--split {
     grid-template-columns: 1fr;
@@ -1217,7 +1216,7 @@ footer {
   }
   .video-block--reverse { direction: ltr; }
   .video-pair { grid-template-columns: 1fr; }
-  .video-block { margin-bottom: 48px; }
+  .video-block { margin-bottom: 64px; }
 
   footer { padding: 24px; flex-direction: column; align-items: flex-start; gap: 8px; }
 }
