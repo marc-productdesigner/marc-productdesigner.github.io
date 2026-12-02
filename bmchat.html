@@ -140,13 +140,13 @@
             background: #f4f4f0;
             color: #1a1a1a;
           }
-          [data-theme="dark"] .problem-card {
+          html.dark-init .problem-card {
             background: #2a2a2a;
             border-color: rgba(255,255,255,0.1);
             color: #e8e3d9;
           }
           @media (prefers-color-scheme: dark) {
-            .problem-card:not([data-theme-override]) {
+            html.dark-init .problem-card {
               background: #2a2a2a;
               border-color: rgba(255,255,255,0.1);
               color: #e8e3d9;
