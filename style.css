@@ -670,13 +670,17 @@ aside {
 }
 @media (prefers-color-scheme: dark) {
   .t-hl {
-    background: #7eb8f7;
-    color: #0a1628;
+    background: #1870e5;
+    color: #ffffff;
+    padding: 1px 5px;
+    border-radius: 3px;
   }
 }
 [data-theme="dark"] .t-hl {
-  background: #7eb8f7;
-  color: #0a1628;
+  background: #1870e5;
+  color: #ffffff;
+  padding: 1px 5px;
+  border-radius: 3px;
 }
 [data-theme="light"] .t-hl {
   background: rgba(59, 110, 240, 0.12);
