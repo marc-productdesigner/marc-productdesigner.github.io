@@ -77,6 +77,8 @@
       align-items: center;
       gap: 12px;
       line-height: 1.5;
+      cursor: pointer;
+      user-select: none;
     }
     .confidentiality-banner svg {
       flex-shrink: 0;
@@ -646,7 +648,7 @@
   var banner = document.querySelector('.confidentiality-banner');
   if (!path || !banner) return;
 
-  var DURATION = 550;
+  var DURATION = 1100;
 
   function easeOutBack(t) {
     var c1 = 1.70158, c3 = c1 + 1;
@@ -655,7 +657,7 @@
 
   function playAnim() {
     var start = null;
-    var raiseOffset = -5;
+    var raiseOffset = -8;
     path.style.opacity = '0.35';
     function step(ts) {
       if (!start) start = ts;
