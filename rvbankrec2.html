@@ -82,19 +82,7 @@
       flex-shrink: 0;
       color: #3b6ef0;
     }
-    .confidentiality-banner .lock-shackle {
-      transform-box: fill-box;
-      transform-origin: 50% 100%;
-    }
-    .confidentiality-banner .lock-shackle.replay {
-      animation: shackle-close 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
-    }
-    @keyframes shackle-close {
-      0%   { transform: translateY(-5px); opacity: 0.4; }
-      60%  { transform: translateY(1px); }
-      80%  { transform: translateY(-1px); }
-      100% { transform: translateY(0); opacity: 1; }
-    }
+    
     .dark .confidentiality-banner {
       background: rgba(59, 110, 240, 0.12);
       border-color: rgba(59, 110, 240, 0.3);
@@ -208,13 +196,16 @@
 
     /* ---- Section divider label ---- */
     .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--gray, #aaa);
-      margin-bottom: 12px;
+      font-family: "DM Serif Display", serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--black, #111);
+      margin-bottom: 24px;
+      margin-top: 96px;
     }
+    .section-label:first-of-type { margin-top: 0; }
 
     /* ---- Final designs placeholder ---- */
     .designs-placeholder {
@@ -420,7 +411,7 @@
         <div class="confidentiality-banner">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <g class="lock-shackle"><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g>
+            <path id="lock-shackle-path" d="M7 11V7a5 5 0 0 1 10 0v4"/>
           </svg>
           This project contains proprietary work. The details shared here are limited to what is publicly available. I'm happy to walk you through the full process in a conversation.
         </div>
@@ -648,48 +639,69 @@
     </div>
   </footer>
 
+
 <script>
 (function() {
+  var path = document.getElementById('lock-shackle-path');
   var banner = document.querySelector('.confidentiality-banner');
-  if (!banner) return;
-  var shackle = banner.querySelector('.lock-shackle');
-  if (!shackle) return;
+  if (!path || !banner) return;
 
-  function playAnim() {
-    shackle.classList.remove('replay');
-    void shackle.offsetWidth;
-    shackle.classList.add('replay');
+  var DURATION = 550;
+
+  function easeOutBack(t) {
+    var c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
   }
 
-  // Play on load with a small delay
-  setTimeout(playAnim, 400);
+  function playAnim() {
+    var start = null;
+    var raiseOffset = -5;
+    path.style.opacity = '0.35';
+    function step(ts) {
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / DURATION, 1);
+      var eased = easeOutBack(progress);
+      var offset = raiseOffset * (1 - eased);
+      var y1 = (11 + offset).toFixed(2);
+      var y2 = (7 + offset).toFixed(2);
+      path.setAttribute('d', 'M7 ' + y1 + 'V' + y2 + 'a5 5 0 0 1 10 0v4');
+      path.style.opacity = (0.35 + 0.65 * eased).toFixed(3);
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        path.setAttribute('d', 'M7 11V7a5 5 0 0 1 10 0v4');
+        path.style.opacity = '1';
+      }
+    }
+    requestAnimationFrame(step);
+  }
 
-  // Replay on hover
+  setTimeout(playAnim, 400);
   banner.addEventListener('mouseenter', playAnim);
 })();
 
-  (function() {
-    var fills = document.querySelectorAll(".stat-bar-fill");
-    if (!fills.length) return;
-    var targets = Array.from(fills).map(function(el) { return el.style.width; });
-    fills.forEach(function(el) { el.style.width = "0"; });
-    function animateBars() {
-      var track = fills[0] ? fills[0].closest(".stat-bar-track") : null;
-      if (!track) return;
-      var rect = track.getBoundingClientRect();
-      if (rect.top < window.innerHeight - 40) {
-        fills.forEach(function(el, i) {
-          el.classList.add("animate");
-          el.style.setProperty("width", targets[i], "important");
-        });
-        window.removeEventListener("scroll", animateBars);
-        window.removeEventListener("resize", animateBars);
-      }
+(function() {
+  var fills = document.querySelectorAll(".stat-bar-fill");
+  if (!fills.length) return;
+  var targets = Array.from(fills).map(function(el) { return el.style.width; });
+  fills.forEach(function(el) { el.style.width = "0"; });
+  function animateBars() {
+    var track = fills[0] ? fills[0].closest(".stat-bar-track") : null;
+    if (!track) return;
+    var rect = track.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 40) {
+      fills.forEach(function(el, i) {
+        el.classList.add("animate");
+        el.style.setProperty("width", targets[i], "important");
+      });
+      window.removeEventListener("scroll", animateBars);
+      window.removeEventListener("resize", animateBars);
     }
-    window.addEventListener("scroll", animateBars);
-    window.addEventListener("resize", animateBars);
-    setTimeout(animateBars, 200);
-  })();
+  }
+  window.addEventListener("scroll", animateBars);
+  window.addEventListener("resize", animateBars);
+  setTimeout(animateBars, 200);
+})();
 </script>
 </body>
 </html>
