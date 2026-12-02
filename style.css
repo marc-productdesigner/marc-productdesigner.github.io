@@ -670,13 +670,13 @@ aside {
 }
 @media (prefers-color-scheme: dark) {
   .t-hl {
-    background: rgba(140, 185, 255, 0.65);
-    color: #0a0a1a;
+    background: #3b6ef0;
+    color: #ffffff;
   }
 }
 [data-theme="dark"] .t-hl {
-  background: rgba(140, 185, 255, 0.65);
-  color: #0a0a1a;
+  background: #3b6ef0;
+  color: #ffffff;
 }
 [data-theme="light"] .t-hl {
   background: rgba(59, 110, 240, 0.12);
