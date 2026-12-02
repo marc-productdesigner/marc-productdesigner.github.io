@@ -179,17 +179,38 @@
         <h2>Competitive Analysis</h2>
         <p>I analyzed checkout flows across 10 major booking and travel platforms to benchmark Club Wyndham against industry leaders and identify patterns worth adopting.</p>
 
+        <style>
+          .comp-pill {
+            border-radius: 8px;
+            padding: 14px 16px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            background: #ededea;
+            color: #1a1a1a;
+          }
+          [data-theme="dark"] .comp-pill {
+            background: #2e2e2e;
+            color: #e8e3d9;
+          }
+          @media (prefers-color-scheme: dark) {
+            html:not([data-theme="light"]) .comp-pill {
+              background: #2e2e2e;
+              color: #e8e3d9;
+            }
+          }
+        </style>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:24px 0;">
-          <div class="comp-card">Agoda</div>
-          <div class="comp-card">Airbnb</div>
-          <div class="comp-card">Apple</div>
-          <div class="comp-card">Booking.com</div>
-          <div class="comp-card">Google Shopping</div>
-          <div class="comp-card">Groupon</div>
-          <div class="comp-card">Hotels.com</div>
-          <div class="comp-card">Hotwire</div>
-          <div class="comp-card">Orbitz</div>
-          <div class="comp-card">Southwest</div>
+          <div class="comp-pill">Agoda</div>
+          <div class="comp-pill">Airbnb</div>
+          <div class="comp-pill">Apple</div>
+          <div class="comp-pill">Booking.com</div>
+          <div class="comp-pill">Google Shopping</div>
+          <div class="comp-pill">Groupon</div>
+          <div class="comp-pill">Hotels.com</div>
+          <div class="comp-pill">Hotwire</div>
+          <div class="comp-pill">Orbitz</div>
+          <div class="comp-pill">Southwest</div>
         </div>
 
         <img src="images/wyndham/Research+-+Comparison+Table@2x.webp" alt="Competitive analysis comparison table" />
@@ -229,9 +250,35 @@
         <p style="font-size:12px;color:var(--gray);margin-top:-16px;margin-bottom:24px;text-transform:uppercase;letter-spacing:0.06em;">Mobile Screens Detail</p>
 
         <h2>Results</h2>
-        <div class="result-stat-card">
-          <p style="font-size:clamp(3rem,8vw,5rem);font-family:'DM Serif Display',serif;font-weight:400;line-height:1;margin:0 0 8px;">24%</p>
-          <p style="font-size:1.1rem;color:var(--gray);margin:0;">increase in e-commerce conversion rate</p>
+        <style>
+          .stat-block {
+            border-radius: 12px;
+            padding: 40px;
+            margin: 32px 0;
+            text-align: center;
+            background: #ededea;
+            color: #1a1a1a;
+          }
+          [data-theme="dark"] .stat-block {
+            background: #2e2e2e;
+            color: #e8e3d9;
+          }
+          @media (prefers-color-scheme: dark) {
+            html:not([data-theme="light"]) .stat-block {
+              background: #2e2e2e;
+              color: #e8e3d9;
+            }
+          }
+          .stat-block-sub {
+            font-size: 1.1rem;
+            margin: 0;
+            opacity: 0.65;
+            color: inherit;
+          }
+        </style>
+        <div class="stat-block">
+          <p style="font-size:clamp(3rem,8vw,5rem);font-family:'DM Serif Display',serif;font-weight:400;line-height:1;margin:0 0 8px;color:inherit;">24%</p>
+          <p class="stat-block-sub">increase in e-commerce conversion rate</p>
         </div>
         <ul>
           <li>Mobile users increased.</li>
