@@ -472,7 +472,8 @@ aside {
   position: static;
   display: flex;
   flex-wrap: wrap;
-  gap: 20px 40px;
+  justify-content: space-between;
+  gap: 20px 0;
   background: var(--white);
   border-radius: 12px;
   padding: 20px 24px;
@@ -485,7 +486,6 @@ aside {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  min-width: 100px;
 }
 
 .case-sidebar dt {
