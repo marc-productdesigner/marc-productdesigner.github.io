@@ -1912,3 +1912,14 @@ html.dark-init .case-info-card p[style*="font-weight:600"],
 html.dark-init .case-info-card p[style*="font-weight: 600"] { color: #f0ece4 !important; }
 html:not(.dark-init) .case-info-card { background: #f4f4f0; }
 
+
+/* Dark mode: lighten blue hover so it pops on dark backgrounds */
+html.dark-init a:hover,
+html.dark-init .nav-links a:hover,
+html.dark-init .case-nav a:hover,
+html.dark-init .footer-links a:hover,
+html.dark-init .about-links a:hover,
+html.dark-init .photo-subnav a:hover {
+  color: #7eaaff;
+  border-bottom-color: #7eaaff;
+}
