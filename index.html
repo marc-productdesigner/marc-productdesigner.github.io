@@ -70,7 +70,7 @@
   <script src="nav.js"></script>
 
   <section class="hero">
-    <p class="hero-greeting">Hello, I'm <span class="typed-name"></span></p>
+    <p class="hero-greeting"><span id="hero-greeting-word"></span> I'm <span class="typed-name"></span></p>
     <h1 class="hero-h1">I'm a product designer who is passionate about solving digital dilemmas through <span class="highlight">research</span>, <span class="highlight">user data</span>, <span class="highlight">iterative design</span>, and <span class="highlight" style="white-space: nowrap;">AI&#8209;assisted workflows</span>.</h1>
     <a href="about.html" class="hero-learn-more"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>Learn more</a>
   </section>
@@ -176,6 +176,78 @@
         window.open(el.getAttribute('data-href'), '_blank');
       });
     });
+  </script>
+
+  <!-- Dynamic time-based + locale-aware greeting -->
+  <script>
+    (function() {
+      var hour = new Date().getHours();
+      var lang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+
+      // Time-of-day slot: 0 = morning (5-11), 1 = afternoon (12-16), 2 = evening (17+/0-4)
+      var slot;
+      if (hour >= 5 && hour < 12) {
+        slot = 0;
+      } else if (hour >= 12 && hour < 17) {
+        slot = 1;
+      } else {
+        slot = 2;
+      }
+
+      // Locale map: language prefix -> [morning, afternoon, evening]
+      var greetings = {
+        // Filipino / Tagalog
+        'tl':  ['Magandang Umaga', 'Magandang Tanghali', 'Magandang Gabi'],
+        'fil': ['Magandang Umaga', 'Magandang Tanghali', 'Magandang Gabi'],
+        // Spanish
+        'es':  ['Buenos Dias', 'Buenas Tardes', 'Buenas Noches'],
+        // French
+        'fr':  ['Bonjour', 'Bonjour', 'Bonsoir'],
+        // Portuguese
+        'pt':  ['Bom Dia', 'Boa Tarde', 'Boa Noite'],
+        // Italian
+        'it':  ['Buongiorno', 'Buon Pomeriggio', 'Buonasera'],
+        // German
+        'de':  ['Guten Morgen', 'Guten Tag', 'Guten Abend'],
+        // Japanese
+        'ja':  ['Ohayo', 'Konnichiwa', 'Konbanwa'],
+        // Korean
+        'ko':  ['Annyeong', 'Annyeong', 'Annyeong'],
+        // Chinese (Mandarin)
+        'zh':  ['Zao An', 'Xia Wu Hao', 'Wan An'],
+        // Hindi
+        'hi':  ['Suprabhat', 'Namaskar', 'Shubh Sandhya'],
+        // Arabic
+        'ar':  ['Sabah al-Khayr', 'Masa al-Khayr', 'Masa al-Khayr'],
+        // Indonesian / Malay
+        'id':  ['Selamat Pagi', 'Selamat Siang', 'Selamat Malam'],
+        'ms':  ['Selamat Pagi', 'Selamat Tengah Hari', 'Selamat Malam'],
+        // Vietnamese
+        'vi':  ['Chao Buoi Sang', 'Chao Buoi Chieu', 'Chao Buoi Toi'],
+        // Thai
+        'th':  ['Sawat Di', 'Sawat Di', 'Sawat Di'],
+        // Dutch
+        'nl':  ['Goedemorgen', 'Goedemiddag', 'Goedenavond'],
+        // Swedish / Norwegian / Danish
+        'sv':  ['God Morgon', 'God Eftermiddag', 'God Kvall'],
+        'no':  ['God Morgen', 'God Ettermiddag', 'God Kveld'],
+        'da':  ['God Morgen', 'God Eftermiddag', 'God Aften'],
+        // Polish
+        'pl':  ['Dzien Dobry', 'Dzien Dobry', 'Dobry Wieczor'],
+        // Russian
+        'ru':  ['Dobroe Utro', 'Dobryy Den', 'Dobryy Vecher'],
+        // Default English
+        'en':  ['Good Morning', 'Good Afternoon', 'Good Evening'],
+      };
+
+      // Extract primary language tag (e.g. "tl" from "tl-PH", "es" from "es-MX")
+      var primary = lang.split('-')[0];
+
+      var set = greetings[primary] || greetings['en'];
+      var word = set[slot];
+
+      document.getElementById('hero-greeting-word').textContent = word + '.';
+    })();
   </script>
 
   <!-- Typed.js typing animation -->
