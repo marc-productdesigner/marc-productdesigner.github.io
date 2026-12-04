@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Marc Laurente — Senior Product Designer</title>
-  <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css?v=3" />
   <script>if(localStorage.getItem("darkMode")!=="0")document.documentElement.classList.add("dark-init");</script>
   <script>
 (function() {
@@ -68,13 +70,24 @@
   <script src="nav.js"></script>
 
   <section class="hero">
-    <p class="hero-greeting">Hello, I'm Marc –</p>
+    <p class="hero-greeting"><span id="hero-greeting-word"></span> I'm <span class="typed-name"></span></p>
     <h1 class="hero-h1">I'm a product designer who is passionate about solving digital dilemmas through <span class="highlight">research</span>, <span class="highlight">user data</span>, <span class="highlight">iterative design</span>, and <span class="highlight" style="white-space: nowrap;">AI&#8209;assisted workflows</span>.</h1>
-    <a href="about.html" class="hero-learn-more">Learn more</a>
+    <a href="about.html" class="hero-learn-more"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>Learn more</a>
   </section>
 
   <section class="projects-section">
     <div class="projects-list">
+
+      <a class="project-row" href="/rvbankrec2">
+        <div class="project-row-image">
+          <img src="images/rentvine-recon/cover.png" alt="Rentvine Bank Reconciliation" />
+        </div>
+        <div class="project-row-info">
+          <h3>Redesigning bank reconciliation for property managers</h3>
+          <p>Redesigned the bank reconciliation experience for <span class="project-link-inline company-link" data-href="https://www.rentvine.com">Rentvine</span>, a modern property management platform. The new flow helps property managers match transactions faster, flag exceptions upfront, and close their books with confidence every month.</p>
+          <span class="view-project">View Project<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left:6px;"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
 
       <a href="p2p.html" class="project-row">
         <div class="project-row-image">
@@ -83,7 +96,7 @@
         <div class="project-row-info">
           <h3>Creating the private listing creation flow</h3>
           <p>A product feature that enables private-party sellers to create car listings on <span class="project-link-inline company-link" data-href="https://www.cars.com">Cars.com</span> — a leading digital marketplace and solutions provider for the automotive industry that connects car shoppers with sellers.</p>
-          <span class="view-project">View Project</span>
+          <span class="view-project"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>View Project</span>
         </div>
       </a>
 
@@ -94,21 +107,11 @@
         <div class="project-row-info">
           <h3>Redesigning the checkout funnel</h3>
           <p>I was tasked to create a responsive, aesthetically pleasing, and functional checkout funnel that would result in a better experience for the Club Wyndham members — one of <span class="project-link-inline company-link" data-href="https://www.wyndhamdestinations.com">Wyndham Destinations'</span> premier brands in its portfolio.</p>
-          <span class="view-project">View Project</span>
+          <span class="view-project"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>View Project</span>
         </div>
       </a>
 
-      <div class="project-row project-row--coming-soon">
-        <div class="project-row-image">
-          <img src="images/rentvine-recon/cover.png" alt="Rentvine Bank Reconciliation" />
-        </div>
-        <div class="project-row-info">
-          <h3>Redesigning bank reconciliation for property managers</h3>
-          <p>Redesigned the bank reconciliation experience for <span class="project-link-inline company-link" data-href="https://www.rentvine.com">Rentvine</span>, a modern property management platform. The new flow helps property managers match transactions faster, flag exceptions upfront, and close their books with confidence every month.</p>
-          <span class="view-project view-project--coming-soon">Coming Soon</span>
-        </div>
-      </div>
-
+      
       <div class="project-row project-row--coming-soon">
         <div class="project-row-image">
           <img src="images/rentvine-uxr/cover.png" alt="Rentvine UXR Tool" />
@@ -127,7 +130,7 @@
         <div class="project-row-info">
           <h3>Improving the customer chat experience</h3>
           <p>I was tasked to fix the issues of the customer chat experience of <span class="project-link-inline company-link" data-href="https://www.benjaminmoore.com">Benjamin Moore</span> — an American manufacturer of premium and commercial paints, stains, and other architectural coatings.</p>
-          <span class="view-project">View Project</span>
+          <span class="view-project"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>View Project</span>
         </div>
       </a>
 
@@ -138,7 +141,7 @@
         <div class="project-row-info">
           <h3>Redesigning the sell index page for mobile apps</h3>
           <p>I was tasked to redesign the sell index page for mobile apps (iOS and Android) to introduce the Instant Offer feature as an option for car sellers.</p>
-          <span class="view-project">View Project</span>
+          <span class="view-project"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>View Project</span>
         </div>
       </a>
 
@@ -149,7 +152,7 @@
         <div class="project-row-info">
           <h3>The mobile app that will help you decide what to watch</h3>
           <p>The Whatch app socially connects people with the same passion for watching movies and tv shows.</p>
-          <span class="view-project">View Project</span>
+          <span class="view-project"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>View Project</span>
         </div>
       </a>
 
@@ -172,6 +175,93 @@
         e.stopPropagation();
         window.open(el.getAttribute('data-href'), '_blank');
       });
+    });
+  </script>
+
+  <!-- Dynamic time-based + locale-aware greeting -->
+  <script>
+    (function() {
+      var hour = new Date().getHours();
+      var lang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+
+      // Time-of-day slot: 0 = morning (5-11), 1 = afternoon (12-16), 2 = evening (17+/0-4)
+      var slot;
+      if (hour >= 5 && hour < 12) {
+        slot = 0;
+      } else if (hour >= 12 && hour < 17) {
+        slot = 1;
+      } else {
+        slot = 2;
+      }
+
+      // Locale map: language prefix -> [morning, afternoon, evening]
+      var greetings = {
+        // Filipino / Tagalog
+        'tl':  ['Magandang Umaga', 'Magandang Tanghali', 'Magandang Gabi'],
+        'fil': ['Magandang Umaga', 'Magandang Tanghali', 'Magandang Gabi'],
+        // Spanish
+        'es':  ['Buenos Dias', 'Buenas Tardes', 'Buenas Noches'],
+        // French
+        'fr':  ['Bonjour', 'Bonjour', 'Bonsoir'],
+        // Portuguese
+        'pt':  ['Bom Dia', 'Boa Tarde', 'Boa Noite'],
+        // Italian
+        'it':  ['Buongiorno', 'Buon Pomeriggio', 'Buonasera'],
+        // German
+        'de':  ['Guten Morgen', 'Guten Tag', 'Guten Abend'],
+        // Japanese
+        'ja':  ['Ohayo', 'Konnichiwa', 'Konbanwa'],
+        // Korean
+        'ko':  ['Annyeong', 'Annyeong', 'Annyeong'],
+        // Chinese (Mandarin)
+        'zh':  ['Zao An', 'Xia Wu Hao', 'Wan An'],
+        // Hindi
+        'hi':  ['Suprabhat', 'Namaskar', 'Shubh Sandhya'],
+        // Arabic
+        'ar':  ['Sabah al-Khayr', 'Masa al-Khayr', 'Masa al-Khayr'],
+        // Indonesian / Malay
+        'id':  ['Selamat Pagi', 'Selamat Siang', 'Selamat Malam'],
+        'ms':  ['Selamat Pagi', 'Selamat Tengah Hari', 'Selamat Malam'],
+        // Vietnamese
+        'vi':  ['Chao Buoi Sang', 'Chao Buoi Chieu', 'Chao Buoi Toi'],
+        // Thai
+        'th':  ['Sawat Di', 'Sawat Di', 'Sawat Di'],
+        // Dutch
+        'nl':  ['Goedemorgen', 'Goedemiddag', 'Goedenavond'],
+        // Swedish / Norwegian / Danish
+        'sv':  ['God Morgon', 'God Eftermiddag', 'God Kvall'],
+        'no':  ['God Morgen', 'God Ettermiddag', 'God Kveld'],
+        'da':  ['God Morgen', 'God Eftermiddag', 'God Aften'],
+        // Polish
+        'pl':  ['Dzien Dobry', 'Dzien Dobry', 'Dobry Wieczor'],
+        // Russian
+        'ru':  ['Dobroe Utro', 'Dobryy Den', 'Dobryy Vecher'],
+        // Default English
+        'en':  ['Good Morning', 'Good Afternoon', 'Good Evening'],
+      };
+
+      // Extract primary language tag (e.g. "tl" from "tl-PH", "es" from "es-MX")
+      var primary = lang.split('-')[0];
+
+      var set = greetings[primary] || greetings['en'];
+      var word = set[slot];
+
+      document.getElementById('hero-greeting-word').textContent = word + '.';
+    })();
+  </script>
+
+  <!-- Typed.js typing animation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.10/typed.min.js"></script>
+  <script>
+    new Typed('.typed-name', {
+      strings: ['Marc, a senior product designer', 'based in New Jersey', 'love to eat and currently playing Resident Evil Requiem'],
+      typeSpeed: 70,
+      backSpeed: 50,
+      backDelay: 2000,
+      startDelay: 600,
+      loop: true,
+      showCursor: true,
+      cursorChar: '|',
     });
   </script>
 </body>
