@@ -77,14 +77,23 @@
     /* ---- Problem section: image + text side by side ---- */
     .problem-with-image {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
       align-items: center;
+      margin-top: 4px;
     }
     .problem-with-image img {
       width: 100%;
       border-radius: 16px;
       display: block;
+    }
+    /* Tighten the gap between Problem h2 and the grid below */
+    h2 + .problem-with-image {
+      margin-top: 0;
+    }
+    .case-content h2:has(+ .problem-with-image),
+    h2.problem-heading {
+      margin-bottom: 8px;
     }
     @media (max-width: 600px) {
       .problem-with-image {
@@ -113,7 +122,7 @@
     <div class="case-body">
       <div class="case-content">
 
-        <h2>Problem</h2>
+        <h2 class="problem-heading">Problem</h2>
         <div class="problem-with-image">
           <div>
             <p>The Rentvine design team had no way to run unmoderated user testing. I evaluated vendors on the market and none had the right combination of features for the price. What we were looking for: PMs and stakeholders interacting directly with Figma prototypes, screen and camera recording to capture how users navigate, a way to organize and manage our participant panel, and unlimited seats without per-seat pricing eating the budget.</p>
