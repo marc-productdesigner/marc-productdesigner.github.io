@@ -125,8 +125,10 @@
       line-height: 1.4;
     }
     @media (max-width: 600px) {
-      .meta-row { flex-direction: column; }
-      .meta-cell { border-right: none; border-bottom: 1px solid var(--border, #e8e8e8); }
+      .meta-row { display: grid; grid-template-columns: repeat(2, 1fr); }
+      .meta-cell { border-right: none; border-bottom: 1px solid var(--border, #e8e8e8); flex: none; }
+      .meta-cell:nth-child(odd) { border-right: 1px solid var(--border, #e8e8e8); }
+      .meta-cell:nth-last-child(-n+2):nth-child(odd),
       .meta-cell:last-child { border-bottom: none; }
     }
 

@@ -472,13 +472,12 @@ aside {
 
 .case-sidebar {
   position: static;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 20px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 24px 32px;
   background: var(--white);
   border-radius: 12px;
-  padding: 20px 48px;
+  padding: 24px 48px;
   font-size: 0.875rem;
   margin-bottom: 48px;
 }
@@ -487,8 +486,11 @@ aside {
 .meta-group {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
+  min-width: 0;
 }
+
+
 
 .case-sidebar dt {
   font-size: 10px;
@@ -504,6 +506,8 @@ aside {
   color: var(--black);
   margin: 0;
   line-height: 1.5;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 /* Case nav */
@@ -1285,8 +1289,12 @@ footer {
   .case-content h2 { font-size: 1.55rem; margin: 72px 0 20px; }
   .case-content h3 { margin: 40px 0 14px; }
   .case-content img { margin: 36px 0; }
-  .case-sidebar { gap: 16px 24px; }
-  .meta-group { min-width: 80px; }
+  .case-sidebar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 24px;
+    padding: 20px 24px;
+  }
+  .meta-group { min-width: 0; }
 
   .logos-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
 
