@@ -64,141 +64,6 @@
 })();
   </script>
   <style>
-    /* ---- Metadata row ---- */
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0;
-      border-top: 1px solid var(--border, #e8e8e8);
-      border-bottom: 1px solid var(--border, #e8e8e8);
-      margin-bottom: 56px;
-    }
-    .meta-cell {
-      flex: 1 1 160px;
-      padding: 20px 24px;
-      border-right: 1px solid var(--border, #e8e8e8);
-    }
-    .meta-cell:last-child { border-right: none; }
-    .meta-cell dt {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gray, #999);
-      margin-bottom: 6px;
-    }
-    .meta-cell dd {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--black, #111);
-      margin: 0;
-      line-height: 1.4;
-    }
-    @media (max-width: 600px) {
-      .meta-row { display: grid; grid-template-columns: repeat(2, 1fr); }
-      .meta-cell { border-right: none; border-bottom: 1px solid var(--border, #e8e8e8); flex: none; }
-      .meta-cell:nth-child(odd) { border-right: 1px solid var(--border, #e8e8e8); }
-      .meta-cell:nth-last-child(-n+2):nth-child(odd),
-      .meta-cell:last-child { border-bottom: none; }
-    }
-
-    /* ---- Problem / Opportunity columns ---- */
-    .po-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      margin-top: 40px;
-    }
-    @media (max-width: 680px) { .po-cols { grid-template-columns: 1fr; gap: 40px; } }
-
-    .po-col-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--gray, #aaa);
-      margin: 0 0 12px;
-    }
-    .po-col h3 {
-      font-size: 19px;
-      font-weight: 700;
-      margin: 0 0 14px;
-      color: var(--black, #111);
-      line-height: 1.3;
-    }
-    .po-col p {
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--gray, #666);
-      margin: 0 0 12px;
-    }
-    .po-col p:last-child { margin-bottom: 0; }
-
-    /* ---- Needs list ---- */
-    .needs-list {
-      list-style: none;
-      padding: 0;
-      margin: 16px 0 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .needs-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--gray, #555);
-    }
-    .needs-list li::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gray, #bbb);
-      flex-shrink: 0;
-      margin-top: 7px;
-    }
-
-    /* ---- Section divider between problem/opportunity ---- */
-    @media (min-width: 681px) {
-      .po-cols {
-        border-left: none;
-      }
-      .po-col:first-child {
-        padding-right: 48px;
-        border-right: 1px solid var(--border, #e8e8e8);
-      }
-      .po-col:last-child {
-        padding-left: 0;
-      }
-    }
-
-    /* ---- Coming soon badge ---- */
-    .coming-soon-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--light-gray, #f2f2f0);
-      border-radius: 100px;
-      padding: 10px 20px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--gray, #888);
-      margin-top: 56px;
-      letter-spacing: 0.01em;
-    }
-    .coming-soon-badge .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gray, #bbb);
-    }
-    body.dark .coming-soon-badge {
-      background: rgba(255,255,255,0.07);
-      color: #888;
-    }
   </style>
 </head>
 <body>
@@ -208,7 +73,7 @@
     <div class="case-hero">
       <p class="project-tag">Rentvine · Senior Product Designer · 2025</p>
       <h1>Building an unmoderated user research tool from scratch.</h1>
-      <p>After evaluating 8 vendors on the market, I built a custom unmoderated testing tool for the Rentvine design team. It includes screen and camera recording, prototype click-through, session transcripts, and participant management because no single vendor had the right combination of features at a price that made sense.</p>
+      <p>After evaluating vendors on the market, I built a custom unmoderated testing tool for the Rentvine design team. It includes screen and camera recording, prototype click-through, session transcripts, and participant management because no single vendor had the right combination of features at a price that made sense.</p>
     </div>
 
     <img class="case-cover"
@@ -218,51 +83,11 @@
     <div class="case-body">
       <div class="case-content">
 
-        <dl class="meta-row">
-          <div class="meta-cell">
-            <dt>Company</dt>
-            <dd>Rentvine</dd>
-          </div>
-          <div class="meta-cell">
-            <dt>Role</dt>
-            <dd>Senior Product Designer</dd>
-          </div>
-          <div class="meta-cell">
-            <dt>Timeline</dt>
-            <dd>2025</dd>
-          </div>
-          <div class="meta-cell">
-            <dt>Platform</dt>
-            <dd>Web App</dd>
-          </div>
-          <div class="meta-cell">
-            <dt>Tools</dt>
-            <dd>Figma</dd>
-            <dd>Cursor</dd>
-            <dd>Supabase</dd>
-          </div>
-        </dl>
+        <h2>Problem</h2>
+        <p>The Rentvine design team had no way to run unmoderated user testing. I evaluated vendors on the market and none had the right combination of features for the price. What we were looking for: PMs and stakeholders interacting directly with Figma prototypes, screen and camera recording to capture how users navigate, a way to organize and manage our participant panel, and unlimited seats without per-seat pricing eating the budget.</p>
 
-        <div class="po-cols">
-          <div class="po-col">
-            <p class="po-col-label">Problem</p>
-            <h3>No research tool that fit what we actually needed.</h3>
-            <p>The Rentvine design team had no way to run unmoderated user testing. I evaluated 8 tools on the market and none had the right combination of features for the price.</p>
-            <p>What we were looking for:</p>
-            <ul class="needs-list">
-              <li>PMs and stakeholders interacting directly with Figma prototypes</li>
-              <li>Screen and camera recording to capture how users navigate</li>
-              <li>A way to organize and manage our participant panel</li>
-              <li>Unlimited seats without per-seat pricing eating the budget</li>
-            </ul>
-          </div>
-
-          <div class="po-col">
-            <p class="po-col-label">Opportunity</p>
-            <h3>Build our own, purpose-built for how we work.</h3>
-            <p>Instead of compromising on a vendor that covered 60% of our needs, I built an internal tool from scratch. The goal was a lightweight research platform with screen recording so we could watch users interact with prototypes, unlimited seats so the whole team could participate, and a participant panel we could actually manage and grow over time.</p>
-          </div>
-        </div>
+        <h2>Opportunity</h2>
+        <p>Instead of compromising on a vendor that covered 60% of our needs, I built an internal tool from scratch. The goal was a lightweight research platform with screen recording so we could watch users interact with prototypes, unlimited seats so the whole team could participate, and a participant panel we could actually manage and grow over time.</p>
 
         <div class="coming-soon-badge">
           <span class="dot"></span>
@@ -270,6 +95,32 @@
         </div>
 
       </div>
+
+      <aside>
+        <dl class="case-sidebar">
+          <div class="meta-group">
+            <dt>Company</dt>
+            <dd>Rentvine</dd>
+          </div>
+          <div class="meta-group">
+            <dt>Role</dt>
+            <dd>Senior Product Designer</dd>
+          </div>
+          <div class="meta-group">
+            <dt>Timeline</dt>
+            <dd>November 2025 – October 2026</dd>
+          </div>
+          <div class="meta-group">
+            <dt>Platform</dt>
+            <dd>Web App</dd>
+          </div>
+          <div class="meta-group">
+            <dt>Tools</dt>
+            <dd>Claude</dd>
+            <dd>GitHub</dd>
+          </div>
+        </dl>
+      </aside>
     </div>
   </div>
 
