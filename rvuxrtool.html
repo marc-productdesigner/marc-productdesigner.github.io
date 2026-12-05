@@ -77,10 +77,13 @@
     /* ---- Problem section: image + text side by side ---- */
     .problem-with-image {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: 1fr 1.4fr;
       gap: 40px;
-      align-items: start;
+      align-items: center;
       margin-top: 4px;
+    }
+    .problem-with-image > div {
+      align-self: start;
     }
     .problem-with-image img {
       width: 100%;
