@@ -314,10 +314,11 @@
           background: #eef6fa;
         }
         .comp-table tbody td {
-          padding: 16px 18px;
+          padding: 10px 18px;
           text-align: center;
           border-bottom: 1px solid #e3edf2;
           vertical-align: middle;
+          height: 56px;
         }
         .comp-table tbody td:first-child {
           text-align: left;
@@ -335,38 +336,91 @@
         .comp-table tbody tr:last-child td:last-child {
           border-radius: 0 0 10px 0;
         }
+        /* Lottie-style: circle draws in, then checkmark strokes */
         .comp-check {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 30px;
-          height: 30px;
+          width: 32px;
+          height: 32px;
           border-radius: 50%;
-          background: #1a7fa0;
+          position: relative;
+          flex-shrink: 0;
         }
+        /* SVG wraps the full circle + check */
         .comp-check svg {
-          width: 15px;
-          height: 15px;
-          stroke: #ffffff;
+          width: 32px;
+          height: 32px;
+          overflow: visible;
+        }
+        /* Background circle fill — fades in */
+        .comp-check .ck-circle-fill {
+          fill: #1a7fa0;
+          opacity: 0;
+          transform-origin: 50% 50%;
+          transform: scale(0);
+          transition: opacity 0.01s, transform 0.0s;
+        }
+        /* Stroke circle that draws in */
+        .comp-check .ck-circle {
           fill: none;
-          stroke-width: 2.8;
+          stroke: #1a7fa0;
+          stroke-width: 2.5;
+          stroke-linecap: round;
+          stroke-dasharray: 76;
+          stroke-dashoffset: 76;
+          transform-origin: 50% 50%;
+          transform: rotate(-90deg);
+          transition: stroke-dashoffset 0.45s cubic-bezier(0.4,0,0.2,1);
+        }
+        /* Checkmark */
+        .comp-check .ck-mark {
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 2.6;
           stroke-linecap: round;
           stroke-linejoin: round;
+          stroke-dasharray: 22;
+          stroke-dashoffset: 22;
+          transition: stroke-dashoffset 0.3s cubic-bezier(0.4,0,0.2,1) 0s;
         }
-        .comp-check svg polyline {
-          stroke-dasharray: 30;
-          stroke-dashoffset: 30;
-          transition: stroke-dashoffset 0.4s cubic-bezier(0.4,0,0.2,1);
-        }
-        .comp-check.check-visible svg polyline {
+        /* Triggered state */
+        .comp-check.check-visible .ck-circle {
           stroke-dashoffset: 0;
         }
+        .comp-check.check-visible .ck-circle-fill {
+          opacity: 1;
+          transform: scale(1);
+          transition: opacity 0.15s ease 0.35s, transform 0.2s cubic-bezier(0.34,1.4,0.64,1) 0.33s;
+        }
+        .comp-check.check-visible .ck-mark {
+          stroke-dashoffset: 0;
+          transition: stroke-dashoffset 0.28s cubic-bezier(0.4,0,0.2,1) 0.46s;
+        }
+        /* Mobile pill — icon left, text right, all inside one pill */
+        .comp-pill-check {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #ddf0f7;
+          border-radius: 20px;
+          padding: 4px 12px 4px 4px;
+        }
+        .comp-pill-check .comp-check {
+          width: 24px;
+          height: 24px;
+          flex-shrink: 0;
+        }
+        .comp-pill-check .comp-check svg {
+          width: 24px;
+          height: 24px;
+        }
         .comp-note {
-          display: block;
-          font-size: 10px;
-          color: #6b8fa0;
-          margin-top: 4px;
-          font-weight: 400;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.03em;
+          color: #1a7fa0;
+          white-space: nowrap;
         }
         </style>
 
@@ -386,62 +440,62 @@
               <tr>
                 <td>Airbnb</td>
                 <td></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="comp-note">Mobile</span></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
+                <td><span class="comp-pill-check"><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span><span class="comp-note">Mobile</span></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
                 <td></td>
               </tr>
               <tr>
                 <td>Agoda</td>
                 <td></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
                 <td></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
                 <td></td>
               </tr>
               <tr>
                 <td>Booking.com</td>
                 <td></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
                 <td></td>
                 <td></td>
                 <td></td>
               </tr>
               <tr>
                 <td>Orbitz</td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
                 <td></td>
                 <td></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
                 <td></td>
               </tr>
               <tr>
                 <td>Hotwire</td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
                 <td></td>
                 <td></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
                 <td></td>
               </tr>
               <tr>
                 <td>Hotels.com</td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
                 <td></td>
                 <td></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
                 <td></td>
               </tr>
               <tr>
                 <td>Southwest</td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
                 <td></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
               </tr>
               <tr>
                 <td>Google Shopping</td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
                 <td></td>
                 <td></td>
                 <td></td>
@@ -450,10 +504,10 @@
               <tr>
                 <td>Apple</td>
                 <td></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                <td><span class="comp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
+                <td><span class="comp-check"><svg viewBox="0 0 32 32"><circle class="ck-circle" cx="16" cy="16" r="12"/><circle class="ck-circle-fill" cx="16" cy="16" r="12"/><polyline class="ck-mark" points="10,16 14,20 22,12"/></svg></span></td>
               </tr>
             </tbody>
           </table>
