@@ -64,6 +64,15 @@
 })();
   </script>
   <style>
+    /* ---- Case sidebar: 5-column on desktop ---- */
+    .case-sidebar {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    @media (max-width: 600px) {
+      .case-sidebar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
   </style>
 </head>
 <body>
