@@ -145,6 +145,7 @@
         <img src="images/wyndham/Previous+Checkout+Funnel+5.webp" alt="Before redesign - screen 5" class="before-redesign-img" />
 
         <h2>Research</h2>
+        <p class="section-subcopy">Before sketching a single screen, I audited existing checkout research from Baymard Institute, NNGroup, and top e-commerce retailers — letting validated patterns inform the direction rather than starting from assumptions.</p>
 
         <div class="research-carousel">
           <button class="carousel-btn carousel-btn--prev" aria-label="Previous">&#8592;</button>
@@ -239,8 +240,16 @@
         }
         /* Orbitz — bump it up */
         .logo-marquee-item.logo-orbitz img {
-          height: 44px;
+          height: 36px;
           max-width: 140px;
+        }
+        
+        .section-subcopy {
+          font-size: 1rem;
+          color: var(--text-secondary, #5a7a8a);
+          line-height: 1.6;
+          margin: 8px 0 32px;
+          max-width: 640px;
         }
         </style>
         <div class="logo-marquee-outer">
@@ -314,11 +323,11 @@
           background: #eef6fa;
         }
         .comp-table tbody td {
-          padding: 10px 18px;
+          padding: 8px 18px;
           text-align: center;
           border-bottom: 1px solid #e3edf2;
           vertical-align: middle;
-          height: 56px;
+          height: 44px;
         }
         .comp-table tbody td:first-child {
           text-align: left;
@@ -341,16 +350,17 @@
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 32px;
-          height: 32px;
+          width: 20px;
+          height: 20px;
           border-radius: 50%;
           position: relative;
           flex-shrink: 0;
+          cursor: pointer;
         }
         /* SVG wraps the full circle + check */
         .comp-check svg {
-          width: 32px;
-          height: 32px;
+          width: 20px;
+          height: 20px;
           overflow: visible;
         }
         /* Background circle fill — fades in */
@@ -371,7 +381,7 @@
           stroke-dashoffset: 76;
           transform-origin: 50% 50%;
           transform: rotate(-90deg);
-          transition: stroke-dashoffset 0.45s cubic-bezier(0.4,0,0.2,1);
+          transition: stroke-dashoffset 0.01s linear 0s;
         }
         /* Checkmark */
         .comp-check .ck-mark {
@@ -382,11 +392,12 @@
           stroke-linejoin: round;
           stroke-dasharray: 22;
           stroke-dashoffset: 22;
-          transition: stroke-dashoffset 0.3s cubic-bezier(0.4,0,0.2,1) 0s;
+          transition: stroke-dashoffset 0.01s linear 0s;
         }
         /* Triggered state */
         .comp-check.check-visible .ck-circle {
           stroke-dashoffset: 0;
+          transition: stroke-dashoffset 0.45s cubic-bezier(0.4,0,0.2,1) 0s;
         }
         .comp-check.check-visible .ck-circle-fill {
           opacity: 1;
@@ -407,13 +418,13 @@
           padding: 4px 12px 4px 4px;
         }
         .comp-pill-check .comp-check {
-          width: 24px;
-          height: 24px;
+          width: 16px;
+          height: 16px;
           flex-shrink: 0;
         }
         .comp-pill-check .comp-check svg {
-          width: 24px;
-          height: 24px;
+          width: 16px;
+          height: 16px;
         }
         .comp-note {
           font-size: 11px;
@@ -517,20 +528,45 @@
         (function(){
           var table = document.getElementById('compTable');
           if (!table) return;
-          var checks = table.querySelectorAll('.comp-check');
+          var checks = Array.prototype.slice.call(table.querySelectorAll('.comp-check'));
+
+          function runAll() {
+            checks.forEach(function(c){ c.classList.remove('check-visible'); });
+            checks.forEach(function(c, i){
+              setTimeout(function(){ c.classList.add('check-visible'); }, i * 55);
+            });
+          }
+
+          function replayOne(c) {
+            if (c._replaying) return;
+            c._replaying = true;
+            c.classList.remove('check-visible');
+            // let the reset snap happen (no transition on remove = instant), then re-animate
+            requestAnimationFrame(function(){
+              requestAnimationFrame(function(){
+                c.classList.add('check-visible');
+                setTimeout(function(){ c._replaying = false; }, 800);
+              });
+            });
+          }
+
+          // Scroll-triggered: fires once when table enters viewport
           var fired = false;
           var observer = new IntersectionObserver(function(entries){
             entries.forEach(function(entry){
               if (entry.isIntersecting && !fired) {
                 fired = true;
-                checks.forEach(function(c, i){
-                  setTimeout(function(){ c.classList.add('check-visible'); }, i * 60);
-                });
+                runAll();
                 observer.unobserve(entry.target);
               }
             });
-          }, { threshold: 0.2 });
+          }, { threshold: 0.15 });
           observer.observe(table);
+
+          // Hover: replay just that one checkmark
+          checks.forEach(function(c){
+            c.addEventListener('mouseenter', function(){ replayOne(c); });
+          });
         })();
         </script>
 
