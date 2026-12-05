@@ -73,6 +73,27 @@
         grid-template-columns: repeat(2, 1fr);
       }
     }
+
+    /* ---- Problem section: image + text side by side ---- */
+    .problem-with-image {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .problem-with-image img {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+    }
+    @media (max-width: 600px) {
+      .problem-with-image {
+        grid-template-columns: 1fr;
+      }
+      .problem-with-image img {
+        order: -1;
+      }
+    }
   </style>
 </head>
 <body>
@@ -93,7 +114,12 @@
       <div class="case-content">
 
         <h2>Problem</h2>
-        <p>The Rentvine design team had no way to run unmoderated user testing. I evaluated vendors on the market and none had the right combination of features for the price. What we were looking for: PMs and stakeholders interacting directly with Figma prototypes, screen and camera recording to capture how users navigate, a way to organize and manage our participant panel, and unlimited seats without per-seat pricing eating the budget.</p>
+        <div class="problem-with-image">
+          <div>
+            <p>The Rentvine design team had no way to run unmoderated user testing. I evaluated vendors on the market and none had the right combination of features for the price. What we were looking for: PMs and stakeholders interacting directly with Figma prototypes, screen and camera recording to capture how users navigate, a way to organize and manage our participant panel, and unlimited seats without per-seat pricing eating the budget.</p>
+          </div>
+          <img src="images/rentvine-uxr/Research_Logos_.png" alt="Vendor logos evaluated: Userbrain, UserTesting, Loop11, Lookback, Maze, dscout, UserZoom, Optimal" />
+        </div>
 
         <h2>Opportunity</h2>
         <p>Instead of compromising on a vendor that covered 60% of our needs, I built an internal tool from scratch. The goal was a lightweight research platform with screen recording so we could watch users interact with prototypes, unlimited seats so the whole team could participate, and a participant panel we could actually manage and grow over time.</p>
