@@ -168,6 +168,12 @@
         </svg>
         Refresh
       </button>
+      <button class="btn" id="deleteAllBtn" onclick="deleteAllData()" style="background:transparent;border:1px solid #ef4444;color:#ef4444;">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M2 4h12M5 4V2h6v2M6 7v5M10 7v5M3 4l1 9h8l1-9"/>
+        </svg>
+        Clear Data
+      </button>
     </div>
   </div>
 
@@ -366,6 +372,37 @@
       const p = shortenPage(r.page);
       return p.includes(currentFilter);
     });
+  }
+
+  async function deleteAllData() {
+    if (!confirm('Delete all visit data? This cannot be undone.')) return;
+    const btn = document.getElementById('deleteAllBtn');
+    btn.textContent = 'Deleting...';
+    btn.disabled = true;
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/page_views?id=gte.0', {
+        method: 'DELETE',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY
+        }
+      });
+      if (res.ok || res.status === 204) {
+        allData = [];
+        refreshAll();
+        updateDateCounts([]);
+        btn.textContent = 'Cleared!';
+        setTimeout(() => { btn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h12M5 4V2h6v2M6 7v5M10 7v5M3 4l1 9h8l1-9"/></svg> Clear Data'; btn.disabled = false; }, 2000);
+      } else {
+        alert('Delete failed: ' + res.status);
+        btn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h12M5 4V2h6v2M6 7v5M10 7v5M3 4l1 9h8l1-9"/></svg> Clear Data';
+        btn.disabled = false;
+      }
+    } catch(e) {
+      alert('Error: ' + e.message);
+      btn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h12M5 4V2h6v2M6 7v5M10 7v5M3 4l1 9h8l1-9"/></svg> Clear Data';
+      btn.disabled = false;
+    }
   }
 
   function toggleMe() {
