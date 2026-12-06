@@ -113,6 +113,30 @@
     .bar-track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width .6s ease; }
     .bar-count { font-size: 12px; color: var(--fg3); min-width: 20px; text-align: right; font-variant-numeric: tabular-nums; }
+    /* Daily breakdown chart section */
+    .chart-section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .chart-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+    .chart-section-title { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; }
+    .day-select { padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--fg); font-size: 13px; font-family: 'Inter', sans-serif; cursor: pointer; outline: none; }
+    .day-select:focus { border-color: var(--accent); }
+    .chart-row { display: flex; align-items: flex-end; gap: 0; }
+    .chart-y-labels { display: flex; flex-direction: column; justify-content: space-between; height: 128px; padding: 0 6px 0 0; min-width: 20px; }
+    .chart-y-label { font-size: 9px; color: var(--fg3); line-height: 1; }
+    .chart-bars { display: flex; align-items: flex-end; gap: 3px; height: 128px; flex: 1; padding: 0 2px; }
+    .chart-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+    .chart-bar { width: 100%; background: var(--accent); border-radius: 3px 3px 0 0; transition: height .4s ease, opacity .2s; cursor: pointer; opacity: 0.8; }
+    .chart-bar:hover { opacity: 1; }
+    .chart-bar.zero { background: var(--border); opacity: 1; cursor: default; }
+    .chart-bar-label { font-size: 9px; color: var(--fg3); white-space: nowrap; }
+    .chart-tooltip { position: absolute; background: var(--fg); color: white; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 500; pointer-events: none; opacity: 0; transition: opacity .15s; white-space: nowrap; z-index: 10; transform: translateX(-50%); }
+    /* 30-day trend */
+    .trend-bars { display: flex; align-items: flex-end; gap: 2px; height: 80px; padding: 0 2px; }
+    .trend-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; cursor: pointer; }
+    .trend-bar { width: 100%; background: var(--accent); border-radius: 2px 2px 0 0; min-height: 2px; opacity: 0.65; transition: opacity .15s; }
+    .trend-bar-col:hover .trend-bar { opacity: 1; }
+    .trend-bar.zero { background: var(--border); opacity: 1; }
+    .trend-bar-label { font-size: 8px; color: var(--fg3); white-space: nowrap; }
+
     @media (max-width: 700px) {
       .stats-row { grid-template-columns: repeat(2,1fr); }
       .date-cards-row { grid-template-columns: repeat(3,1fr); gap: 8px; padding: 10px 16px 0; }
@@ -264,6 +288,30 @@
       <div class="mini-card"><div class="mini-title">Top Locations</div><div id="topLocations"></div></div>
     </div>
 
+    <!-- Visits by Hour -->
+    <div class="chart-section">
+      <div class="chart-section-header">
+        <span class="chart-section-title">Visits by Hour</span>
+        <select class="day-select" id="daySelect" onchange="renderHourChart()"></select>
+      </div>
+      <div style="position:relative">
+        <div class="chart-row">
+          <div class="chart-y-labels" id="chartYLabels"></div>
+          <div class="chart-bars" id="hourBars"></div>
+        </div>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+    </div>
+
+    <!-- 30-day trend -->
+    <div class="chart-section">
+      <div class="chart-section-header">
+        <span class="chart-section-title">Daily Trend — last 30 days</span>
+        <span style="font-size:11px;color:var(--fg3)">Click a bar to see that day's hourly breakdown</span>
+      </div>
+      <div class="trend-bars" id="trendBars"></div>
+    </div>
+
     <div class="last-updated" id="lastUpdated"></div>
   </div>
 </div>
@@ -319,6 +367,8 @@
     updateStats(filtered);
     renderTopPages(filtered);
     renderTopLocations(filtered);
+    if (typeof renderHourChart === 'function') renderHourChart();
+    if (typeof renderTrendChart === 'function') renderTrendChart(allData);
   }
 
   function formatTime(ts) {
@@ -482,6 +532,124 @@
     document.getElementById('dateSubYesterday').textContent = yest.toLocaleDateString('en-US',{month:'short',day:'numeric'});
   }
 
+  // ---- Chart helpers ----
+  function getLocalDateStr(ts) {
+    const d = new Date(ts);
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+
+  function populateDaySelect(data) {
+    const days = [...new Set(data.map(r => getLocalDateStr(r.created_at)))].sort().reverse();
+    const sel = document.getElementById('daySelect');
+    if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = '';
+    if (!days.length) { sel.innerHTML = '<option value="">No data</option>'; return; }
+    days.forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = d;
+      const date = new Date(d + 'T12:00:00');
+      opt.textContent = date.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+      sel.appendChild(opt);
+    });
+    if (prev && days.includes(prev)) sel.value = prev;
+    renderHourChart();
+    renderTrendChart(data);
+  }
+
+  function renderHourChart() {
+    const sel = document.getElementById('daySelect');
+    if (!sel) return;
+    const day = sel.value;
+    if (!day) return;
+    const data = getFiltered(allData);
+    const hours = new Array(24).fill(0);
+    data.filter(r => getLocalDateStr(r.created_at) === day).forEach(r => {
+      hours[new Date(r.created_at).getHours()]++;
+    });
+    const max = Math.max(...hours, 1);
+    // Y labels: top, mid, 0
+    const yLabels = document.getElementById('chartYLabels');
+    if (yLabels) {
+      const mid = Math.round(max / 2);
+      yLabels.innerHTML = [max, mid, 0].map(v => '<div class="chart-y-label">' + v + '</div>').join('');
+    }
+    const wrap = document.getElementById('hourBars');
+    const tooltip = document.getElementById('chartTooltip');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    hours.forEach((count, h) => {
+      const col = document.createElement('div');
+      col.className = 'chart-bar-col';
+      const bar = document.createElement('div');
+      bar.className = 'chart-bar' + (count === 0 ? ' zero' : '');
+      const pct = count === 0 ? 3 : Math.max(5, (count / max) * 120);
+      bar.style.height = pct + 'px';
+      const lbl = document.createElement('div');
+      lbl.className = 'chart-bar-label';
+      lbl.textContent = (h % 6 === 0) ? (h === 0 ? '12a' : h < 12 ? h+'a' : h === 12 ? '12p' : (h-12)+'p') : '';
+      if (count > 0 && tooltip) {
+        bar.addEventListener('mouseenter', function() {
+          const wrapRect = wrap.getBoundingClientRect();
+          const barRect = bar.getBoundingClientRect();
+          const label = h === 0 ? '12 AM' : h < 12 ? h+' AM' : h === 12 ? '12 PM' : (h-12)+' PM';
+          tooltip.textContent = label + ': ' + count + ' visit' + (count !== 1 ? 's' : '');
+          tooltip.style.opacity = '1';
+          const left = barRect.left - wrapRect.left + barRect.width / 2;
+          tooltip.style.left = left + 'px';
+          tooltip.style.top = (barRect.top - wrapRect.top - 34) + 'px';
+        });
+        bar.addEventListener('mouseleave', function() { tooltip.style.opacity = '0'; });
+      }
+      col.appendChild(bar);
+      col.appendChild(lbl);
+      wrap.appendChild(col);
+    });
+  }
+
+  function renderTrendChart(data) {
+    const wrap = document.getElementById('trendBars');
+    if (!wrap) return;
+    const filtered = getFiltered(data);
+    const days = [];
+    for (let i = 29; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      days.push(getLocalDateStr(d.toISOString()));
+    }
+    const counts = {};
+    filtered.forEach(r => { const d = getLocalDateStr(r.created_at); counts[d] = (counts[d]||0)+1; });
+    const values = days.map(d => counts[d] || 0);
+    const max = Math.max(...values, 1);
+    wrap.innerHTML = '';
+    days.forEach((day, i) => {
+      const count = values[i];
+      const col = document.createElement('div');
+      col.className = 'trend-bar-col';
+      const bar = document.createElement('div');
+      bar.className = 'trend-bar' + (count === 0 ? ' zero' : '');
+      const pct = count === 0 ? 2 : Math.max(4, (count / max) * 74);
+      bar.style.height = pct + 'px';
+      const date = new Date(day + 'T12:00:00');
+      col.title = date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}) + ': ' + count + ' visit' + (count !== 1 ? 's' : '');
+      const lbl = document.createElement('div');
+      lbl.className = 'trend-bar-label';
+      lbl.textContent = (i % 5 === 0) ? date.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}) : '';
+      col.addEventListener('click', () => {
+        const sel = document.getElementById('daySelect');
+        if (!sel) return;
+        if ([...sel.options].some(o => o.value === day)) {
+          sel.value = day;
+          renderHourChart();
+          sel.scrollIntoView({behavior:'smooth', block:'nearest'});
+        }
+      });
+      col.appendChild(bar);
+      col.appendChild(lbl);
+      wrap.appendChild(col);
+    });
+  }
+
   async function loadData() {
     const btn = document.getElementById('refreshBtn');
     btn.classList.add('spinning'); btn.disabled = true;
@@ -492,6 +660,7 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       allData = await res.json();
       updateDateCounts(allData);
+      populateDaySelect(allData);
       refreshAll();
       document.getElementById('lastUpdated').textContent = 'Last updated ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'});
     } catch(e) {
