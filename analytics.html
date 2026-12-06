@@ -354,7 +354,8 @@
   }
 
   function getFiltered(data) {
-    let d = hideMe ? data.filter(r => !(r.city && r.city.toLowerCase().includes('rahway'))) : data;
+    const MY_CITIES = ['rahway','edison','metuchen','woodbridge','linden','union','clark'];
+    let d = hideMe ? data.filter(r => !(r.city && MY_CITIES.includes(r.city.toLowerCase()))) : data;
     // Date filter
     if (currentDateFilter === 'today') d = d.filter(r => isToday(r.created_at));
     else if (currentDateFilter === 'yesterday') d = d.filter(r => isYesterday(r.created_at));

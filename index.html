@@ -39,7 +39,13 @@
           .catch(function() { cb({}); });
       });
   }
+  // Set owner flag if ?me=1 in URL (run this before anything else)
+  if (new URLSearchParams(location.search).get('me') === '1') {
+    localStorage.setItem('_owner', '1');
+  }
+
   function sendVisit() {
+    if (localStorage.getItem('_owner') === '1') return; // skip owner visits
     getLocation(function(loc) {
       var payload = JSON.stringify({
         page: location.href,
