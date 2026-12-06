@@ -380,7 +380,7 @@
     btn.textContent = 'Deleting...';
     btn.disabled = true;
     try {
-      const res = await fetch(SUPABASE_URL + '/rest/v1/page_views?id=gte.0', {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/page_views?created_at=gte.2000-01-01', {
         method: 'DELETE',
         headers: {
           'apikey': SUPABASE_KEY,
