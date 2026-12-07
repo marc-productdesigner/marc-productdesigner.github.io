@@ -148,6 +148,74 @@
     .goal-arrow { font-size: 14px; color: var(--gray, #aaa); }
     .goal-new { font-size: 15px; font-weight: 700; color: var(--black, #111); }
     .goal-pair p { font-size: 13px; line-height: 1.6; color: var(--gray, #777); margin: 0; }
+
+    /* ---- Process section ---- */
+    .process-section { margin-bottom: 56px; }
+    .process-intro { font-size: 15px; line-height: 1.65; color: var(--gray, #7a7a78); margin-bottom: 48px; }
+    .process-timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .process-track {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      position: relative;
+    }
+    .process-spine {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .process-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg, #f9f9f7);
+      border: 2px solid var(--blue, #3b6ef0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--blue, #3b6ef0);
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .process-line {
+      width: 2px;
+      flex: 1;
+      background: var(--light-gray, #e2e2de);
+      min-height: 32px;
+    }
+    .process-line.last { display: none; }
+    .process-content {
+      padding-top: 6px;
+      padding-bottom: 36px;
+    }
+    .process-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue, #3b6ef0);
+      margin-bottom: 4px;
+    }
+    .process-content h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--black, #1a1a1a);
+      margin: 0;
+      line-height: 1.4;
+    }
+    @media (max-width: 700px) {
+      .process-dot { width: 30px; height: 30px; font-size: 9px; }
+    }
   </style>
 </head>
 <body>
@@ -226,7 +294,96 @@
           </div>
         </div>
 
-        <div class="coming-soon-badge">
+
+        <div class="section-sep"></div>
+
+        <!-- PROCESS -->
+        <div class="process-section">
+          <h2>Process</h2>
+          <p class="process-intro">I took full ownership of this project, from idea to working product, leading the design, building the tool, and pulling in the right people at the right moments.</p>
+          <div class="process-timeline">
+
+            <div class="process-track">
+              <div class="process-spine">
+                <div class="process-dot">01</div>
+                <div class="process-line"></div>
+              </div>
+              <div class="process-content">
+                <div class="process-label">Align</div>
+                <h3>Alignment on features for the first iteration</h3>
+              </div>
+            </div>
+
+            <div class="process-track">
+              <div class="process-spine">
+                <div class="process-dot">02</div>
+                <div class="process-line"></div>
+              </div>
+              <div class="process-content">
+                <div class="process-label">Build</div>
+                <h3>Built the tool using Claude and GitHub</h3>
+              </div>
+            </div>
+
+            <div class="process-track">
+              <div class="process-spine">
+                <div class="process-dot">03</div>
+                <div class="process-line"></div>
+              </div>
+              <div class="process-content">
+                <div class="process-label">Review</div>
+                <h3>Reviews with the design team and VP of Product and Design</h3>
+              </div>
+            </div>
+
+            <div class="process-track">
+              <div class="process-spine">
+                <div class="process-dot">04</div>
+                <div class="process-line"></div>
+              </div>
+              <div class="process-content">
+                <div class="process-label">Iterate</div>
+                <h3>Continuous iteration based on feedback</h3>
+              </div>
+            </div>
+
+            <div class="process-track">
+              <div class="process-spine">
+                <div class="process-dot">05</div>
+                <div class="process-line"></div>
+              </div>
+              <div class="process-content">
+                <div class="process-label">Validate</div>
+                <h3>Sign-off from head of engineering and VP of Security</h3>
+              </div>
+            </div>
+
+            <div class="process-track">
+              <div class="process-spine">
+                <div class="process-dot">06</div>
+                <div class="process-line"></div>
+              </div>
+              <div class="process-content">
+                <div class="process-label">Ship-Ready</div>
+                <h3>Collaborated with a developer to finalize login, video recording, and transcript hosting</h3>
+              </div>
+            </div>
+
+            <div class="process-track">
+              <div class="process-spine">
+                <div class="process-dot">07</div>
+                <div class="process-line last"></div>
+              </div>
+              <div class="process-content">
+                <div class="process-label">Ship</div>
+                <h3>Testing and launch</h3>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+                <div class="coming-soon-badge">
           <span class="dot"></span>
           More coming soon
         </div>
