@@ -179,18 +179,29 @@
     .process-built-with-logos {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .process-built-with-logos img {
-      width: 28px;
-      height: 28px;
+    .process-logo-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--white, #fff);
+      border: 1.5px solid var(--light-gray, #e2e2de);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s;
+      flex-shrink: 0;
+    }
+    .process-logo-circle:hover { border-color: var(--gray, #7a7a78); }
+    .process-logo-circle img {
+      width: 26px;
+      height: 26px;
       object-fit: contain;
-      opacity: 0.6;
-      transition: opacity 0.2s;
+      display: block;
     }
-    .process-built-with-logos img:hover { opacity: 1; }
-    body.dark .process-built-with-logos img { filter: invert(1); opacity: 0.5; }
-    body.dark .process-built-with-logos img:hover { opacity: 0.9; }
+    body.dark .process-logo-circle { background: #2a2a28; border-color: #3a3a38; }
+    body.dark .process-logo-circle:hover { border-color: var(--gray, #9a9a98); }
     @media (max-width: 700px) { .process-header { flex-direction: column; } .process-built-with { align-items: flex-start; } }
     .process-nav {
       display: flex;
@@ -396,13 +407,13 @@
           <div class="process-header">
             <div class="process-header-text">
               <h2>Process</h2>
-              <p class="process-intro">I took full ownership of this project, from idea to working product, leading the design, building the tool, and pulling in the right people at the right moments.</p>
+              <p class="process-intro">I led this project end to end -- from early alignment to launch -- designing and building most of the tool myself.</p>
             </div>
             <div class="process-built-with">
               <span class="process-built-with-label">Built with</span>
               <div class="process-built-with-logos">
-                <img src="images/rentvine-uxr/claude-logo.png" alt="Claude" title="Claude" />
-                <img src="images/rentvine-uxr/github-logo.png" alt="GitHub" title="GitHub" />
+                <div class="process-logo-circle"><img src="images/rentvine-uxr/claude-logo.png" alt="Claude" title="Claude" /></div>
+                <div class="process-logo-circle"><img src="images/rentvine-uxr/github-logo.png" alt="GitHub" title="GitHub" /></div>
               </div>
             </div>
           </div>
