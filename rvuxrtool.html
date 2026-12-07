@@ -245,6 +245,11 @@
     body.dark .product-screen-img { border-color: #2e2e2c; }
     .product-screen-imgs { display: flex; flex-direction: column; gap: 16px; }
     .product-screen-imgs .product-screen-img { width: 100%; }
+    .product-screen-layout-stacked { display: flex; flex-direction: column; gap: 32px; }
+    .product-screen-layout-stacked .product-screen-text h3 { font-size: 17px; font-weight: 700; color: var(--black, #1a1a1a); margin: 0 0 8px; line-height: 1.35; }
+    .product-screen-layout-stacked .product-screen-text p { font-size: 15px; line-height: 1.65; color: var(--gray, #7a7a78); margin: 0; }
+    .product-screen-imgs-row { display: flex; gap: 16px; }
+    .product-screen-imgs-row .product-screen-img { width: 50%; flex-shrink: 0; }
     @media (max-width: 700px) { .product-screen-layout { grid-template-columns: 1fr; } }
     .process-nav {
       display: flex;
@@ -542,13 +547,13 @@
             </div>
           </div>
           <div class="product-screen">
-            <div class="product-screen-layout">
+            <div class="product-screen-layout-stacked">
               <div class="product-screen-text">
                 <div class="product-screen-label">Dashboard</div>
                 <h3>Everything at a glance from the moment you sign in</h3>
                 <p>Quick stats up front: tests, sessions recorded, and folders. Navigate between tests, participants, and folders from the left. Help and dark mode are always within reach.</p>
               </div>
-              <div class="product-screen-imgs">
+              <div class="product-screen-imgs-row">
                 <img class="product-screen-img" src="images/rentvine-uxr/uxr-dashboard-light.png" alt="Dashboard light mode" />
                 <img class="product-screen-img" src="images/rentvine-uxr/uxr-dashboard-dark.png" alt="Dashboard dark mode" />
               </div>
@@ -585,13 +590,13 @@
             </div>
           </div>
           <div class="product-screen">
-            <div class="product-screen-layout">
+            <div class="product-screen-layout-stacked">
               <div class="product-screen-text">
                 <div class="product-screen-label">Participant Session</div>
                 <h3>Tasks delivered clearly, sessions recorded automatically</h3>
-                <p>Each task appears as a full-screen prompt so participants stay focused. A test can include plain instructions, a live prototype, or both — the tool records the screen and camera throughout.</p>
+                <p>Each task appears as a full-screen prompt so participants stay focused. A test can include plain instructions, a live prototype, or both. The tool records the screen and camera throughout.</p>
               </div>
-              <div class="product-screen-imgs">
+              <div class="product-screen-imgs-row">
                 <img class="product-screen-img" src="images/rentvine-uxr/uxr-session-task.png" alt="Task prompt screen" />
                 <img class="product-screen-img" src="images/rentvine-uxr/uxr-session-prototype.png" alt="Prototype task screen" />
               </div>
