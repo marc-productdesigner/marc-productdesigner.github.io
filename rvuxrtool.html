@@ -243,6 +243,8 @@
       display: block;
     }
     body.dark .product-screen-img { border-color: #2e2e2c; }
+    .product-screen-imgs { display: flex; flex-direction: column; gap: 16px; }
+    .product-screen-imgs .product-screen-img { width: 100%; }
     @media (max-width: 700px) { .product-screen-layout { grid-template-columns: 1fr; } }
     .process-nav {
       display: flex;
@@ -542,11 +544,44 @@
           <div class="product-screen">
             <div class="product-screen-layout">
               <div class="product-screen-text">
+                <div class="product-screen-label">Participant Login</div>
+                <h3>A clear brief before the first task</h3>
+                <p>Before the test begins, participants see the scenario, what to expect, and a reminder that their screen and camera will be recorded. A password keeps access limited to who you invited.</p>
+              </div>
+              <img class="product-screen-img" src="images/rentvine-uxr/uxr-participant-login.png" alt="Participant login screen" />
+            </div>
+          </div>
+          <div class="product-screen">
+            <div class="product-screen-layout">
+              <div class="product-screen-text">
                 <div class="product-screen-label">Participants</div>
                 <h3>Know your testers before the session starts</h3>
                 <p>Track each participant's property portfolio, session history, and last contact date. Add them manually, or import a list from a CSV or Excel file.</p>
               </div>
               <img class="product-screen-img" src="images/rentvine-uxr/uxr-participants.png" alt="Participants screen" />
+            </div>
+          </div>
+          <div class="product-screen">
+            <div class="product-screen-layout">
+              <div class="product-screen-text">
+                <div class="product-screen-label">Create Test</div>
+                <h3>Everything you need to set up a test</h3>
+                <p>Define the scenario, add tasks with a prototype link or plain instructions, and include post-task questions. Everything is editable after you create it.</p>
+              </div>
+              <img class="product-screen-img" src="images/rentvine-uxr/uxr-create-test.png" alt="Create test screen" />
+            </div>
+          </div>
+          <div class="product-screen">
+            <div class="product-screen-layout">
+              <div class="product-screen-text">
+                <div class="product-screen-label">Participant Session</div>
+                <h3>Tasks delivered clearly, sessions recorded automatically</h3>
+                <p>Each task appears as a full-screen prompt so participants stay focused. A test can include plain instructions, a live prototype, or both — the tool records the screen and camera throughout.</p>
+              </div>
+              <div class="product-screen-imgs">
+                <img class="product-screen-img" src="images/rentvine-uxr/uxr-session-task.png" alt="Task prompt screen" />
+                <img class="product-screen-img" src="images/rentvine-uxr/uxr-session-prototype.png" alt="Prototype task screen" />
+              </div>
             </div>
           </div>
         </div>
