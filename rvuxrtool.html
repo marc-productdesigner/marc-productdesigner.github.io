@@ -250,7 +250,10 @@
     .product-screen-layout-stacked .product-screen-text p { font-size: 15px; line-height: 1.65; color: var(--gray, #7a7a78); margin: 0; }
     .product-screen-imgs-row { display: flex; gap: 16px; }
     .product-screen-imgs-row .product-screen-img { width: 50%; flex-shrink: 0; }
-    @media (max-width: 700px) { .product-screen-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) {
+      .product-screen-layout { grid-template-columns: 1fr; gap: 16px; }
+      .product-screen { margin-bottom: 36px; }
+    }
     .process-nav {
       display: flex;
       align-items: center;
