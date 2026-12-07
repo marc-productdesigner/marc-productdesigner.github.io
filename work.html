@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work — Marc Laurente</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css?v=3" />
+  <script>if(localStorage.getItem("darkMode")!=="0")document.documentElement.classList.add("dark-init");</script>
+  <style>
+    /* ---- Work page ---- */
+    .work-page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 60px 40px 80px;
+    }
+    .work-hero {
+      margin-bottom: 48px;
+    }
+    .work-hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+    .work-hero p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--gray, #7a7a78);
+      margin: 0;
+      max-width: 520px;
+    }
+
+    /* ---- Top-level tabs ---- */
+    .work-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--light-gray);
+      margin-bottom: 48px;
+    }
+    .work-tab {
+      position: relative;
+      padding: 12px 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--gray);
+      cursor: pointer;
+      border: none;
+      background: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .work-tab::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--black);
+      transform: scaleX(0);
+      transition: transform 0.25s cubic-bezier(.4,0,.2,1);
+    }
+    .work-tab:hover { color: var(--black); }
+    .work-tab.active { color: var(--black); }
+    .work-tab.active::after { transform: scaleX(1); }
+
+    .work-panel { display: none; }
+    .work-panel.active { display: block; }
+
+    /* ---- Product Design — reuse project-row styles ---- */
+    .work-projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* ---- Photography ---- */
+    .photo-tabs-inner {
+      display: flex;
+      gap: 0;
+      border-bottom: 1.5px solid var(--light-gray);
+      margin-bottom: 36px;
+    }
+    .photo-tab-inner {
+      position: relative;
+      padding: 10px 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gray);
+      cursor: pointer;
+      border: none;
+      background: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .photo-tab-inner::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--black);
+      transform: scaleX(0);
+      transition: transform 0.25s cubic-bezier(.4,0,.2,1);
+    }
+    .photo-tab-inner:hover { color: var(--black); }
+    .photo-tab-inner.active { color: var(--black); }
+    .photo-tab-inner.active::after { transform: scaleX(1); }
+
+    .photo-subpanel { display: none; }
+    .photo-subpanel.active { display: block; }
+
+    .photo-grid {
+      columns: 3;
+      column-gap: 12px;
+    }
+    .photo-grid img {
+      width: 100%;
+      display: block;
+      margin-bottom: 12px;
+      border-radius: 4px;
+      cursor: zoom-in;
+      transition: opacity 0.2s;
+    }
+    .photo-grid img:hover { opacity: 0.88; }
+
+    /* ---- Videography ---- */
+    .video-page-inner { width: 100%; }
+    .video-block { margin-bottom: 64px; }
+    .video-block:last-child { margin-bottom: 0; }
+    .video-block--full .video-block-header--center { text-align: center; margin-bottom: 24px; }
+    .video-block--split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .video-block--reverse .video-wrap { order: 2; }
+    .video-block--reverse .video-block-text { order: 1; }
+    .video-title { font-size: 1.5rem; font-weight: 700; margin: 0 0 8px; }
+    .video-desc { font-size: 14px; line-height: 1.65; color: var(--gray, #7a7a78); margin: 0; }
+    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; }
+    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .video-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+
+    /* ---- Logos ---- */
+    .logos-grid-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .logo-card-inner {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--light-gray, #e2e2de);
+    }
+    .logo-card-inner img {
+      width: 100%;
+      display: block;
+    }
+    body.dark .logo-card-inner { border-color: #2e2e2c; }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 900px) {
+      .work-page { padding: 40px 24px 60px; }
+      .photo-grid { columns: 2; }
+      .work-tab { padding: 10px 16px; font-size: 0.875rem; }
+      .video-block--split { grid-template-columns: 1fr; }
+      .video-block--reverse .video-wrap { order: 0; }
+      .video-block--reverse .video-block-text { order: 0; }
+      .video-pair { grid-template-columns: 1fr; }
+      .logos-grid-inner { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .photo-grid { columns: 1; }
+      .logos-grid-inner { grid-template-columns: 1fr; }
+      .work-hero h1 { font-size: 2rem; }
+    }
+  </style>
+  <script>
+(function() {
+  var SUPABASE_URL = "https://xzprnvdfvzvwuumqythy.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_LdH4UHznTdm6dcs8g6UcTw_Lm1MR23j";
+  var sessionId = sessionStorage.getItem("_sid") || (function() {
+    var id = Math.random().toString(36).slice(2);
+    sessionStorage.setItem("_sid", id);
+    return id;
+  })();
+  var startTime = Date.now();
+  var maxScroll = 0;
+  window.addEventListener("scroll", function() {
+    var pct = Math.round((window.scrollY + window.innerHeight) / document.body.scrollHeight * 100);
+    if (pct > maxScroll) maxScroll = Math.min(pct, 100);
+  });
+  function getLocation(cb) {
+    fetch("https://ipapi.co/json/")
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (d.city) { cb({ city: d.city, country: d.country_name }); return; }
+        throw new Error("empty");
+      })
+      .catch(function() {
+        fetch("http://ip-api.com/json/?fields=city,country")
+          .then(function(r) { return r.json(); })
+          .then(function(d) { cb({ city: d.city || null, country: d.country || null }); })
+          .catch(function() { cb({}); });
+      });
+  }
+  if (new URLSearchParams(location.search).get('me') === '1') {
+    localStorage.setItem('_owner', '1');
+  }
+  function sendVisit() {
+    if (localStorage.getItem('_owner') === '1') return;
+    getLocation(function(loc) {
+      var payload = JSON.stringify({
+        page: location.href,
+        referrer: document.referrer || "direct",
+        session_id: sessionId,
+        scroll_depth: maxScroll,
+        time_on_page: Math.round((Date.now() - startTime) / 1000),
+        city: loc.city || null,
+        country: loc.country || null,
+        user_agent: navigator.userAgent
+      });
+      fetch(SUPABASE_URL + "/rest/v1/page_views", {
+        method: "POST", keepalive: true,
+        headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY,
+                   "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: payload
+      });
+    });
+  }
+  window.addEventListener("beforeunload", sendVisit);
+  document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState === "hidden") sendVisit();
+  });
+})();
+  </script>
+</head>
+<body>
+  <script src="nav.js"></script>
+
+  <div class="work-page">
+    <div class="work-hero">
+      <h1>Work</h1>
+      <p>Ten years of product design, photography, video, and brand work. A little bit of everything that keeps me sharp.</p>
+    </div>
+
+    <div class="work-tabs" role="tablist">
+      <button class="work-tab active" role="tab" data-panel="product">Product Design</button>
+      <button class="work-tab" role="tab" data-panel="photography">Photography</button>
+      <button class="work-tab" role="tab" data-panel="videography">Videography</button>
+      <button class="work-tab" role="tab" data-panel="logos">Logo</button>
+    </div>
+
+    <!-- ===== PRODUCT DESIGN ===== -->
+    <div class="work-panel active" id="panel-product">
+      <div class="work-projects-list projects-list">
+
+        <a class="project-row" href="/rvbankrec2">
+          <div class="project-row-image">
+            <img src="images/rentvine-recon/cover.png" alt="Rentvine Bank Reconciliation" />
+          </div>
+          <div class="project-row-info">
+            <h3>Redesigning bank reconciliation for property managers</h3>
+            <p>Redesigned the bank reconciliation experience for <span class="project-link-inline company-link" data-href="https://www.rentvine.com">Rentvine</span>, a modern property management platform. The new flow helps property managers match transactions faster, flag exceptions upfront, and close their books with confidence every month.</p>
+            <span class="view-project">View Project<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left:6px;"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+
+        <a href="rvuxrtool.html" class="project-row">
+          <div class="project-row-image">
+            <img src="images/rentvine-uxr/cover.png" alt="Rentvine UXR Tool" />
+          </div>
+          <div class="project-row-info">
+            <h3>Building an unmoderated user research tool from scratch</h3>
+            <p>After evaluating 8 vendors on the market, I built a custom unmoderated testing tool for the <span class="project-link-inline company-link" data-href="https://www.rentvine.com">Rentvine</span> design team. It includes screen and camera recording, prototype click-through, session transcripts, and participant management because no single vendor had the right combination of features at a price that made sense.</p>
+            <span class="view-project">View Project</span>
+          </div>
+        </a>
+
+        <a href="p2p.html" class="project-row">
+          <div class="project-row-image">
+            <img src="images/p2p/Cars.com+Cover+photo.webp" alt="Cars.com P2P" />
+          </div>
+          <div class="project-row-info">
+            <h3>Creating the private listing creation flow</h3>
+            <p>A product feature that enables private-party sellers to create car listings on <span class="project-link-inline company-link" data-href="https://www.cars.com">Cars.com</span>, a leading digital marketplace and solutions provider for the automotive industry that connects car shoppers with sellers.</p>
+            <span class="view-project">View Project</span>
+          </div>
+        </a>
+
+        <a href="wyndhamcheckout.html" class="project-row">
+          <div class="project-row-image">
+            <img src="images/wyndham/Club+Wyndham+Cover+photo.webp" alt="Club Wyndham" />
+          </div>
+          <div class="project-row-info">
+            <h3>Redesigning the checkout funnel</h3>
+            <p>I was tasked to create a responsive, aesthetically pleasing, and functional checkout funnel that would result in a better experience for the Club Wyndham members, one of <span class="project-link-inline company-link" data-href="https://www.wyndhamdestinations.com">Wyndham Destinations'</span> premier brands in its portfolio.</p>
+            <span class="view-project">View Project</span>
+          </div>
+        </a>
+
+        <a href="bmchat.html" class="project-row">
+          <div class="project-row-image">
+            <img src="images/bmchat/Benjamin+Moore+Customer+Chat+-+Cover+Photo.webp" alt="Benjamin Moore Chat" />
+          </div>
+          <div class="project-row-info">
+            <h3>Improving the customer chat experience</h3>
+            <p>I was tasked to fix the issues of the customer chat experience of <span class="project-link-inline company-link" data-href="https://www.benjaminmoore.com">Benjamin Moore</span>, an American manufacturer of premium and commercial paints, stains, and other architectural coatings.</p>
+            <span class="view-project">View Project</span>
+          </div>
+        </a>
+
+        <a href="sellindex-apps.html" class="project-row">
+          <div class="project-row-image">
+            <img src="images/sellindex/Sell+index+for+apps+-+cover.webp" alt="Sell Index Apps" />
+          </div>
+          <div class="project-row-info">
+            <h3>Redesigning the sell index page for mobile apps</h3>
+            <p>I was tasked to redesign the sell index page for mobile apps (iOS and Android) to introduce the Instant Offer feature as an option for car sellers.</p>
+            <span class="view-project">View Project</span>
+          </div>
+        </a>
+
+        <a href="whatchapp.html" class="project-row">
+          <div class="project-row-image">
+            <img src="images/whatch/Whatch+app+-+Cover.png" alt="Whatch App" />
+          </div>
+          <div class="project-row-info">
+            <h3>The mobile app that will help you decide what to watch</h3>
+            <p>A concept app that helps users discover what to watch next by matching their mood, genre preferences, and streaming services, cutting through choice paralysis with a swipe-based decision engine.</p>
+            <span class="view-project">View Project</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- ===== PHOTOGRAPHY ===== -->
+    <div class="work-panel" id="panel-photography">
+      <div class="photo-tabs-inner" role="tablist">
+        <button class="photo-tab-inner active" role="tab" data-subpanel="fashion">Fashion</button>
+        <button class="photo-tab-inner" role="tab" data-subpanel="engagement">Engagement</button>
+        <button class="photo-tab-inner" role="tab" data-subpanel="kids">Kids &amp; Newborn</button>
+      </div>
+
+      <!-- Fashion -->
+      <div class="photo-subpanel active" id="subpanel-fashion">
+        <div class="photo-grid">
+          <img src="images/fashion/1-image-asset.jpg" alt="Fashion" />
+          <img src="images/fashion/2-SS+Women_10+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/3-SS+Women_1+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/4-BlueDress.jpg" alt="Fashion" />
+          <img src="images/fashion/5-VanessaMatsunaga_2©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/6-SS+Women_4+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/7-Daniella-1.jpg" alt="Fashion" />
+          <img src="images/fashion/8-VanessaMatsunaga_3©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/9-SS+Women_6+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/10-SS+Women_7+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/11-SS+Women_9+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/12-SS+Women_3+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/13-HQ.jpg" alt="Fashion" />
+          <img src="images/fashion/14-DJMF-1.jpg" alt="Fashion" />
+          <img src="images/fashion/15-SS+Women_8+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/16-SS+Women_12+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/17-SS+Women_2+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/18-SS+Women_5+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/19-SS+Women_11+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/20-Vanessa-1.jpg" alt="Fashion" />
+          <img src="images/fashion/21-JTaylor5-MarcLaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/22-DJMF-2.jpg" alt="Fashion" />
+          <img src="images/fashion/23-Smoke.jpg" alt="Fashion" />
+          <img src="images/fashion/24-SS+Intimates_3+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/25-JTaylor2-MarcLaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/26-SS+Intimates_6+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/27-JTaylor4-MarcLaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/28-SS+Intimates_5+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/29-JTaylor3-MarcLaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/30-Diane1-MarcLaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/31-JTaylor1-MarcLaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/32-SS+Intimates_7+©marclaurente.jpg" alt="Fashion" />
+          <img src="images/fashion/33-LJ.jpg" alt="Fashion" />
+          <img src="images/fashion/34-SS+Intimates_4+©marclaurente.jpg" alt="Fashion" />
+        </div>
+      </div>
+
+      <!-- Engagement -->
+      <div class="photo-subpanel" id="subpanel-engagement">
+        <div class="photo-grid">
+          <img src="images/engagement/1-SS+Couples_2+©marclaurente.jpg" alt="Engagement" />
+          <img src="images/engagement/2-SS+Couples_8+©marclaurente.jpg" alt="Engagement" />
+          <img src="images/engagement/3-Couple.jpg" alt="Engagement" />
+          <img src="images/engagement/4-SS+Couples_1+©marclaurente.jpg" alt="Engagement" />
+          <img src="images/engagement/5-SS+Couples_4+©marclaurente.jpg" alt="Engagement" />
+          <img src="images/engagement/6-SS+Couples_3+©marclaurente.jpg" alt="Engagement" />
+          <img src="images/engagement/7-couple.jpg" alt="Engagement" />
+          <img src="images/engagement/8-SS+Couples_9+©marclaurente.jpg" alt="Engagement" />
+          <img src="images/engagement/9-couple.jpg" alt="Engagement" />
+          <img src="images/engagement/10-couple.jpg" alt="Engagement" />
+          <img src="images/engagement/11-couple.jpg" alt="Engagement" />
+          <img src="images/engagement/12-couple.jpg" alt="Engagement" />
+        </div>
+      </div>
+
+      <!-- Kids & Newborn -->
+      <div class="photo-subpanel" id="subpanel-kids">
+        <div class="photo-grid">
+          <img src="images/kids/1-Kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/2-kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/3-kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/4-kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/5-kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/6-kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/7-kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/8-kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/9-kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/10-kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/11-kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/12-kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/13-kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/14-kid.jpg" alt="Kids &amp; Newborn" />
+          <img src="images/kids/15-kid.jpg" alt="Kids &amp; Newborn" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== VIDEOGRAPHY ===== -->
+    <div class="work-panel" id="panel-videography">
+      <div class="video-page-inner">
+
+        <div class="video-block video-block--full">
+          <div class="video-block-header video-block-header--center">
+            <h2 class="video-title">Furious.</h2>
+            <p class="video-desc">Promotional Video for CKO Kickboxing Edison. Filmed using Canon 5D Mark III. Edited with Final Cut. Running Time: 45 seconds</p>
+          </div>
+          <div class="video-wrap">
+            <iframe src="https://player.vimeo.com/video/228154826" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Furious — CKO Kickboxing Promo"></iframe>
+          </div>
+        </div>
+
+        <div class="video-block video-block--split">
+          <div class="video-wrap">
+            <iframe src="https://player.vimeo.com/video/309985038" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Jessica Taylor Promotional Video"></iframe>
+          </div>
+          <div class="video-block-text">
+            <h2 class="video-title">Jessica Taylor.</h2>
+            <p class="video-desc">Promotional video for Jessica Taylor. Filmed using Canon 5D Mark III. Edited with Final Cut. Running time: 1 minute.</p>
+          </div>
+        </div>
+
+        <div class="video-block video-block--split video-block--reverse">
+          <div class="video-block-text">
+            <h2 class="video-title">#CKOEDISON.</h2>
+            <p class="video-desc">Promotional video for CKO Kickboxing Edison. Filmed using Canon 5D Mark III. Editing with Final Cut. Running time: 1 minute and 30 seconds.</p>
+          </div>
+          <div class="video-wrap">
+            <iframe src="https://player.vimeo.com/video/227695658" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="#CKOEdison"></iframe>
+          </div>
+        </div>
+
+        <div class="video-block video-block--group">
+          <div class="video-block-header video-block-header--center">
+            <h2 class="video-title">Wedding Highlights.</h2>
+            <p class="video-desc">Brett + Samantha. Malidu + Josanna.</p>
+          </div>
+          <div class="video-pair">
+            <div class="video-wrap">
+              <iframe src="https://player.vimeo.com/video/110032721" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Brett & Samantha Wedding Highlights"></iframe>
+            </div>
+            <div class="video-wrap">
+              <iframe src="https://player.vimeo.com/video/229039997" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Malidu and Josanna Wedding Highlights"></iframe>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== LOGO ===== -->
+    <div class="work-panel" id="panel-logos">
+      <div class="logos-grid-inner">
+        <div class="logo-card-inner"><img src="images/logos/listings.jpg" alt="Listings" /></div>
+        <div class="logo-card-inner"><img src="images/logos/cloudview.webp" alt="Cloudview Partners" /></div>
+        <div class="logo-card-inner"><img src="images/logos/sh-apple.jpg" alt="SH" /></div>
+        <div class="logo-card-inner"><img src="images/logos/global-warming.jpg" alt="Global Warming Solutions" /></div>
+        <div class="logo-card-inner"><img src="images/logos/njheps-pink.jpg" alt="NJ HEPS" /></div>
+        <div class="logo-card-inner"><img src="images/logos/njheps-blue.jpg" alt="NJ HEPS" /></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span class="footer-name">Marc Laurente</span>
+    <span class="footer-meta">Senior Product Designer · New Jersey · © 2026</span>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/marclaurente" target="_blank">LinkedIn</a>
+      <a href="mailto:sayhello@marclaurente.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    // Top-level tab switching
+    document.querySelectorAll('.work-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.work-tab').forEach(function(t) { t.classList.remove('active'); });
+        document.querySelectorAll('.work-panel').forEach(function(p) { p.classList.remove('active'); });
+        tab.classList.add('active');
+        var panel = document.getElementById('panel-' + tab.dataset.panel);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    // Photography inner tab switching
+    document.querySelectorAll('.photo-tab-inner').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.photo-tab-inner').forEach(function(t) { t.classList.remove('active'); });
+        document.querySelectorAll('.photo-subpanel').forEach(function(p) { p.classList.remove('active'); });
+        tab.classList.add('active');
+        var panel = document.getElementById('subpanel-' + tab.dataset.subpanel);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    // company-link click handling (same as index)
+    document.querySelectorAll('.company-link').forEach(function(el) {
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.open(el.getAttribute('data-href'), '_blank');
+      });
+    });
+
+    // Hash-based tab on load (e.g. work.html#photography)
+    (function() {
+      var hash = location.hash.replace('#', '');
+      if (!hash) return;
+      var tab = document.querySelector('.work-tab[data-panel="' + hash + '"]');
+      if (tab) tab.click();
+    })();
+  </script>
+</body>
+</html>
