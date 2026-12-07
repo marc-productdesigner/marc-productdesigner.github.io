@@ -29,7 +29,7 @@
         throw new Error("empty");
       })
       .catch(function() {
-        fetch("http://ip-api.com/json/?fields=city,country")
+        fetch("https://ip-api.com/json/?fields=city,country")
           .then(function(r) { return r.json(); })
           .then(function(d) { cb({ city: d.city || null, country: d.country || null }); })
           .catch(function() { cb({}); });

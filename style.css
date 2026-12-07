@@ -1724,7 +1724,8 @@ html.dark-init {
 @media (prefers-reduced-motion: reduce) {
   .hero-greeting,
   .hero-h1,
-  .hero-learn-more {
+  .hero-learn-more,
+  .hero-view-work {
     animation: none;
   }
 }
@@ -1861,10 +1862,10 @@ body.dark .typed-name { color: var(--black); }
 body.dark .typed-cursor { color: var(--gray); }
 
 /* ===== GLOBAL TEXT LINK HOVER — BLUE ===== */
-a[href]:not(.nav-links a):not(.nav-logo):not(.footer-links a):not(.hero-learn-more):not(.view-project):not(.project-link):not(.about-links a):not(.resume-download-btn):not(.filter-btn):not(.btn):not(.case-nav a):not(.photo-subnav a):not(.mobile-menu a) {
+a[href]:not(.nav-links a):not(.nav-logo):not(.footer-links a):not(.hero-learn-more):not(.view-project):not(.project-link):not(.about-links a):not(.resume-download-btn):not(.filter-btn):not(.btn):not(.case-nav a):not(.photo-subnav a):not(.hero-view-work) {
   transition: color 0.2s;
 }
-a[href]:not(.nav-links a):not(.nav-logo):not(.footer-links a):not(.hero-learn-more):not(.view-project):not(.project-link):not(.about-links a):not(.resume-download-btn):not(.filter-btn):not(.btn):not(.case-nav a):not(.photo-subnav a):not(.mobile-menu a):hover {
+a[href]:not(.nav-links a):not(.nav-logo):not(.footer-links a):not(.hero-learn-more):not(.view-project):not(.project-link):not(.about-links a):not(.resume-download-btn):not(.filter-btn):not(.btn):not(.case-nav a):not(.photo-subnav a):not(.hero-view-work):hover {
   color: var(--blue);
 }
 

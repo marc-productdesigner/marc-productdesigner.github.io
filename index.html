@@ -33,7 +33,7 @@
       })
       .catch(function() {
         // Fallback: ip-api.com (no key needed, 1000 req/min free)
-        fetch("http://ip-api.com/json/?fields=city,country")
+        fetch("https://ip-api.com/json/?fields=city,country")
           .then(function(r) { return r.json(); })
           .then(function(d) { cb({ city: d.city || null, country: d.country || null }); })
           .catch(function() { cb({}); });
