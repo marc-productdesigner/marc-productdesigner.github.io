@@ -206,9 +206,14 @@
 
     /* ---- The Product section ---- */
     .product-section { margin-bottom: 56px; }
-    .product-intro { font-size: 15px; line-height: 1.65; color: var(--gray, #7a7a78); margin-bottom: 48px; }
-    .product-screen { margin-bottom: 48px; }
+    .product-screen { margin-bottom: 56px; }
     .product-screen:last-child { margin-bottom: 0; }
+    .product-screen-layout {
+      display: grid;
+      grid-template-columns: 1fr 65%;
+      gap: 48px;
+      align-items: center;
+    }
     .product-screen-label {
       font-size: 11px;
       font-weight: 700;
@@ -217,19 +222,18 @@
       color: var(--gray, #7a7a78);
       margin-bottom: 8px;
     }
-    .product-screen h3 {
+    .product-screen-text h3 {
       font-size: 17px;
       font-weight: 700;
       color: var(--black, #1a1a1a);
       margin: 0 0 8px;
       line-height: 1.35;
     }
-    .product-screen p {
+    .product-screen-text p {
       font-size: 15px;
       line-height: 1.65;
       color: var(--gray, #7a7a78);
-      margin: 0 0 20px;
-      max-width: 560px;
+      margin: 0;
     }
     .product-screen-img {
       width: 100%;
@@ -238,6 +242,7 @@
       display: block;
     }
     body.dark .product-screen-img { border-color: #2e2e2c; }
+    @media (max-width: 700px) { .product-screen-layout { grid-template-columns: 1fr; } }
     .process-nav {
       display: flex;
       align-items: center;
@@ -523,10 +528,14 @@
         <div class="product-section">
           <h2>The Product</h2>
           <div class="product-screen">
-            <div class="product-screen-label">Sign In</div>
-            <h3>Simple, secure access for the whole team</h3>
-            <p>Authentication uses each team member's existing Rentvine Google account, keeping access simple and secure.</p>
-            <img class="product-screen-img" src="images/rentvine-uxr/uxr-signin.png" alt="Sign in screen showing Rentvine Unmoderated Testing Tool login with Google SSO" />
+            <div class="product-screen-layout">
+              <div class="product-screen-text">
+                <div class="product-screen-label">Sign In</div>
+                <h3>Simple, secure access for the whole team</h3>
+                <p>Authentication uses each team member's existing Rentvine Google account, keeping access simple and secure.</p>
+              </div>
+              <img class="product-screen-img" src="images/rentvine-uxr/uxr-signin.png" alt="Sign in screen" />
+            </div>
           </div>
         </div>
 
