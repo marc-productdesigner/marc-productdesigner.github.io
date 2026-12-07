@@ -277,7 +277,6 @@ body.dark .hero h1 .highlight:nth-child(4) {
   box-sizing: border-box;
 }
 
-.project-row:last-child { border-bottom: 1px solid var(--light-gray); }
 
 .project-row:hover { opacity: 0.85; }
 
