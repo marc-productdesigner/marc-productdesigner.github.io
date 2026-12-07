@@ -1939,6 +1939,7 @@ html.dark-init .photo-subnav a:hover {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 /* View Work primary button */
@@ -1952,7 +1953,7 @@ html.dark-init .photo-subnav a:hover {
   padding: 10px 20px;
   border-radius: 60px;
   text-decoration: none;
-  background: rgba(91, 155, 255, 0.12);
+  background: transparent;
   color: #3b6ef0;
   transition: background 0.3s cubic-bezier(0.215, 0.61, 0.355, 1), color 0.3s;
   letter-spacing: 0.01em;
@@ -1960,21 +1961,31 @@ html.dark-init .photo-subnav a:hover {
 }
 
 .hero-view-work:hover {
-  background: rgba(91, 155, 255, 0.22);
+  background: transparent;
   color: #2f5ed4;
 }
 
 body.dark .hero-view-work {
-  background: rgba(110, 174, 255, 0.14);
+  background: transparent;
   color: #82bcff;
 }
 
 body.dark .hero-view-work:hover {
-  background: rgba(110, 174, 255, 0.25);
+  background: transparent;
   color: #aad4ff;
 }
 
 .hero-view-work {
   animation: heroFadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: 0.75s;
+}
+
+.hero-view-work .btn-arrow {
+  transform: rotate(-45deg);
+  transition: transform 0.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+  flex-shrink: 0;
+}
+
+.hero-view-work:hover .btn-arrow {
+  transform: rotate(0deg);
 }
