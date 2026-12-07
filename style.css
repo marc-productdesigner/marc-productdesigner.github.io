@@ -1961,7 +1961,7 @@ html.dark-init .photo-subnav a:hover {
 }
 
 .hero-view-work:hover {
-  background: transparent;
+  background: rgba(91, 155, 255, 0.12);
   color: #2f5ed4;
 }
 
@@ -1971,7 +1971,7 @@ body.dark .hero-view-work {
 }
 
 body.dark .hero-view-work:hover {
-  background: transparent;
+  background: rgba(110, 174, 255, 0.14);
   color: #aad4ff;
 }
 
