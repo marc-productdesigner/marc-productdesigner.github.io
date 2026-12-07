@@ -203,6 +203,41 @@
     body.dark .process-logo-circle { background: #2a2a28; border-color: #3a3a38; }
     body.dark .process-logo-circle:hover { border-color: var(--gray, #9a9a98); }
     @media (max-width: 700px) { .process-header { flex-direction: column; } .process-built-with { align-items: flex-start; } }
+
+    /* ---- The Product section ---- */
+    .product-section { margin-bottom: 56px; }
+    .product-intro { font-size: 15px; line-height: 1.65; color: var(--gray, #7a7a78); margin-bottom: 48px; }
+    .product-screen { margin-bottom: 48px; }
+    .product-screen:last-child { margin-bottom: 0; }
+    .product-screen-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray, #7a7a78);
+      margin-bottom: 8px;
+    }
+    .product-screen h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--black, #1a1a1a);
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+    .product-screen p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--gray, #7a7a78);
+      margin: 0 0 20px;
+      max-width: 560px;
+    }
+    .product-screen-img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--light-gray, #e2e2de);
+      display: block;
+    }
+    body.dark .product-screen-img { border-color: #2e2e2c; }
     .process-nav {
       display: flex;
       align-items: center;
@@ -480,7 +515,20 @@
 
           goTo(0);
         })();
-        </script>
+        <div class="section-sep"></div>
+
+        <!-- THE PRODUCT -->
+        <div class="product-section">
+          <h2>The Product</h2>
+          <div class="product-screen">
+            <div class="product-screen-label">Sign In</div>
+            <h3>Simple, secure access for the whole team</h3>
+            <p>Authentication uses each team member's existing Rentvine Google account, keeping access simple and secure.</p>
+            <img class="product-screen-img" src="images/rentvine-uxr/uxr-signin.png" alt="Sign in screen showing Rentvine Unmoderated Testing Tool login with Google SSO" />
+          </div>
+        </div>
+
+                        </script>
 
                 <div class="coming-soon-badge">
           <span class="dot"></span>
