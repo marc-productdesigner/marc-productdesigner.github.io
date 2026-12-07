@@ -80,43 +80,61 @@
       }
     }
 
-    /* ---- Problem section: image + text side by side ---- */
-    .problem-with-image {
+    /* ---- Problem section ---- */
+    .problem-intro { margin-bottom: 32px; }
+    .problem-layout {
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 40px;
-      align-items: center;
-      margin-top: 4px;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 56px;
     }
-    .problem-with-image > div {
-      align-self: start;
+    .problem-img-col {
+      position: sticky;
+      top: 80px;
     }
-    .problem-with-image img {
+    .problem-img-col img {
       width: 100%;
-      border-radius: 16px;
-      display: block;
-      margin-top: -60px;
+      height: auto;
+      margin: 0;
+      border-radius: 8px;
     }
-    /* Tighten the gap between Problem h2 and the grid below */
-    h2 + .problem-with-image {
+    .problem-img-caption {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray, #aaa);
+      margin-bottom: 10px;
       margin-top: 0;
     }
-    .case-content h2:has(+ .problem-with-image),
-    h2.problem-heading {
-      margin-top: 0;
+    .problem-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .problem-num {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray, #aaa);
       margin-bottom: 8px;
     }
-    @media (max-width: 600px) {
-      .problem-with-image {
-        grid-template-columns: 1fr;
-      }
-      .problem-with-image img {
-        order: -1;
-        width: 100vw;
-        max-width: 100vw;
-        margin-left: -24px;
-        border-radius: 0;
-      }
+    .problem-col h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .problem-col p {
+      font-size: 15px;
+      color: var(--gray, #555);
+      line-height: 1.65;
+      margin: 0;
+    }
+    @media (max-width: 700px) {
+      .problem-layout { grid-template-columns: 1fr; }
+      .problem-img-col { position: static; }
     }
   </style>
 </head>
@@ -137,12 +155,33 @@
     <div class="case-body">
       <div class="case-content">
 
-        <h2 class="problem-heading">Problem</h2>
-        <div class="problem-with-image">
-          <div>
-            <p>The Rentvine design team had no way to run unmoderated user testing. I evaluated several vendors, but no single tool satisfied everything we needed within our budget.</p>
+        <h2>Problem</h2>
+        <div class="problem-intro">
+          <p>The Rentvine design team had no way to run unmoderated user testing. I evaluated several vendors, but no single tool satisfied everything we needed within our budget.</p>
+        </div>
+
+        <div class="problem-layout">
+          <div class="problem-img-col">
+            <p class="problem-img-caption">Vendors evaluated</p>
+            <img src="images/rentvine-uxr/Research_Logos_.png" alt="Vendor logos evaluated: Userbrain, UserTesting, Loop11, Lookback, Maze, dscout, UserZoom, Optimal" />
           </div>
-          <img src="images/rentvine-uxr/Research_Logos_.png" alt="Vendor logos evaluated: Userbrain, UserTesting, Loop11, Lookback, Maze, dscout, UserZoom, Optimal" />
+          <div class="problem-text-col">
+            <div class="problem-col">
+              <div class="problem-num">01</div>
+              <h3>Participant Management</h3>
+              <p>We needed a way to track our participant panel -- who had participated before, how many sessions they had joined, and which research topics they were open to.</p>
+            </div>
+            <div class="problem-col">
+              <div class="problem-num">02</div>
+              <h3>Unlimited Seats</h3>
+              <p>We wanted the whole team to have access without restrictions. Per-seat pricing would have eaten the budget before we even got started.</p>
+            </div>
+            <div class="problem-col">
+              <div class="problem-num">03</div>
+              <h3>No Extension Required</h3>
+              <p>Several tools required participants to install a browser extension just to enable camera and screen recording -- an extra step that added friction and dropout risk.</p>
+            </div>
+          </div>
         </div>
 
         <h2>Opportunity</h2>
