@@ -1932,3 +1932,49 @@ html.dark-init .photo-subnav a:hover {
   color: #67E8F9;
   border-bottom-color: #67E8F9;
 }
+
+/* Hero CTA row */
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* View Work primary button */
+.hero-view-work {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 60px;
+  text-decoration: none;
+  background: rgba(91, 155, 255, 0.12);
+  color: #3b6ef0;
+  transition: background 0.3s cubic-bezier(0.215, 0.61, 0.355, 1), color 0.3s;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.hero-view-work:hover {
+  background: rgba(91, 155, 255, 0.22);
+  color: #2f5ed4;
+}
+
+body.dark .hero-view-work {
+  background: rgba(110, 174, 255, 0.14);
+  color: #82bcff;
+}
+
+body.dark .hero-view-work:hover {
+  background: rgba(110, 174, 255, 0.25);
+  color: #aad4ff;
+}
+
+.hero-view-work {
+  animation: heroFadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.75s;
+}
