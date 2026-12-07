@@ -151,7 +151,47 @@
 
     /* ---- Process section ---- */
     .process-section { margin-bottom: 56px; }
-    .process-intro { font-size: 15px; line-height: 1.65; color: var(--gray, #7a7a78); margin-bottom: 40px; }
+    .process-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .process-header-text { flex: 1; min-width: 0; }
+    .process-header-text h2 { margin-bottom: 8px; }
+    .process-intro { font-size: 15px; line-height: 1.65; color: var(--gray, #7a7a78); margin: 0; }
+    .process-built-with {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+      padding-top: 6px;
+    }
+    .process-built-with-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray, #7a7a78);
+    }
+    .process-built-with-logos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .process-built-with-logos img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+    .process-built-with-logos img:hover { opacity: 1; }
+    body.dark .process-built-with-logos img { filter: invert(1); opacity: 0.5; }
+    body.dark .process-built-with-logos img:hover { opacity: 0.9; }
+    @media (max-width: 700px) { .process-header { flex-direction: column; } .process-built-with { align-items: flex-start; } }
     .process-nav {
       display: flex;
       align-items: center;
@@ -191,16 +231,7 @@
       padding-top: 12px;
     }
     .process-track-wrap::before,
-    .process-track-wrap::after {
-      content: '';
-      position: absolute;
-      top: 0; bottom: 0;
-      width: 48px;
-      z-index: 2;
-      pointer-events: none;
-    }
-    .process-track-wrap::before { left: 0; background: linear-gradient(to right, var(--bg, #f9f9f7), transparent); }
-    .process-track-wrap::after  { right: 0; background: linear-gradient(to left,  var(--bg, #f9f9f7), transparent); }
+    .process-track-wrap::after { display: none; }
     .process-carousel {
       display: flex;
       align-items: flex-start;
@@ -362,8 +393,19 @@
 
         <!-- PROCESS -->
         <div class="process-section">
-          <h2>Process</h2>
-          <p class="process-intro">I took full ownership of this project, from idea to working product, leading the design, building the tool, and pulling in the right people at the right moments.</p>
+          <div class="process-header">
+            <div class="process-header-text">
+              <h2>Process</h2>
+              <p class="process-intro">I took full ownership of this project, from idea to working product, leading the design, building the tool, and pulling in the right people at the right moments.</p>
+            </div>
+            <div class="process-built-with">
+              <span class="process-built-with-label">Built with</span>
+              <div class="process-built-with-logos">
+                <img src="images/rentvine-uxr/claude-logo.png" alt="Claude" title="Claude" />
+                <img src="images/rentvine-uxr/github-logo.png" alt="GitHub" title="GitHub" />
+              </div>
+            </div>
+          </div>
           <div class="process-nav">
             <div class="process-nav-controls">
               <button class="process-arrow" id="proc-prev" aria-label="Previous step" disabled>
