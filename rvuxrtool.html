@@ -375,42 +375,7 @@
     .whats-next-section h2 { margin-bottom: 12px; }
     .whats-next-body { font-size: 15px; line-height: 1.65; color: var(--gray, #7a7a78); margin: 0; max-width: 600px; }
 
-    /* ---- Lightbox ---- */
-    .lightbox-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.92);
-      z-index: 9999;
-      align-items: center;
-      justify-content: center;
-      cursor: zoom-out;
-    }
-    .lightbox-overlay.active { display: flex; }
-    .lightbox-overlay img {
-      max-width: 92vw;
-      max-height: 90vh;
-      border-radius: 8px;
-      object-fit: contain;
-      cursor: default;
-      box-shadow: 0 8px 48px rgba(0,0,0,0.6);
-    }
-    .lightbox-close {
-      position: fixed;
-      top: 20px;
-      right: 24px;
-      background: none;
-      border: none;
-      color: #fff;
-      font-size: 32px;
-      cursor: pointer;
-      line-height: 1;
-      opacity: 0.7;
-      transition: opacity 0.2s;
-    }
-    .lightbox-close:hover { opacity: 1; }
-    .product-screen-img { cursor: zoom-in; }
-  </style>
+    </style>
 </head>
 <body>
   <script src="nav.js"></script>
@@ -442,7 +407,7 @@
             <div class="problem-col">
               <div class="problem-num">01</div>
               <h3>Participant Management</h3>
-              <p>We needed a way to track our participant panel -- who had participated before, how many sessions they had joined, and which research topics they were open to.</p>
+              <p>We needed a way to track our participant panel: who had participated before, how many sessions they had joined, and which research topics they were open to.</p>
             </div>
             <div class="problem-col">
               <div class="problem-num">02</div>
@@ -452,7 +417,7 @@
             <div class="problem-col">
               <div class="problem-num">03</div>
               <h3>No Extension Required</h3>
-              <p>Several tools required participants to install a browser extension just to enable camera and screen recording -- an extra step that added friction and dropout risk.</p>
+              <p>Several tools required participants to install a browser extension just to enable camera and screen recording, an extra step that added friction and dropout risk.</p>
             </div>
           </div>
         </div>
@@ -467,7 +432,7 @@
                 <span class="goal-arrow">&#8594;</span>
                 <span class="goal-new">Organized</span>
               </div>
-              <p>Give the team a central place to track participants -- who they are, when they last joined, and what topics they want to be part of.</p>
+              <p>Give the team a central place to track participants: who they are, when they last joined, and what topics they want to be part of.</p>
             </div>
             <div class="goal-pair">
               <div class="goal-flip">
@@ -483,7 +448,7 @@
                 <span class="goal-arrow">&#8594;</span>
                 <span class="goal-new">Frictionless</span>
               </div>
-              <p>Make recording work out of the box. No extensions, no extra steps for participants -- just show up and go.</p>
+              <p>Make recording work out of the box. No extensions, no extra steps for participants. Just show up and go.</p>
             </div>
           </div>
         </div>
@@ -496,7 +461,7 @@
           <div class="process-header">
             <div class="process-header-text">
               <h2>Process</h2>
-              <p class="process-intro">I led this project end to end -- from early alignment to launch -- designing and building most of the tool myself.</p>
+              <p class="process-intro">I led this project end to end, from early alignment to launch, designing and building most of the tool myself.</p>
             </div>
             <div class="process-built-with">
               <span class="process-built-with-label">Built with</span>
@@ -718,38 +683,43 @@
 
 
   <!-- Lightbox -->
-  <div class="lightbox-overlay" id="lightbox">
-    <button class="lightbox-close" id="lightbox-close">&times;</button>
-    <img id="lightbox-img" src="" alt="" />
-  </div>
-  <script>
-    (function() {
-      var overlay = document.getElementById('lightbox');
-      var lightImg = document.getElementById('lightbox-img');
-      var closeBtn = document.getElementById('lightbox-close');
+<div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out;">
+  <button id="lightbox-close" style="position:fixed;top:20px;right:24px;background:none;border:none;color:#fff;font-size:32px;cursor:pointer;line-height:1;opacity:0.7;">&times;</button>
+  <img id="lightbox-img" src="" alt="" style="max-width:92vw;max-height:90vh;border-radius:8px;object-fit:contain;cursor:default;box-shadow:0 8px 48px rgba(0,0,0,0.6);" />
+</div>
+<script>
+  (function() {
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lightbox-img');
 
-      document.querySelectorAll('.product-screen-img').forEach(function(img) {
-        img.addEventListener('click', function() {
-          lightImg.src = img.src;
-          lightImg.alt = img.alt;
-          overlay.classList.add('active');
-          document.body.style.overflow = 'hidden';
-        });
-      });
+    function openLB(src, alt) {
+      lbImg.src = src;
+      lbImg.alt = alt || '';
+      lb.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLB() {
+      lb.style.display = 'none';
+      lbImg.src = '';
+      document.body.style.overflow = '';
+    }
 
-      function closeLightbox() {
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-      }
+    document.querySelectorAll('.product-screen-img').forEach(function(img) {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', function(e) {
+        e.stopPropagation();
+        openLB(img.src, img.alt);
+      });
+    });
 
-      closeBtn.addEventListener('click', closeLightbox);
-      overlay.addEventListener('click', function(e) {
-        if (e.target === overlay) closeLightbox();
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') closeLightbox();
-      });
-    })();
-  </script>
+    lb.addEventListener('click', function(e) {
+      if (e.target !== lbImg) closeLB();
+    });
+    document.getElementById('lightbox-close').addEventListener('click', closeLB);
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && lb.style.display === 'flex') closeLB();
+    });
+  })();
+</script>
 </body>
 </html>
