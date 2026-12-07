@@ -151,71 +151,87 @@
 
     /* ---- Process section ---- */
     .process-section { margin-bottom: 56px; }
-    .process-intro { font-size: 15px; line-height: 1.65; color: var(--gray, #7a7a78); margin-bottom: 48px; }
-    .process-timeline {
+    .process-intro { font-size: 15px; line-height: 1.65; color: var(--gray, #7a7a78); margin-bottom: 40px; }
+    .process-carousel-wrap {
+      overflow: hidden;
       position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
+      cursor: grab;
+      user-select: none;
     }
-    .process-track {
+    .process-carousel-wrap:active { cursor: grabbing; }
+    .process-carousel-wrap::before,
+    .process-carousel-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 60px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .process-carousel-wrap::before { left: 0; background: linear-gradient(to right, var(--bg, #f9f9f7), transparent); }
+    .process-carousel-wrap::after  { right: 0; background: linear-gradient(to left,  var(--bg, #f9f9f7), transparent); }
+    .process-carousel {
       display: flex;
       align-items: flex-start;
-      gap: 20px;
-      position: relative;
+      gap: 0;
+      width: max-content;
+      animation: processScroll 28s linear infinite;
     }
-    .process-spine {
+    .process-carousel:hover { animation-play-state: paused; }
+    @keyframes processScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .process-step {
+      display: flex;
+      align-items: flex-start;
+      flex-shrink: 0;
+    }
+    .process-card {
       display: flex;
       flex-direction: column;
       align-items: center;
-      flex-shrink: 0;
+      text-align: center;
+      width: 148px;
+      padding: 0 8px;
     }
-    .process-dot {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--bg, #f9f9f7);
-      border: 2px solid var(--blue, #3b6ef0);
+    .process-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--blue, #3b6ef0);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--blue, #3b6ef0);
-      letter-spacing: 0.05em;
+      margin-bottom: 14px;
       flex-shrink: 0;
-      position: relative;
-      z-index: 1;
     }
-    .process-line {
-      width: 2px;
-      flex: 1;
-      background: var(--light-gray, #e2e2de);
-      min-height: 32px;
-    }
-    .process-line.last { display: none; }
-    .process-content {
-      padding-top: 6px;
-      padding-bottom: 36px;
-    }
-    .process-label {
-      font-size: 11px;
+    .process-icon svg { width: 28px; height: 28px; }
+    .process-num {
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--blue, #3b6ef0);
       margin-bottom: 4px;
     }
-    .process-content h3 {
-      font-size: 16px;
+    .process-card h3 {
+      font-size: 13px;
       font-weight: 600;
       color: var(--black, #1a1a1a);
       margin: 0;
       line-height: 1.4;
     }
-    @media (max-width: 700px) {
-      .process-dot { width: 30px; height: 30px; font-size: 9px; }
+    .process-connector {
+      display: flex;
+      align-items: center;
+      padding-top: 28px;
+      flex-shrink: 0;
     }
+    .process-connector svg { width: 32px; height: 16px; }
+    body.dark .process-icon { background: #7eb3ff; }
+    body.dark .process-icon svg path, body.dark .process-icon svg rect, body.dark .process-icon svg circle, body.dark .process-icon svg polyline, body.dark .process-icon svg line { stroke: #141413 !important; }
+    body.dark .process-num { color: #7eb3ff; }
     
   </style>
 </head>
@@ -302,85 +318,8 @@
         <div class="process-section">
           <h2>Process</h2>
           <p class="process-intro">I took full ownership of this project, from idea to working product, leading the design, building the tool, and pulling in the right people at the right moments.</p>
-          <div class="process-timeline">
-
-            <div class="process-track">
-              <div class="process-spine">
-                <div class="process-dot">01</div>
-                <div class="process-line"></div>
-              </div>
-              <div class="process-content">
-                <div class="process-label">Align</div>
-                <h3>Alignment on features for the first iteration</h3>
-              </div>
-            </div>
-
-            <div class="process-track">
-              <div class="process-spine">
-                <div class="process-dot">02</div>
-                <div class="process-line"></div>
-              </div>
-              <div class="process-content">
-                <div class="process-label">Build</div>
-                <h3>Built the tool using Claude and GitHub</h3>
-              </div>
-            </div>
-
-            <div class="process-track">
-              <div class="process-spine">
-                <div class="process-dot">03</div>
-                <div class="process-line"></div>
-              </div>
-              <div class="process-content">
-                <div class="process-label">Review</div>
-                <h3>Reviews with the design team and VP of Product and Design</h3>
-              </div>
-            </div>
-
-            <div class="process-track">
-              <div class="process-spine">
-                <div class="process-dot">04</div>
-                <div class="process-line"></div>
-              </div>
-              <div class="process-content">
-                <div class="process-label">Iterate</div>
-                <h3>Continuous iteration based on feedback</h3>
-              </div>
-            </div>
-
-            <div class="process-track">
-              <div class="process-spine">
-                <div class="process-dot">05</div>
-                <div class="process-line"></div>
-              </div>
-              <div class="process-content">
-                <div class="process-label">Validate</div>
-                <h3>Sign-off from head of engineering and VP of Security</h3>
-              </div>
-            </div>
-
-            <div class="process-track">
-              <div class="process-spine">
-                <div class="process-dot">06</div>
-                <div class="process-line"></div>
-              </div>
-              <div class="process-content">
-                <div class="process-label">Ship-Ready</div>
-                <h3>Collaborated with a developer to finalize login, video recording, and transcript hosting</h3>
-              </div>
-            </div>
-
-            <div class="process-track">
-              <div class="process-spine">
-                <div class="process-dot">07</div>
-                <div class="process-line last"></div>
-              </div>
-              <div class="process-content">
-                <div class="process-label">Ship</div>
-                <h3>Testing and launch</h3>
-              </div>
-            </div>
-
+          <div class="process-carousel-wrap">
+            <div class="process-carousel"><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="9" r="3.5" stroke="white" stroke-width="1.5"/><circle cx="19" cy="9" r="3.5" stroke="white" stroke-width="1.5"/><path d="M3 22c0-3.314 2.686-6 6-6h10c3.314 0 6 2.686 6 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="process-num">01</div><h3>Alignment on features for the first iteration</h3></div></div><div class="process-connector"><svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="26" y2="8" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5"/><polyline points="20,3 26,8 20,13" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="20" height="14" rx="2" stroke="white" stroke-width="1.5"/><path d="M8 11l3 3-3 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="13" y1="17" x2="18" y2="17" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="process-num">02</div><h3>Built the tool using Claude and GitHub</h3></div></div><div class="process-connector"><svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="26" y2="8" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5"/><polyline points="20,3 26,8 20,13" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 6h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3V8a2 2 0 0 1 2-2z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><line x1="9" y1="11" x2="19" y2="11" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="9" y1="15" x2="15" y2="15" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="process-num">03</div><h3>Reviews with the design team and VP of Product and Design</h3></div></div><div class="process-connector"><svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="26" y2="8" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5"/><polyline points="20,3 26,8 20,13" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 14A9 9 0 0 1 20.5 7.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M23 14A9 9 0 0 1 7.5 20.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/><polyline points="18,5 21,8 18,11" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="10,17 7,20 10,23" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="process-num">04</div><h3>Continuous iteration based on feedback</h3></div></div><div class="process-connector"><svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="26" y2="8" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5"/><polyline points="20,3 26,8 20,13" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 4l8 3v7c0 5-8 10-8 10S6 19 6 14V7l8-3z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><polyline points="10,14 13,17 18,11" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="process-num">05</div><h3>Sign-off from head of engineering and VP of Security</h3></div></div><div class="process-connector"><svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="26" y2="8" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5"/><polyline points="20,3 26,8 20,13" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 22L16 12" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M16 12l2-6 4-2-2 4-4 4z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="20" r="2" stroke="white" stroke-width="1.5"/></svg></div><div class="process-num">06</div><h3>Collaborated with a developer to finalize login, video recording, and transcript hosting</h3></div></div><div class="process-connector"><svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="26" y2="8" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5"/><polyline points="20,3 26,8 20,13" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 4c3 0 7 4 7 10l-7 10-7-10c0-6 4-10 7-10z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><circle cx="14" cy="12" r="2.5" stroke="white" stroke-width="1.5"/><path d="M9 18l-3 4" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M19 18l3 4" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="process-num">07</div><h3>Testing and launch</h3></div></div><div class="process-connector"><svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="26" y2="8" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5"/><polyline points="20,3 26,8 20,13" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="9" r="3.5" stroke="white" stroke-width="1.5"/><circle cx="19" cy="9" r="3.5" stroke="white" stroke-width="1.5"/><path d="M3 22c0-3.314 2.686-6 6-6h10c3.314 0 6 2.686 6 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="process-num">01</div><h3>Alignment on features for the first iteration</h3></div></div><div class="process-connector"><svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="26" y2="8" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5"/><polyline points="20,3 26,8 20,13" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="20" height="14" rx="2" stroke="white" stroke-width="1.5"/><path d="M8 11l3 3-3 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="13" y1="17" x2="18" y2="17" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="process-num">02</div><h3>Built the tool using Claude and GitHub</h3></div></div><div class="process-connector"><svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="26" y2="8" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5"/><polyline points="20,3 26,8 20,13" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 6h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3V8a2 2 0 0 1 2-2z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><line x1="9" y1="11" x2="19" y2="11" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="9" y1="15" x2="15" y2="15" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="process-num">03</div><h3>Reviews with the design team and VP of Product and Design</h3></div></div><div class="process-connector"><svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="26" y2="8" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5"/><polyline points="20,3 26,8 20,13" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 14A9 9 0 0 1 20.5 7.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M23 14A9 9 0 0 1 7.5 20.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/><polyline points="18,5 21,8 18,11" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="10,17 7,20 10,23" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="process-num">04</div><h3>Continuous iteration based on feedback</h3></div></div><div class="process-connector"><svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="26" y2="8" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5"/><polyline points="20,3 26,8 20,13" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 4l8 3v7c0 5-8 10-8 10S6 19 6 14V7l8-3z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><polyline points="10,14 13,17 18,11" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="process-num">05</div><h3>Sign-off from head of engineering and VP of Security</h3></div></div><div class="process-connector"><svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="26" y2="8" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5"/><polyline points="20,3 26,8 20,13" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 22L16 12" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M16 12l2-6 4-2-2 4-4 4z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="20" r="2" stroke="white" stroke-width="1.5"/></svg></div><div class="process-num">06</div><h3>Collaborated with a developer to finalize login, video recording, and transcript hosting</h3></div></div><div class="process-connector"><svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="26" y2="8" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5"/><polyline points="20,3 26,8 20,13" stroke="var(--light-gray,#e2e2de)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="process-step"><div class="process-card"><div class="process-icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 4c3 0 7 4 7 10l-7 10-7-10c0-6 4-10 7-10z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><circle cx="14" cy="12" r="2.5" stroke="white" stroke-width="1.5"/><path d="M9 18l-3 4" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M19 18l3 4" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="process-num">07</div><h3>Testing and launch</h3></div></div></div>
           </div>
         </div>
 
