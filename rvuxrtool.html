@@ -369,6 +369,42 @@
     body.dark .process-arrow svg { stroke: var(--black, #f0f0ee); }
     body.dark .process-arrow:disabled:hover svg { stroke: var(--black, #f0f0ee); }
     
+
+    /* ---- Lightbox ---- */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .lightbox-overlay.active { display: flex; }
+    .lightbox-overlay img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      object-fit: contain;
+      cursor: default;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.6);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 32px;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+    .product-screen-img { cursor: zoom-in; }
   </style>
 </head>
 <body>
@@ -637,10 +673,7 @@
           </div>
         </div>
 
-                <div class="coming-soon-badge">
-          <span class="dot"></span>
-          More coming soon
-        </div>
+
 
       </div>
 
@@ -672,5 +705,40 @@
     </div>
   </div>
 
+
+  <!-- Lightbox -->
+  <div class="lightbox-overlay" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+  <script>
+    (function() {
+      var overlay = document.getElementById('lightbox');
+      var lightImg = document.getElementById('lightbox-img');
+      var closeBtn = document.getElementById('lightbox-close');
+
+      document.querySelectorAll('.product-screen-img').forEach(function(img) {
+        img.addEventListener('click', function() {
+          lightImg.src = img.src;
+          lightImg.alt = img.alt;
+          overlay.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      function closeLightbox() {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      closeBtn.addEventListener('click', closeLightbox);
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) closeLightbox();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+    })();
+  </script>
 </body>
 </html>
