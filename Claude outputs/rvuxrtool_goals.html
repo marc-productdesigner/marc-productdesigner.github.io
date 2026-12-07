@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unmoderated User Research Tool — Marc Laurente</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css?v=3" />
+  <script>if(localStorage.getItem("darkMode")!=="0")document.documentElement.classList.add("dark-init");</script>
+  <script>
+(function() {
+  var SUPABASE_URL = "https://xzprnvdfvzvwuumqythy.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_LdH4UHznTdm6dcs8g6UcTw_Lm1MR23j";
+  var sessionId = sessionStorage.getItem("_sid") || (function() {
+    var id = Math.random().toString(36).slice(2);
+    sessionStorage.setItem("_sid", id);
+    return id;
+  })();
+  var startTime = Date.now();
+  var maxScroll = 0;
+  window.addEventListener("scroll", function() {
+    var pct = Math.round((window.scrollY + window.innerHeight) / document.body.scrollHeight * 100);
+    if (pct > maxScroll) maxScroll = Math.min(pct, 100);
+  });
+  function getLocation(cb) {
+    fetch("https://ipapi.co/json/")
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (d.city) { cb({ city: d.city, country: d.country_name }); return; }
+        throw new Error("empty");
+      })
+      .catch(function() {
+        fetch("http://ip-api.com/json/?fields=city,country")
+          .then(function(r) { return r.json(); })
+          .then(function(d) { cb({ city: d.city || null, country: d.country || null }); })
+          .catch(function() { cb({}); });
+      });
+  }
+  // Set owner flag if ?me=1 in URL (run this before anything else)
+  if (new URLSearchParams(location.search).get('me') === '1') {
+    localStorage.setItem('_owner', '1');
+  }
+
+  function sendVisit() {
+    if (localStorage.getItem('_owner') === '1') return; // skip owner visits
+    getLocation(function(loc) {
+      var payload = JSON.stringify({
+        page: location.href,
+        referrer: document.referrer || "direct",
+        session_id: sessionId,
+        scroll_depth: maxScroll,
+        time_on_page: Math.round((Date.now() - startTime) / 1000),
+        city: loc.city || null,
+        country: loc.country || null,
+        user_agent: navigator.userAgent
+      });
+      fetch(SUPABASE_URL + "/rest/v1/page_views", {
+        method: "POST", keepalive: true,
+        headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY,
+                   "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: payload
+      });
+    });
+  }
+  window.addEventListener("beforeunload", sendVisit);
+  document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState === "hidden") sendVisit();
+  });
+})();
+  </script>
+  <style>
+    /* ---- Case sidebar: 5-column on desktop ---- */
+    .case-sidebar {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    @media (max-width: 600px) {
+      .case-sidebar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ---- Problem section ---- */
+    .problem-intro { margin-bottom: 32px; }
+    .problem-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 56px;
+    }
+    .problem-img-col {
+      position: sticky;
+      top: 80px;
+    }
+    .problem-img-col img {
+      width: 100%;
+      height: auto;
+      margin: 0;
+      border-radius: 8px;
+    }
+    .problem-img-caption {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray, #aaa);
+      margin-bottom: 10px;
+      margin-top: 0;
+    }
+    .problem-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .problem-num {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray, #aaa);
+      margin-bottom: 8px;
+    }
+    .problem-col h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .problem-col p {
+      font-size: 15px;
+      color: var(--gray, #555);
+      line-height: 1.65;
+      margin: 0;
+    }
+    @media (max-width: 700px) {
+      .problem-layout { grid-template-columns: 1fr; }
+      .problem-img-col { position: static; }
+    }
+
+    /* ---- Goals section ---- */
+    .goals-section { margin-bottom: 56px; }
+    .goals-intro { font-size: 15px; line-height: 1.65; margin-bottom: 36px; }
+    .goals-pairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 700px) { .goals-pairs { grid-template-columns: 1fr; } }
+    .goal-pair { }
+    .goal-flip { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .goal-old { font-size: 15px; font-weight: 600; color: var(--gray, #aaa); text-decoration: line-through; text-decoration-color: var(--gray, #ccc); }
+    .goal-arrow { font-size: 14px; color: var(--gray, #aaa); }
+    .goal-new { font-size: 15px; font-weight: 700; color: var(--black, #111); }
+    .goal-pair p { font-size: 13px; line-height: 1.6; color: var(--gray, #777); margin: 0; }
+  </style>
+</head>
+<body>
+  <script src="nav.js"></script>
+
+  <div class="case-study">
+    <div class="case-hero">
+      <p class="project-tag">Rentvine · Senior Product Designer · 2025</p>
+      <h1>Building an unmoderated user research tool from scratch.</h1>
+      <p>After evaluating vendors on the market, I built a custom unmoderated testing tool for the Rentvine design team. It includes screen and camera recording, prototype click-through, session transcripts, and participant management because no single vendor had the right combination of features at a price that made sense.</p>
+    </div>
+
+    <img class="case-cover"
+      src="images/rentvine-uxr/cover.png"
+      alt="Rentvine Unmoderated User Research Tool" />
+
+    <div class="case-body">
+      <div class="case-content">
+
+        <h2>Problem</h2>
+        <div class="problem-intro">
+          <p>The Rentvine design team had no way to run unmoderated user testing. I evaluated several vendors, but no single tool satisfied everything we needed within our budget.</p>
+        </div>
+
+        <div class="problem-layout">
+          <div class="problem-img-col">
+            <img src="images/rentvine-uxr/Research_Logos_.png" alt="Vendor logos evaluated: Userbrain, UserTesting, Loop11, Lookback, Maze, dscout, UserZoom, Optimal" style="width:100%;height:auto;border-radius:8px;margin:0;" />
+          </div>
+          <div class="problem-text-col">
+            <div class="problem-col">
+              <div class="problem-num">01</div>
+              <h3>Participant Management</h3>
+              <p>We needed a way to track our participant panel -- who had participated before, how many sessions they had joined, and which research topics they were open to.</p>
+            </div>
+            <div class="problem-col">
+              <div class="problem-num">02</div>
+              <h3>Unlimited Seats</h3>
+              <p>We wanted the whole team to have access without restrictions. Per-seat pricing would have eaten the budget before we even got started.</p>
+            </div>
+            <div class="problem-col">
+              <div class="problem-num">03</div>
+              <h3>No Extension Required</h3>
+              <p>Several tools required participants to install a browser extension just to enable camera and screen recording -- an extra step that added friction and dropout risk.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="goals-section">
+          <h2>Goals</h2>
+          <p class="goals-intro">We converted our key problems into design goals. Each problem pointed to a direction.</p>
+          <div class="goals-pairs">
+            <div class="goal-pair">
+              <div class="goal-flip">
+                <span class="goal-old">Unmanaged</span>
+                <span class="goal-arrow">&#8594;</span>
+                <span class="goal-new">Organized</span>
+              </div>
+              <p>Give the team a central place to track participants -- who they are, when they last joined, and what topics they want to be part of.</p>
+            </div>
+            <div class="goal-pair">
+              <div class="goal-flip">
+                <span class="goal-old">Restricted</span>
+                <span class="goal-arrow">&#8594;</span>
+                <span class="goal-new">Unlimited</span>
+              </div>
+              <p>Open the tool up to the whole team with no seat limits, so anyone can observe, review sessions, or run their own research without a gating cost.</p>
+            </div>
+            <div class="goal-pair">
+              <div class="goal-flip">
+                <span class="goal-old">Dependent</span>
+                <span class="goal-arrow">&#8594;</span>
+                <span class="goal-new">Frictionless</span>
+              </div>
+              <p>Make recording work out of the box. No extensions, no extra steps for participants -- just show up and go.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="coming-soon-badge">
+          <span class="dot"></span>
+          More coming soon
+        </div>
+
+      </div>
+
+      <aside>
+        <dl class="case-sidebar">
+          <div class="meta-group">
+            <dt>Company</dt>
+            <dd>Rentvine</dd>
+          </div>
+          <div class="meta-group">
+            <dt>Role</dt>
+            <dd>Senior Product Designer</dd>
+          </div>
+          <div class="meta-group">
+            <dt>Timeline</dt>
+            <dd>November 2025 – October 2026</dd>
+          </div>
+          <div class="meta-group">
+            <dt>Platform</dt>
+            <dd>Web App</dd>
+          </div>
+          <div class="meta-group">
+            <dt>Tools</dt>
+            <dd>Claude</dd>
+            <dd>GitHub</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+</body>
+</html>

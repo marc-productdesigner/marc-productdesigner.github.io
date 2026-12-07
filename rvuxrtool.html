@@ -136,6 +136,18 @@
       .problem-layout { grid-template-columns: 1fr; }
       .problem-img-col { position: static; }
     }
+
+    /* ---- Goals section ---- */
+    .goals-section { margin-bottom: 56px; }
+    .goals-intro { font-size: 15px; line-height: 1.65; margin-bottom: 36px; }
+    .goals-pairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 700px) { .goals-pairs { grid-template-columns: 1fr; } }
+    .goal-pair { }
+    .goal-flip { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .goal-old { font-size: 15px; font-weight: 600; color: var(--gray, #aaa); text-decoration: line-through; text-decoration-color: var(--gray, #ccc); }
+    .goal-arrow { font-size: 14px; color: var(--gray, #aaa); }
+    .goal-new { font-size: 15px; font-weight: 700; color: var(--black, #111); }
+    .goal-pair p { font-size: 13px; line-height: 1.6; color: var(--gray, #777); margin: 0; }
   </style>
 </head>
 <body>
@@ -162,8 +174,7 @@
 
         <div class="problem-layout">
           <div class="problem-img-col">
-            <p class="problem-img-caption">Vendors evaluated</p>
-            <img src="images/rentvine-uxr/Research_Logos_.png" alt="Vendor logos evaluated: Userbrain, UserTesting, Loop11, Lookback, Maze, dscout, UserZoom, Optimal" />
+            <img src="images/rentvine-uxr/Research_Logos_.png" alt="Vendor logos evaluated: Userbrain, UserTesting, Loop11, Lookback, Maze, dscout, UserZoom, Optimal" style="width:100%;height:auto;border-radius:8px;margin:0;" />
           </div>
           <div class="problem-text-col">
             <div class="problem-col">
@@ -184,8 +195,36 @@
           </div>
         </div>
 
-        <h2>Opportunity</h2>
-        <p>Instead of settling for a vendor that didn't meet all our needs, I built an internal tool from scratch. The goal was a lightweight research platform with screen recording so we could watch users interact with prototypes, unlimited seats so the whole team could participate, and a participant panel we could actually manage and grow over time.</p>
+        <div class="goals-section">
+          <h2>Goals</h2>
+          <p class="goals-intro">We converted our key problems into design goals. Each problem pointed to a direction.</p>
+          <div class="goals-pairs">
+            <div class="goal-pair">
+              <div class="goal-flip">
+                <span class="goal-old">Unmanaged</span>
+                <span class="goal-arrow">&#8594;</span>
+                <span class="goal-new">Organized</span>
+              </div>
+              <p>Give the team a central place to track participants -- who they are, when they last joined, and what topics they want to be part of.</p>
+            </div>
+            <div class="goal-pair">
+              <div class="goal-flip">
+                <span class="goal-old">Restricted</span>
+                <span class="goal-arrow">&#8594;</span>
+                <span class="goal-new">Unlimited</span>
+              </div>
+              <p>Open the tool up to the whole team with no seat limits, so anyone can observe, review sessions, or run their own research without a gating cost.</p>
+            </div>
+            <div class="goal-pair">
+              <div class="goal-flip">
+                <span class="goal-old">Dependent</span>
+                <span class="goal-arrow">&#8594;</span>
+                <span class="goal-new">Frictionless</span>
+              </div>
+              <p>Make recording work out of the box. No extensions, no extra steps for participants -- just show up and go.</p>
+            </div>
+          </div>
+        </div>
 
         <div class="coming-soon-badge">
           <span class="dot"></span>
