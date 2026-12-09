@@ -88,3 +88,53 @@
 
 })();
 // (patch applied below — border trace on first session visit)
+
+// AI badge entrance animation: fade up, then one shimmer.
+// Waits until the page has fully loaded and the tab is visible, then plays when each badge is actually in view.
+(function() {
+  try {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('ai-anim');
+    function show(b, delay) { setTimeout(function() { b.classList.add('ai-in'); }, delay || 0); }
+    function watch() {
+      var badges = document.querySelectorAll('.ai-badge');
+      if (!badges.length) return;
+      if (!('IntersectionObserver' in window)) {
+        badges.forEach(function(b, i) { show(b, i * 150); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries) {
+        var i = 0;
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            show(e.target, i * 150);
+            i++;
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.9, rootMargin: '0px 0px -10% 0px' });
+      badges.forEach(function(b) { io.observe(b); });
+    }
+    function whenVisible() {
+      if (document.visibilityState === 'hidden') {
+        var onVis = function() {
+          if (document.visibilityState !== 'hidden') {
+            document.removeEventListener('visibilitychange', onVis);
+            watch();
+          }
+        };
+        document.addEventListener('visibilitychange', onVis);
+      } else {
+        watch();
+      }
+    }
+    function afterLoad() {
+      // two frames after load so the first paint has happened before anything animates
+      requestAnimationFrame(function() { requestAnimationFrame(whenVisible); });
+    }
+    if (document.readyState === 'complete') afterLoad();
+    else window.addEventListener('load', afterLoad);
+  } catch (err) {
+    document.documentElement.classList.remove('ai-anim');
+  }
+})();
