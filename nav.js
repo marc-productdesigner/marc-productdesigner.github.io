@@ -90,50 +90,72 @@
 // (patch applied below — border trace on first session visit)
 
 // AI badge entrance animation: fade up, then one shimmer.
-// Waits until the page has fully loaded and the tab is visible, then plays when each badge is actually in view.
+// Each badge is picked up the moment it is parsed (no waiting for the whole page or its images),
+// and plays as soon as it is actually in view and the tab is visible.
 (function() {
   try {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.documentElement.classList.add('ai-anim');
-    function show(b, delay) { setTimeout(function() { b.classList.add('ai-in'); }, delay || 0); }
-    function watch() {
-      var badges = document.querySelectorAll('.ai-badge');
-      if (!badges.length) return;
-      if (!('IntersectionObserver' in window)) {
-        badges.forEach(function(b, i) { show(b, i * 150); });
-        return;
-      }
-      var io = new IntersectionObserver(function(entries) {
-        var i = 0;
+    var seen = [];
+    var io = null;
+    // Let the page paint and settle first, so the entrance is actually seen.
+    // Right after page load: wait for fonts + a short beat. Later (scrolling): play almost immediately.
+    function show(b) {
+      var early = performance.now() < 2500;
+      var fontsReady = (early && document.fonts && document.fonts.ready)
+        ? Promise.race([document.fonts.ready, new Promise(function(r) { setTimeout(r, 1200); })])
+        : Promise.resolve();
+      fontsReady.then(function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            setTimeout(function() { b.classList.add('ai-in'); }, early ? 450 : 100);
+          });
+        });
+      });
+    }
+    function makeObserver() {
+      if (io || !('IntersectionObserver' in window)) return;
+      io = new IntersectionObserver(function(entries) {
         entries.forEach(function(e) {
-          if (e.isIntersecting) {
-            show(e.target, i * 150);
-            i++;
-            io.unobserve(e.target);
-          }
+          if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
         });
       }, { threshold: 0.9, rootMargin: '0px 0px -10% 0px' });
-      badges.forEach(function(b) { io.observe(b); });
     }
-    function whenVisible() {
-      if (document.visibilityState === 'hidden') {
-        var onVis = function() {
-          if (document.visibilityState !== 'hidden') {
-            document.removeEventListener('visibilitychange', onVis);
-            watch();
-          }
-        };
-        document.addEventListener('visibilitychange', onVis);
-      } else {
-        watch();
+    function pick() {
+      var badges = document.querySelectorAll('.ai-badge');
+      for (var i = 0; i < badges.length; i++) {
+        var b = badges[i];
+        if (seen.indexOf(b) !== -1) continue;
+        seen.push(b);
+        if (!('IntersectionObserver' in window)) { show(b); continue; }
+        makeObserver();
+        io.observe(b);
       }
     }
-    function afterLoad() {
-      // two frames after load so the first paint has happened before anything animates
-      requestAnimationFrame(function() { requestAnimationFrame(whenVisible); });
+    // Only start watching once the tab is visible (a tab opened in the background waits until you switch to it)
+    var started = false;
+    var mo = null;
+    function begin() {
+      if (started) return;
+      started = true;
+      pick();
+      if ('MutationObserver' in window && document.readyState === 'loading') {
+        mo = new MutationObserver(pick);
+        mo.observe(document.documentElement, { childList: true, subtree: true });
+        document.addEventListener('DOMContentLoaded', function() { pick(); if (mo) mo.disconnect(); });
+      }
     }
-    if (document.readyState === 'complete') afterLoad();
-    else window.addEventListener('load', afterLoad);
+    if (document.visibilityState === 'hidden') {
+      var onVis = function() {
+        if (document.visibilityState !== 'hidden') {
+          document.removeEventListener('visibilitychange', onVis);
+          begin();
+        }
+      };
+      document.addEventListener('visibilitychange', onVis);
+    } else {
+      begin();
+    }
   } catch (err) {
     document.documentElement.classList.remove('ai-anim');
   }
