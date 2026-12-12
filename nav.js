@@ -11,8 +11,18 @@
   const isPhotoActive = photoPages.includes(currentPage);
   const isWorkActive = currentPage === 'work.html' || isPhotoActive || currentPage === 'videography.html' || currentPage === 'logos.html';
 
-  const moonSVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
-  const sunSVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+  // One persistent icon that morphs between sun and moon (the icon shows the current state).
+  // Sun: small solid circle + 8 rays. Moon: circle grows, a second circle slides in to carve the crescent, rays retract.
+  function themeIcon(id, isMoon) {
+    let rays = '';
+    for (let a = 0; a < 360; a += 45) {
+      rays += `<line x1="12" y1="2" x2="12" y2="4.2" transform="rotate(${a} 12 12)"/>`;
+    }
+    return `<svg class="theme-icon${isMoon ? ' is-moon' : ''}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">` +
+      `<mask id="${id}"><rect width="24" height="24" fill="#fff"/><circle class="tm-cut" cx="18" cy="7" r="7" fill="#000"/></mask>` +
+      `<circle class="tm-core" cx="12" cy="12" r="8" fill="currentColor" mask="url(#${id})"/>` +
+      `<g class="tm-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">${rays}</g></svg>`;
+  }
 
   // Apply dark mode: default ON unless user has explicitly turned it off
   const savedMode = localStorage.getItem('darkMode');
@@ -22,9 +32,9 @@
     document.documentElement.classList.remove('dark-init');
   }
 
-  const initIcon = isDarkSaved ? sunSVG : moonSVG;
-  const initLabel = isDarkSaved ? 'Light' : 'Dark';
-  const initMobileLabel = isDarkSaved ? 'Light mode' : 'Dark mode';
+  const initMoon = isDarkSaved; // shows the CURRENT state: moon in dark mode, sun in light mode
+  const initLabel = isDarkSaved ? 'Dark' : 'Light';
+  const initMobileLabel = isDarkSaved ? 'Dark mode' : 'Light mode';
 
   document.write(`
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +49,7 @@
     <li><a href="resume.html"${isActive('resume.html')}>Resume</a></li>
   </ul>
   <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode" onclick="window.__toggleDark()">
-    <span id="darkToggleIcon">${initIcon}</span>
+    <span id="darkToggleIcon">${themeIcon("tm-d", initMoon)}</span>
     <span id="darkToggleLabel">${initLabel}</span>
   </button>
   <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" onclick="window.__toggleMenu()">
@@ -53,7 +63,7 @@
   <a href="about.html" onclick="window.__setMenu(false)">About</a>
   <a href="resume.html" onclick="window.__setMenu(false)">Resume</a>
   <button class="mobile-dark-toggle" id="mobileDarkToggle" aria-label="Toggle dark mode" onclick="window.__toggleDark(); window.__setMenu(false)">
-    <span id="mobileDarkToggleIcon">${initIcon}</span>
+    <span id="mobileDarkToggleIcon">${themeIcon("tm-m", initMoon)}</span>
     <span id="mobileDarkToggleLabel">${initMobileLabel}</span>
   </button>
 </div>
@@ -85,11 +95,9 @@
     const label = document.getElementById('darkToggleLabel');
     const mobileIcon = document.getElementById('mobileDarkToggleIcon');
     const mobileLabel = document.getElementById('mobileDarkToggleLabel');
-    const svg = isDark ? sunSVG : moonSVG;
-    if (icon) icon.innerHTML = svg;
-    if (label) label.textContent = isDark ? 'Light' : 'Dark';
-    if (mobileIcon) mobileIcon.innerHTML = svg;
-    if (mobileLabel) mobileLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
+    document.querySelectorAll('.theme-icon').forEach(function(s) { s.classList.toggle('is-moon', isDark); });
+    if (label) label.textContent = isDark ? 'Dark' : 'Light';
+    if (mobileLabel) mobileLabel.textContent = isDark ? 'Dark mode' : 'Light mode';
   };
 
   // Border trace animation — fires once per browser session on first page load

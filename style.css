@@ -2090,3 +2090,24 @@ html.ai-anim .ai-badge.ai-in::after { animation: aiBadgeShimmer 0.9s ease-in-out
   html.ai-anim .ai-badge.ai-in,
   html.ai-anim .ai-badge.ai-in::after { animation: none; }
 }
+
+/* ===== THEME ICON: sun <-> moon morph ===== */
+.theme-icon { overflow: visible; }
+.theme-icon .tm-core,
+.theme-icon .tm-cut,
+.theme-icon .tm-rays {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.35s ease;
+}
+/* Sun (default): small disc, crescent cutter parked off-canvas, rays out */
+.theme-icon .tm-core { transform: scale(0.625); }
+.theme-icon .tm-cut { transform: translate(15px, -15px); transform-origin: 18px 7px; }
+.theme-icon .tm-rays { transform: rotate(0deg) scale(1); opacity: 1; }
+/* Moon: disc grows, cutter slides in, rays spin in and disappear */
+.theme-icon.is-moon .tm-core { transform: scale(1) rotate(-20deg); }
+.theme-icon.is-moon .tm-cut { transform: translate(0, 0); }
+.theme-icon.is-moon .tm-rays { transform: rotate(90deg) scale(0.3); opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon .tm-core, .theme-icon .tm-cut, .theme-icon .tm-rays { transition: none; }
+}
