@@ -42,22 +42,40 @@
     <span id="darkToggleIcon">${initIcon}</span>
     <span id="darkToggleLabel">${initLabel}</span>
   </button>
-  <button class="nav-toggle" aria-label="Open menu" onclick="document.querySelector('.mobile-menu').classList.add('open')">
+  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" onclick="window.__toggleMenu()">
     <span></span><span></span><span></span>
   </button>
 </nav>
 <div class="mobile-menu">
-  <button class="mobile-close" onclick="document.querySelector('.mobile-menu').classList.remove('open')">&times;</button>
-  <a href="index.html" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Home</a>
-  <a href="work.html" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Work</a>
-  <a href="about.html" onclick="document.querySelector('.mobile-menu').classList.remove('open')">About</a>
-  <a href="resume.html" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Resume</a>
-  <button class="mobile-dark-toggle" id="mobileDarkToggle" aria-label="Toggle dark mode" onclick="window.__toggleDark(); document.querySelector('.mobile-menu').classList.remove('open')">
+  
+  <a href="index.html" onclick="window.__setMenu(false)">Home</a>
+  <a href="work.html" onclick="window.__setMenu(false)">Work</a>
+  <a href="about.html" onclick="window.__setMenu(false)">About</a>
+  <a href="resume.html" onclick="window.__setMenu(false)">Resume</a>
+  <button class="mobile-dark-toggle" id="mobileDarkToggle" aria-label="Toggle dark mode" onclick="window.__toggleDark(); window.__setMenu(false)">
     <span id="mobileDarkToggleIcon">${initIcon}</span>
     <span id="mobileDarkToggleLabel">${initMobileLabel}</span>
   </button>
 </div>
 `);
+
+  // Mobile menu: the hamburger button morphs into an X and closes the menu
+  window.__setMenu = function(open) {
+    var menu = document.querySelector('.mobile-menu');
+    var btn = document.querySelector('.nav-toggle');
+    if (!menu || !btn) return;
+    menu.classList.toggle('open', !!open);
+    btn.classList.toggle('is-open', !!open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  window.__toggleMenu = function() {
+    var menu = document.querySelector('.mobile-menu');
+    window.__setMenu(!(menu && menu.classList.contains('open')));
+  };
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') window.__setMenu(false); });
+  window.addEventListener('resize', function() { if (window.innerWidth > 900) window.__setMenu(false); });
 
   // Global toggle function
   window.__toggleDark = function() {
