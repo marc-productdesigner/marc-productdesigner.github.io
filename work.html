@@ -556,6 +556,123 @@
     })();
   </script>
 
+  <script>
+    // Work page tab tracking (tab-tracking). Separate from the page tracker in <head>, which is untouched.
+    // Writes to the same page_views table using virtual page paths:
+    //   /work.html/view/<tab>        one row per tab view (time_on_page + scroll_depth for that tab)
+    //   /work.html/click/<tab>       one row per tab click
+    //   /work.html/click/project/<x> one row per project card click
+    (function() {
+      try {
+        var SUPABASE_URL = "https://xzprnvdfvzvwuumqythy.supabase.co";
+        var SUPABASE_KEY = "sb_publishable_LdH4UHznTdm6dcs8g6UcTw_Lm1MR23j";
+        var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+        var sessionId = sessionStorage.getItem("_sid") || (function() {
+          var id = Math.random().toString(36).slice(2);
+          sessionStorage.setItem("_sid", id);
+          return id;
+        })();
+
+        function isOwner() { try { return localStorage.getItem('_owner') === '1'; } catch (e) { return false; } }
+
+        // Location: looked up once per session and reused
+        var loc = null, waiting = [], fetching = false;
+        try { loc = JSON.parse(sessionStorage.getItem('_loc') || 'null'); } catch (e) {}
+        function done(l) {
+          loc = l || {};
+          try { sessionStorage.setItem('_loc', JSON.stringify(loc)); } catch (e) {}
+          var q = waiting; waiting = []; q.forEach(function(cb) { cb(loc); });
+        }
+        function getLoc(cb) {
+          if (loc) { cb(loc); return; }
+          waiting.push(cb);
+          if (fetching) return;
+          fetching = true;
+          fetch("https://ipapi.co/json/").then(function(r) { return r.json(); }).then(function(d) {
+            if (d.city) { done({ city: d.city, country: d.country_name }); return; }
+            throw new Error("empty");
+          }).catch(function() {
+            fetch("https://ip-api.com/json/?fields=city,country").then(function(r) { return r.json(); })
+              .then(function(d) { done({ city: d.city || null, country: d.country || null }); })
+              .catch(function() { done({}); });
+          });
+        }
+
+        function send(path, seconds, scroll) {
+          if (isOwner()) return;
+          var row = {
+            page: location.origin + path,
+            referrer: document.referrer || "direct",
+            session_id: sessionId,
+            scroll_depth: scroll,
+            time_on_page: seconds,
+            user_agent: navigator.userAgent
+          };
+          if (isLocal) { console.log('[tab tracking, local preview: not sent]', JSON.stringify(row)); return; }
+          getLoc(function(l) {
+            row.city = l.city || null;
+            row.country = l.country || null;
+            fetch(SUPABASE_URL + "/rest/v1/page_views", {
+              method: "POST", keepalive: true,
+              headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY,
+                         "Content-Type": "application/json", "Prefer": "return=minimal" },
+              body: JSON.stringify(row)
+            });
+          });
+        }
+
+        function pct() { return Math.min(100, Math.round((window.scrollY + window.innerHeight) / document.body.scrollHeight * 100)); }
+        function currentKey() {
+          var t = document.querySelector('.work-tab.active');
+          var top = t ? t.dataset.panel : 'product';
+          if (top === 'photography') {
+            var sub = document.querySelector('.photo-tab-inner.active');
+            return 'photography/' + (sub ? sub.dataset.subpanel : 'fashion');
+          }
+          return top;
+        }
+
+        // One tracked "view" at a time: counts time only while the tab is visible, tracks deepest scroll
+        var cur = null;
+        function begin(key) {
+          cur = { key: key, ms: 0, from: document.visibilityState === 'visible' ? Date.now() : null, max: pct() };
+        }
+        function end() {
+          if (!cur) return;
+          var ms = cur.ms + (cur.from ? Date.now() - cur.from : 0);
+          send('/work.html/view/' + cur.key, Math.round(ms / 1000), cur.max);
+          cur = null;
+        }
+        window.addEventListener('scroll', function() { if (cur) { var v = pct(); if (v > cur.max) cur.max = v; } }, { passive: true });
+        document.addEventListener('visibilitychange', function() {
+          if (document.visibilityState === 'hidden') end();
+          else if (!cur) begin(currentKey());
+        });
+        window.addEventListener('pagehide', end);
+
+        function onTab() {
+          var key = currentKey();
+          send('/work.html/click/' + key, 0, pct());
+          if (cur && cur.key === key) return; // clicked the tab that was already open
+          end();
+          begin(key);
+        }
+        document.querySelectorAll('.work-tab, .photo-tab-inner').forEach(function(t) { t.addEventListener('click', onTab); });
+
+        document.querySelectorAll('.work-projects-list a.project-row').forEach(function(a) {
+          function onProject() {
+            var slug = (a.getAttribute('href') || '').replace(/^\//, '').replace(/\.html$/, '');
+            send('/work.html/click/project/' + slug, 0, pct());
+          }
+          a.addEventListener('click', onProject);
+          a.addEventListener('auxclick', onProject);
+        });
+
+        begin(currentKey());
+      } catch (err) { /* tracking must never break the page */ }
+    })();
+  </script>
+
   <div id="photo-lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out;">
     <button id="photo-lightbox-close" style="position:fixed;top:20px;right:24px;background:none;border:none;color:#fff;font-size:32px;cursor:pointer;line-height:1;opacity:0.7;">&times;</button>
     <img id="photo-lightbox-img" src="" alt="" style="max-width:92vw;max-height:90vh;border-radius:8px;object-fit:contain;cursor:default;box-shadow:0 8px 48px rgba(0,0,0,0.6);" />
