@@ -214,8 +214,10 @@ async function testForm(id) {
   const d = t ? JSON.parse(JSON.stringify(t)) : { id: uid(), name: '', desc: '', password: '', folderId: '', welcome: '', thanks: '', scenario: '', tasks: [], questions: [] };
   const sync = () => { const v = i => { const e = $('#' + i); return e ? e.value : d[i]; }; Object.assign(d, { name: v('name'), desc: v('desc'), password: v('password'), folderId: v('folderId'), welcome: v('welcome'), thanks: v('thanks'), scenario: v('scenario') });
     $$('[data-task]').forEach(e => { const k = d.tasks[+e.dataset.task]; k.title = $('.tt', e).value; k.instructions = $('.ti', e).value; k.url = $('.tu', e).value; });
-    $$('[data-q]').forEach(e => { const k = d.questions[+e.dataset.q]; k.text = $('.qt', e).value; const o = $('.qo', e); if (o) k.options = o.value.split('\n'); }); };
+    $$('[data-q]').forEach(e => { const k = d.questions[+e.dataset.q]; k.text = $('.qt', e).value; const o = $$('.qo-i', e); if (o.length) k.options = o.map(x => x.value); }); };
+  const optRows = o => (o || []).map((v, j) => `<div class="opt-row"><input type="text" class="qo-i" value="${h(v)}" placeholder="Choice ${j + 1}">${j >= 2 ? `<button type="button" class="btn sm danger" data-ro="${j}" aria-label="Delete choice ${j + 1}">Delete</button>` : ''}</div>`).join('');
   const draw = () => {
+    d.questions.forEach(k => { if (k.type === 'choice') { k.options = k.options || []; while (k.options.length < 2) k.options.push(''); } });
     shell('new', `<div class="page narrow"><div class="eyebrow">${id ? 'Edit test' : 'New test'}</div><h1 style="margin:4px 0 4px">${id ? 'Edit test' : 'Create a test'}</h1><p class="muted" style="margin:0 0 18px">Define the scenario, tasks, and post-task questions. You can edit everything later.</p>
     <form id="tf"><div class="sec"><h3>Basics</h3><label class="field"><span>Test name</span><input type="text" id="name" value="${h(d.name)}" required></label>
       <label class="field"><span>Test description</span><textarea id="desc">${h(d.desc)}</textarea></label>
@@ -231,16 +233,26 @@ async function testForm(id) {
     <div class="sec"><h3>Post-task questions</h3>${d.questions.length ? '' : '<p class="muted small">No questions yet.</p>'}
       ${d.questions.map((k, i) => `<div class="item" data-q="${i}"><div class="ih">${{ text: 'Text', rating: 'Rating (1–5)', choice: 'Multiple choice' }[k.type]}<button type="button" class="btn sm danger" data-rq="${i}">Remove</button></div>
         <label class="field" style="margin:0 0 8px"><span>Question</span><input type="text" class="qt" value="${h(k.text)}"></label>
-        ${k.type === 'choice' ? `<label class="field" style="margin:0"><span>Options (one per line)</span><textarea class="qo">${h((k.options || []).join('\n'))}</textarea></label>` : ''}</div>`).join('')}
+        ${k.type === 'choice' ? `<div class="field" style="margin:0"><span>Choices</span><div class="opts">${optRows(k.options)}</div><button type="button" class="btn sm" data-ao>+ Add a choice</button></div>` : ''}</div>`).join('')}
       <div style="display:flex;gap:8px"><button type="button" class="btn" data-aq="text">+ Text</button><button type="button" class="btn" data-aq="rating">+ Rating</button><button type="button" class="btn" data-aq="choice">+ Multiple choice</button></div></div>
     <div class="formfoot"><a class="btn" href="${id ? '#/tests/' + id : '#/tests'}">Cancel</a><button class="btn primary">${id ? 'Save changes' : 'Create test'}</button></div></form></div>`);
     $('#at').onclick = () => { sync(); d.tasks.push({ id: uid(), title: '', instructions: '', url: '' }); draw(); };
     $$('[data-rt]').forEach(b => b.onclick = () => { sync(); d.tasks.splice(+b.dataset.rt, 1); draw(); });
-    $$('[data-aq]').forEach(b => b.onclick = () => { sync(); d.questions.push({ id: uid(), type: b.dataset.aq, text: '', options: b.dataset.aq === 'choice' ? ['Yes', 'No'] : [] }); draw(); });
+    $$('[data-aq]').forEach(b => b.onclick = () => { sync(); d.questions.push({ id: uid(), type: b.dataset.aq, text: '', options: b.dataset.aq === 'choice' ? ['', ''] : [] }); draw(); });
     $$('[data-rq]').forEach(b => b.onclick = () => { sync(); d.questions.splice(+b.dataset.rq, 1); draw(); });
+    $$('[data-q]').forEach(e => {
+      const box = $('.opts', e); if (!box) return;
+      const vals = () => $$('.qo-i', e).map(x => x.value);
+      const bindDel = () => $$('[data-ro]', e).forEach(b => b.onclick = () => { const o = vals(); o.splice(+b.dataset.ro, 1); box.innerHTML = optRows(o); bindDel(); });
+      bindDel();
+      $('[data-ao]', e).onclick = () => { const o = vals(); o.push(''); box.innerHTML = optRows(o); bindDel(); $$('.qo-i', e).pop().focus(); };
+      box.onkeydown = ev => { if (ev.key === 'Enter' && ev.target.classList.contains('qo-i')) { ev.preventDefault(); $('[data-ao]', e).click(); } };
+    });
     $('#tf').onsubmit = async e => {
       e.preventDefault(); sync();
       d.tasks = d.tasks.filter(k => k.title.trim() || k.instructions.trim() || k.url.trim());
+      const bad = d.questions.find(k => k.text.trim() && k.type === 'choice' && (k.options || []).filter(o => o.trim()).length < 2);
+      if (bad) { toast('Each multiple choice question needs at least 2 choices'); return; }
       d.questions = d.questions.filter(k => k.text.trim()).map(k => ({ ...k, options: (k.options || []).map(o => o.trim()).filter(Boolean) }));
       if (!t) { const all = await DB.all('tests'); let s = slugify(d.name), n = 2, base = s; while (all.some(x => x.slug === s)) s = base + '-' + n++; d.slug = s; d.created = Date.now(); } else { d.slug = t.slug; d.created = t.created; }
       await DB.put('tests', d); toast(id ? 'Test updated' : 'Test created'); location.hash = '#/tests/' + d.id;

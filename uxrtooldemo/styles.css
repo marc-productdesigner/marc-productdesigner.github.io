@@ -161,3 +161,6 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
 .signin .btn.primary:active{transform:none}
 .signin .err{margin:0 0 14px;padding:9px 12px;border-radius:8px;background:color-mix(in srgb,var(--danger) 12%,transparent);border:1px solid color-mix(in srgb,var(--danger) 35%,transparent);font-size:12.5px}
 .signin .err:empty{display:none}
+
+.opt-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}.opt-row input{flex:1}
+.opts+.btn{margin-top:2px}
