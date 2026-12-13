@@ -99,12 +99,26 @@ function helpModal() {
 /* ---------- dashboard ---------- */
 async function dashboard() {
   const [T, S, F] = await Promise.all([DB.all('tests'), DB.all('sessions'), DB.all('folders')]);
-  const hr = new Date().getHours(), g = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+  const hr = new Date().getHours(), g = hr >= 5 && hr < 12 ? 'Good morning' : hr >= 12 && hr < 17 ? 'Good afternoon' : 'Good evening';
   shell('home', `<div class="page"><div class="card hero"><div><div class="eyebrow">Research</div><h1>${g}!</h1>
     <p>Run unmoderated user tests against a prototype URL. Create a test, share the link, take it for a spin — webcam, mic, and screen are recorded — and come back here to review the session.</p>
     <p class="small">Need a refresher? Tap <b>Help</b> in the side nav for the full walkthrough.</p>
     <div class="row"><a class="btn primary" href="#/tests/new">Create a test</a><a class="btn" href="#/tests">View all tests</a></div></div>
-    <div class="mock"><div class="glow"></div><div class="win"><div class="dots"><b></b><b></b><b></b></div><i></i><i class="g"></i><i></i><div class="bar"></div></div></div></div>
+    <div class="mock"><svg class="mockart" viewBox="0 0 450 316" aria-hidden="true" focusable="false">
+<defs><radialGradient id="mkGlow"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></radialGradient>
+<filter id="mkShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".35"/></filter></defs>
+<circle cx="222" cy="160" r="146" fill="url(#mkGlow)" style="stroke:var(--accent);stroke-opacity:.18" stroke-width="1"/>
+<g transform="rotate(-8 114 188)"><rect x="60" y="132" width="108" height="112" rx="10" style="fill:var(--panel2);stroke:var(--border)" opacity=".75"/><circle cx="91" cy="170" r="10" style="fill:var(--accent)" opacity=".85"/><rect x="82" y="197" width="68" height="5" rx="2.5" style="fill:var(--border)"/><rect x="82" y="209" width="48" height="5" rx="2.5" style="fill:var(--border)"/></g>
+<g transform="rotate(7 352 106)"><rect x="285" y="62" width="135" height="88" rx="10" style="fill:var(--panel2);stroke:var(--border)" opacity=".75"/><rect x="336" y="86" width="62" height="5" rx="2.5" style="fill:var(--border)"/><rect x="336" y="99" width="46" height="5" rx="2.5" style="fill:var(--border)"/><circle cx="324" cy="132" r="8" style="fill:var(--accent)" opacity=".85"/></g>
+<g filter="url(#mkShadow)"><rect x="113" y="65" width="222" height="180" rx="10" style="fill:var(--panel2);stroke:var(--border)"/></g>
+<circle cx="128" cy="79" r="3.5" style="fill:var(--muted)" opacity=".45"/><circle cx="139" cy="79" r="3.5" style="fill:var(--muted)" opacity=".45"/><circle cx="150" cy="79" r="3.5" style="fill:var(--muted)" opacity=".45"/><circle cx="319" cy="79" r="4" fill="#d9534f"/>
+<path d="M113.5 93.5H334.5" style="stroke:var(--border)"/>
+<rect x="127" y="107" width="192" height="41" rx="6" style="fill:var(--accent);fill-opacity:.13;stroke:var(--accent);stroke-opacity:.4"/><rect x="139" y="119" width="70" height="7" rx="3.5" style="fill:var(--accent)"/><rect x="139" y="133" width="109" height="4" rx="2" style="fill:var(--accent)" opacity=".45"/>
+<rect x="128" y="159" width="191" height="6" rx="3" style="fill:var(--border)"/><rect x="128" y="172" width="155" height="6" rx="3" style="fill:var(--border)"/><rect x="128" y="185" width="172" height="6" rx="3" style="fill:var(--border)"/>
+<rect x="128" y="207" width="109" height="26" rx="5" style="fill:var(--accent)"/><rect x="143" y="217" width="54" height="5" rx="2.5" fill="#fff" opacity=".92"/>
+<circle cx="310" cy="220" r="13" style="fill:var(--panel);stroke:var(--border)"/><circle cx="310" cy="220" r="7" style="fill:var(--bg);stroke:var(--border)"/><circle cx="310" cy="220" r="2.5" style="fill:var(--muted)" opacity=".6"/>
+<path d="M234 205v21l5.2-5 4.2 9.2 3.6-1.7-4.2-9h7z" fill="#fff" stroke="#1a1c1f" stroke-width="1.2" stroke-linejoin="round"/>
+</svg></div></div>
     <div class="stats"><a class="stat" href="#/tests"><small>Tests <span>→</span></small><b>${T.length}</b></a><a class="stat" href="#/tests"><small>Sessions recorded <span>→</span></small><b>${S.length}</b></a><a class="stat" href="#/folders"><small>Folders <span>→</span></small><b>${F.length}</b></a></div></div>`);
 }
 

@@ -134,3 +134,5 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
 
 /* logo: black artwork, shown white on the dark theme */
 :root:not([data-theme=light]) .logo-img{filter:brightness(0) invert(1)}
+
+.mock .mockart{width:100%;max-width:450px;height:auto;display:block;position:relative;z-index:1}
