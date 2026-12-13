@@ -685,9 +685,9 @@ aside {
   max-width: 900px;
 }
 
-/* Testimonial phrase highlights (yellow, same as homepage carousel) */
+/* Testimonial phrase highlights (light blue, same as homepage carousel) */
 .t-hl {
-  background: #fadd6b;
+  background: #82BCFF;
   color: #1a1a1a;
   padding: 1px 4px;
   border-radius: 3px;
@@ -2155,7 +2155,7 @@ html.ai-anim .ai-badge.ai-in::after { animation: aiBadgeShimmer 0.9s ease-in-out
 .tc-in { flex: none; display: grid; place-items: center; width: 44px; height: 44px; color: var(--gray); transition: color 0.2s; }
 .tc-in:hover { color: var(--black); }
 .tc-quote { margin: 0; font-style: normal; font-weight: 500; font-size: clamp(1.1rem, 2.1vw, 1.45rem); line-height: 1.75; color: var(--black); }
-.tc-hl { background: #fadd6b; color: #1a1a1a; padding: 1px 4px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.tc-hl { background: #82BCFF; color: #1a1a1a; padding: 1px 4px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .tc-cta { display: flex; align-items: center; justify-content: center; }
 .tc-controls { display: flex; align-items: center; justify-content: center; gap: 48px; margin-top: 48px; }
 .tc-arrow { display: grid; place-items: center; background: none; border: 0; padding: 10px; border-radius: 50%; color: var(--black); cursor: pointer; transition: background 0.2s, transform 0.2s; -webkit-tap-highlight-color: transparent; }
