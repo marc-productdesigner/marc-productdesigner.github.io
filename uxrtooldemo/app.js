@@ -49,9 +49,14 @@ const icons = {
   home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>', plus: '<path d="M12 5v14M5 12h14"/>', tests: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8"/>',
   folder: '<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>', users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 4a3.5 3.5 0 010 7M22 20c0-3-2-5-5-5.5"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/>', out: '<path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 16l-4-4 4-4M6 12h10"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>'
 };
 const ico = n => `<svg viewBox="0 0 24 24">${icons[n]}</svg>`;
+const themeIcon = isMoon => {
+  let rays = ''; for (let a = 0; a < 360; a += 45) rays += `<line x1="12" y1="2" x2="12" y2="4.2" transform="rotate(${a} 12 12)"/>`;
+  return `<svg class="theme-icon${isMoon ? ' is-moon' : ''}" viewBox="0 0 24 24" aria-hidden="true"><mask id="tmk"><rect width="24" height="24" fill="#fff"/><circle class="tm-cut" cx="18" cy="7" r="7" fill="#000"/></mask><circle class="tm-core" cx="12" cy="12" r="8" fill="currentColor" mask="url(#tmk)"/><g class="tm-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">${rays}</g></svg>`;
+};
 
 /* ---------- auth ---------- */
 const authed = () => sessionStorage.getItem('uxr_auth') === '1';
@@ -78,11 +83,26 @@ function shell(active, inner) {
   app.innerHTML = `<div class="shell"><aside class="side"><div class="brand">${logoHTML()}<div class="tagline">Unmoderated Testing Tool</div></div>
     <nav class="nav" style="display:flex;flex-direction:column;flex:1">${nav.map(n => `<a href="${n[0]}" class="${active === n[3] ? 'on' : ''}">${ico(n[2])}${n[1]}</a>`).join('')}
     <div class="bottom"><button id="help">${ico('help')}Help</button><button id="out">${ico('out')}Sign out</button></div></nav></aside>
-    <div class="main"><div class="top"><div class="search"><input type="search" id="q" placeholder="Search tests, folders, participants…" autocomplete="off"><div class="results" id="qr" hidden></div></div>
-    <button class="iconbtn" id="theme" title="Toggle light / dark">${ico('sun').replace('<svg', '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"')}</button></div>
+    <div class="main"><div class="top"><div class="mbrand">${logoHTML()}<div class="tagline">Unmoderated Testing Tool</div></div><div class="search"><input type="search" id="q" placeholder="Search tests, folders, participants…" autocomplete="off"><div class="results" id="qr" hidden></div></div>
+    <button class="iconbtn sbtn" id="sbtn" type="button" aria-label="Search">${ico('search')}</button>
+    <button class="iconbtn" id="theme" title="Toggle light / dark" aria-label="${document.documentElement.dataset.theme !== 'light' ? 'Switch to light mode' : 'Switch to dark mode'}">${themeIcon(document.documentElement.dataset.theme !== 'light')}</button>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button></div>
+    <div class="mmenu" id="mmenu">${nav.map(n => `<a href="${n[0]}" class="${active === n[3] ? 'on' : ''}">${ico(n[2])}${n[1]}</a>`).join('')}
+      <div class="msep"></div><button id="mhelp" type="button">${ico('help')}Help</button><button id="mout" type="button">${ico('out')}Sign out</button></div>
     <div id="view">${inner}</div></div></div>`;
+  document.body.style.overflow = '';
   $('#out').onclick = () => { sessionStorage.removeItem('uxr_auth'); route(); };
-  $('#theme').onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('uxr_theme', d.dataset.theme); } catch (e) { } };
+  $('#theme').onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('uxr_theme', d.dataset.theme); } catch (e) { } const dark = d.dataset.theme !== 'light'; $('#theme .theme-icon').classList.toggle('is-moon', dark); $('#theme').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); };
+  const burger = $('#burger'), mm = $('#mmenu');
+  const setMenu = o => { burger.classList.toggle('is-open', o); $('.top').classList.toggle('menu-open', o); if (o) $('.top').classList.remove('searching'); burger.setAttribute('aria-expanded', o); mm.classList.toggle('open', o); document.body.style.overflow = o ? 'hidden' : ''; if (o) mm.style.top = $('.top').getBoundingClientRect().bottom + 'px'; };
+  burger.onclick = () => setMenu(!mm.classList.contains('open'));
+  $$('a', mm).forEach(a => a.onclick = () => setMenu(false));
+  $('#mhelp').onclick = () => { setMenu(false); helpModal(); };
+  $('#mout').onclick = () => { setMenu(false); sessionStorage.removeItem('uxr_auth'); route(); };
+  if (window._mkey) removeEventListener('keydown', window._mkey); if (window._mwide) removeEventListener('resize', window._mwide);
+  window._mkey = e => { if (e.key === 'Escape' && mm.classList.contains('open')) setMenu(false); };
+  window._mwide = () => { if (innerWidth > 820 && mm.classList.contains('open')) setMenu(false); else if (mm.classList.contains('open')) mm.style.top = $('.top').getBoundingClientRect().bottom + 'px'; };
+  addEventListener('keydown', window._mkey); addEventListener('resize', window._mwide);
   $('#help').onclick = helpModal;
   const q = $('#q'), qr = $('#qr');
   q.oninput = async () => {
@@ -91,7 +111,10 @@ function shell(active, inner) {
     const r = [...T.filter(t => t.name.toLowerCase().includes(s)).map(t => [`#/tests/${t.id}`, t.name, 'Test']), ...F.filter(f => f.name.toLowerCase().includes(s)).map(f => ['#/folders', f.name, 'Folder']), ...P.filter(p => (p.name + p.email + p.company).toLowerCase().includes(s)).map(p => ['#/participants', p.name, 'Participant'])];
     qr.hidden = false; qr.innerHTML = r.length ? r.map(x => `<a href="${x[0]}">${h(x[1])}<small>${x[2]}</small></a>`).join('') : '<a style="color:var(--muted)">No matches</a>';
   };
-  q.onblur = () => setTimeout(() => qr.hidden = true, 200);
+  const topBar = $('.top');
+  $('#sbtn').onclick = () => { topBar.classList.add('searching'); q.focus(); };
+  q.onkeydown = e => { if (e.key === 'Escape') q.blur(); };
+  q.onblur = () => setTimeout(() => { qr.hidden = true; topBar.classList.remove('searching'); }, 200);
 }
 function helpModal() {
   modal(`<h2>How it works</h2><ol style="padding-left:18px;line-height:1.8"><li><b>Add participants</b> (optional) manually or import a CSV.</li><li><b>Create a test</b>: scenario, tasks (prototype link or plain instructions) and post-task questions.</li><li><b>Share the link</b> shown on the test page. Participants enter their email and the test password.</li><li>They grant camera, mic and screen access, then work through each task while everything is recorded.</li><li><b>Review results</b>: completion, time per task, answers and the recordings.</li></ol>
