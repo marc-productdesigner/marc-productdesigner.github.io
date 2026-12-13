@@ -56,13 +56,15 @@ const ico = n => `<svg viewBox="0 0 24 24">${icons[n]}</svg>`;
 /* ---------- auth ---------- */
 const authed = () => sessionStorage.getItem('uxr_auth') === '1';
 function loginView() {
-  app.innerHTML = `<div class="center"><form class="login" id="lf" autocomplete="off">
+  const eyeOn = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', eyeOff = '<path d="M3 3l18 18M10.6 6.2A10 10 0 0112 6c6.4 0 10 6 10 6a17 17 0 01-3.2 3.9M6.6 6.7C3.9 8.5 2 12 2 12s3.6 6 10 6c1.5 0 2.8-.3 4-.8M9.9 9.9a3 3 0 004.2 4.2"/>';
+  app.innerHTML = `<div class="center login-bg"><form class="login signin" id="lf" autocomplete="off">
     ${logoHTML()}<div class="tagline">Unmoderated Testing Tool</div>
-    <p class="welcome">Thank you for your patience. It is finally here!</p><p class="sub">Sign in to continue.</p>
-    <div class="card"><div class="err" id="er"></div>
-      <label class="field"><span>Username</span><input type="text" id="u" autocomplete="username" autofocus></label>
-      <label class="field"><span>Password</span><input type="password" id="p" autocomplete="current-password"></label>
+    <p class="sub">Sign in to continue.</p>
+    <div class="card"><div class="err" id="er" role="alert"></div>
+      <label class="field"><span>Username</span><div class="inp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><input type="text" id="u" autocomplete="username" autofocus></div></label>
+      <label class="field"><span>Password</span><div class="inp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><input type="password" id="p" autocomplete="current-password"><button type="button" class="eye" id="eye" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true">${eyeOn}</svg></button></div></label>
       <button class="btn primary block" type="submit">Sign in</button></div></form></div>`;
+  $('#eye').onclick = () => { const i = $('#p'), show = i.type === 'password'; i.type = show ? 'text' : 'password'; $('#eye').setAttribute('aria-label', show ? 'Hide password' : 'Show password'); $('#eye svg').innerHTML = show ? eyeOff : eyeOn; i.focus(); };
   $('#lf').onsubmit = e => {
     e.preventDefault();
     if ($('#u').value.trim() === AUTH_USER && $('#p').value === AUTH_PASS) { sessionStorage.setItem('uxr_auth', '1'); location.hash = '#/'; route(); }

@@ -136,3 +136,28 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
 :root:not([data-theme=light]) .logo-img{filter:brightness(0) invert(1)}
 
 .mock .mockart{width:100%;max-width:450px;height:auto;display:block;position:relative;z-index:1}
+
+/* modern sign-in */
+.login-bg{background:radial-gradient(60% 55% at 50% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),var(--bg)}
+.signin{max-width:400px;animation:loginIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes loginIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.signin{animation:none}}
+.signin .logo-img{height:38px}
+.signin .tagline{margin:12px 0 20px}
+.signin .sub{font-size:14px;color:var(--muted);margin:0 0 20px}
+.signin .card{padding:28px;border-radius:16px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(8px);box-shadow:0 24px 60px -24px rgba(0,0,0,.65)}
+[data-theme=light] .signin .card{box-shadow:0 20px 50px -26px rgba(20,24,26,.3)}
+.signin .field{margin-bottom:16px}
+.signin .field>span{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:500;margin-bottom:7px}
+.inp{position:relative;display:flex;align-items:center}
+.inp>svg{position:absolute;left:14px;width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.signin .inp input{height:46px;padding:0 44px 0 42px;border-radius:10px;font-size:14.5px;transition:border-color .15s,box-shadow .15s}
+.signin .inp input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.eye{position:absolute;right:6px;width:34px;height:34px;border:0;background:none;border-radius:8px;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
+.eye:hover{color:var(--text);background:var(--panel)}
+.eye svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.signin .btn.primary{height:46px;border-radius:10px;font-size:14.5px;font-weight:600;margin-top:6px;background:linear-gradient(180deg,var(--accent-h),var(--accent));box-shadow:0 8px 20px -8px color-mix(in srgb,var(--accent) 70%,transparent);transition:transform .12s,filter .12s}
+.signin .btn.primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.signin .btn.primary:active{transform:none}
+.signin .err{margin:0 0 14px;padding:9px 12px;border-radius:8px;background:color-mix(in srgb,var(--danger) 12%,transparent);border:1px solid color-mix(in srgb,var(--danger) 35%,transparent);font-size:12.5px}
+.signin .err:empty{display:none}
