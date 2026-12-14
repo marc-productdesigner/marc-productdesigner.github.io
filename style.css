@@ -2430,6 +2430,4 @@ html.ai-anim .ai-badge.ai-done { animation: none !important; opacity: 1 !importa
 html.ai-anim .ai-badge.ai-done::after { animation: none !important; opacity: 0 !important; }
 .ai-badge, .ai-badge:hover { cursor: inherit; }
 
-/* Badges: no fade-up entrance. They are always visible; only the white shimmer plays when they scroll into view. */
-html.ai-anim .ai-badge:not(.ai-in) { opacity: 1; transform: none; }
-html.ai-anim .ai-badge.ai-in { animation: none; }
+/* Badges: fade-up entrance plus one shimmer when first seen; frozen afterwards (ai-done) so hover never replays it. */
