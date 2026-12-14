@@ -10,7 +10,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" /></noscript>
   <script>
 (function() {
   var SUPABASE_URL = "https://xzprnvdfvzvwuumqythy.supabase.co";
@@ -304,6 +305,14 @@
     @keyframes glimMask { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
     @keyframes glimBg { from { opacity: 0; filter: brightness(2.2) blur(8px); } to { opacity: 1; filter: none; } }
     @keyframes glimSweep { 0% { transform: translateX(-70vw) skewX(-14deg); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(125vw) skewX(-14deg); opacity: 0; } }
+    @media (hover: none), (max-width: 700px) {
+      .app.glim { -webkit-mask-image: none; mask-image: none; animation: glimFade .55s ease both; }
+      .bg.glim { animation: glimFade .5s ease both; }
+      .glim-sweep { filter: none; mix-blend-mode: normal; animation: glimSweep .9s cubic-bezier(.45,.05,.25,1) both;
+        background: linear-gradient(90deg, transparent 0%, rgba(130,188,255,.08) 35%, rgba(190,200,255,.28) 52%, rgba(184,166,255,.1) 70%, transparent 100%); }
+      .blob { filter: none; animation: none; }
+    }
+    @keyframes glimFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) {
       .glim-sweep { display: none; }
       .app.glim, .bg.glim { animation: none; -webkit-mask-image: none; mask-image: none; }
@@ -843,7 +852,7 @@
     var done = false;
     function end() { if (done) return; done = true; if (app) app.classList.remove('glim'); if (bg) bg.classList.remove('glim'); if (sw && sw.parentNode) sw.parentNode.removeChild(sw); }
     if (app) app.addEventListener('animationend', function (e) { if (e.target === app) end(); });
-    setTimeout(end, 2300);
+    setTimeout(end, (window.matchMedia && matchMedia('(hover: none), (max-width: 700px)').matches) ? 1200 : 2300);
   })();
 </script>
 </body>
