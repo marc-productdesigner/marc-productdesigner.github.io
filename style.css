@@ -2338,3 +2338,5 @@ body.dark .site-bg .blob { opacity: .5; }
 @keyframes sbDrift1 { to { transform: translate3d(4vmax, 3vmax, 0) scale(1.08); } }
 @keyframes sbDrift2 { to { transform: translate3d(-5vmax, -3vmax, 0) scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .site-bg .blob { animation: none; } }
+
+.case-hero .badge-row { margin-bottom: 14px; }
