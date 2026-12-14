@@ -250,6 +250,9 @@
       <button class="filter-btn" onclick="setFilter('logos',this)">Logos</button>
       <button class="filter-btn" onclick="setFilter('fashion',this)">Fashion</button>
       <button class="filter-btn" onclick="setFilter('videography',this)">Videography</button>
+      <button class="filter-btn" onclick="setFilter('chat_all',this)">Chat</button>
+      <button class="filter-btn" onclick="setFilter('chat_questions',this)">Chat questions</button>
+      <button class="filter-btn" onclick="setFilter('chat_pills',this)">Question pills</button>
       <button class="filter-btn" style="border-color:#16a34a;color:#16a34a" onclick="setFilter('cta_download',this)">📥 Downloads</button>
       <label class="toggle-me-wrap" title="Toggle to hide your own visits from the log">
         <div class="toggle-switch">
@@ -418,6 +421,9 @@
     // Page filter
     if (currentFilter === 'all') return d;
     if (currentFilter === 'cta_download') return d.filter(r => r.referrer === 'cta_download');
+    if (currentFilter === 'chat_all') return d.filter(r => shortenPage(r.page).indexOf('/chat.html') === 0);
+    if (currentFilter === 'chat_questions') return d.filter(r => /^\/chat\.html\/(ask|typed|unmatched)\//.test(shortenPage(r.page)));
+    if (currentFilter === 'chat_pills') return d.filter(r => /^\/chat\.html\/ask\/[^/]+\/(starter|suggested)$/.test(shortenPage(r.page)));
     return d.filter(r => {
       const p = shortenPage(r.page);
       return p.includes(currentFilter);
