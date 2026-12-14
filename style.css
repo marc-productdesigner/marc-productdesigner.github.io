@@ -1868,10 +1868,10 @@ body.dark .typed-name { color: var(--black); }
 body.dark .typed-cursor { color: var(--gray); }
 
 /* ===== GLOBAL TEXT LINK HOVER — BLUE ===== */
-a[href]:not(.nav-links a):not(.nav-logo):not(.footer-links a):not(.hero-learn-more):not(.view-project):not(.project-link):not(.about-links a):not(.resume-download-btn):not(.filter-btn):not(.btn):not(.case-nav a):not(.photo-subnav a):not(.hero-view-work) {
+a[href]:not(.nav-links a):not(.nav-logo):not(.footer-links a):not(.hero-learn-more):not(.hero-chat):not(.nav-chat):not(.view-project):not(.project-link):not(.about-links a):not(.resume-download-btn):not(.filter-btn):not(.btn):not(.case-nav a):not(.photo-subnav a):not(.hero-view-work) {
   transition: color 0.2s;
 }
-a[href]:not(.nav-links a):not(.nav-logo):not(.footer-links a):not(.hero-learn-more):not(.view-project):not(.project-link):not(.about-links a):not(.resume-download-btn):not(.filter-btn):not(.btn):not(.case-nav a):not(.photo-subnav a):not(.hero-view-work):hover {
+a[href]:not(.nav-links a):not(.nav-logo):not(.footer-links a):not(.hero-learn-more):not(.hero-chat):not(.nav-chat):not(.view-project):not(.project-link):not(.about-links a):not(.resume-download-btn):not(.filter-btn):not(.btn):not(.case-nav a):not(.photo-subnav a):not(.hero-view-work):hover {
   color: var(--blue);
 }
 
@@ -2180,3 +2180,72 @@ html.ai-anim .ai-badge.ai-in::after { animation: aiBadgeShimmer 0.9s ease-in-out
 /* Homepage testimonials title */
 .tc-title { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 400; color: var(--black); text-align: center; margin: 0 0 48px; letter-spacing: 0; }
 @media (max-width: 768px) { .tc-title { margin-bottom: 32px; } }
+
+/* ===== AI CHAT ENTRY POINTS (nav item, mobile pill, hero button) ===== */
+:root, html.dark-init { --ai-a: #3b6ef0; --ai-b: #8b5cf6; }
+body.dark, html.dark-init { --ai-a: #82BCFF; --ai-b: #b8a6ff; }
+
+.ai-star { width: 16px; height: 16px; flex: none; display: block; overflow: visible; }
+.ai-star path { fill: url(#aiGrad); }
+.nc-t {
+  background-image: linear-gradient(90deg, var(--ai-a), var(--ai-b), var(--ai-a), var(--ai-b));
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+.nav-links a.nav-chat,
+.nav-links a.nav-chat:hover,
+html.dark-init .nav-links a.nav-chat:hover { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+.nav-links a.nav-chat:hover { border-bottom-color: var(--ai-b); }
+.nav-chat .nc-t { animation: aiText 1.8s cubic-bezier(.2,.7,.2,1) .35s both; }
+.nav-chat .ai-star { animation: aiStarIn 1.1s cubic-bezier(.2,.9,.3,1.2) .55s both; }
+.nav-chat .ai-star .s1 { transform-box: fill-box; transform-origin: center; animation: aiTwinkle 7s ease-in-out 3s infinite; }
+.nav-chat .ai-star .s2 { transform-box: fill-box; transform-origin: center; animation: aiTwinkle 7s ease-in-out 3.4s infinite; }
+.nav-chat:hover .ai-star { transform: rotate(18deg) scale(1.12); transition: transform .3s ease; }
+@keyframes aiText { 0% { opacity: 0; background-position: 100% 0; filter: blur(5px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; background-position: 0 0; filter: blur(0); } }
+@keyframes aiStarIn { 0% { opacity: 0; transform: scale(.2) rotate(-100deg); } 60% { opacity: 1; transform: scale(1.3) rotate(12deg); filter: drop-shadow(0 0 6px var(--ai-b)); } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes aiTwinkle { 0%, 88%, 100% { transform: scale(1); } 94% { transform: scale(1.22); } }
+
+/* mobile top bar pill (replaces the theme toggle there) */
+.nav-chat-pill { display: none; }
+@media (max-width: 900px) {
+  .dark-toggle { display: none !important; }
+  .nav-chat-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+    font: 600 .8rem 'DM Sans', sans-serif; border: 1.5px solid transparent;
+    background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(90deg, var(--ai-a), var(--ai-b)) border-box;
+    box-shadow: 0 0 18px -6px var(--ai-b); animation: aiPill 1.2s ease .3s both;
+  }
+  .nav-chat-pill .ai-star { width: 15px; height: 15px; }
+}
+@keyframes aiPill { from { opacity: 0; transform: translateY(-6px) scale(.94); } to { opacity: 1; transform: none; } }
+.mobile-menu a.nav-chat { display: inline-flex; align-items: center; gap: 10px; }
+.mobile-menu a.nav-chat .nc-t, .mobile-menu a.nav-chat .ai-star { animation: none; }
+.mobile-menu a.nav-chat .ai-star { width: 22px; height: 22px; }
+.mobile-menu a.nav-chat .nc-t { font-family: 'DM Serif Display', serif; font-size: 1.5rem; font-weight: 400; }
+
+/* hero button: Chat to learn more */
+.hero-chat {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 9px;
+  font: 500 .9rem 'DM Sans', sans-serif; letter-spacing: .01em; white-space: nowrap;
+  padding: 9px 20px; border-radius: 60px; border: 1.5px solid transparent; text-decoration: none;
+  background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(90deg, var(--ai-a), var(--ai-b)) border-box;
+  transition: box-shadow .3s ease, transform .3s ease;
+  animation: heroFadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 0.65s;
+}
+.hero-chat .nc-t { animation: aiText 1.8s cubic-bezier(.2,.7,.2,1) 1.2s both; }
+.hero-chat .ai-star { animation: aiStarIn 1.1s cubic-bezier(.2,.9,.3,1.2) 1.3s both; }
+.hero-chat .ai-star .s1 { transform-box: fill-box; transform-origin: center; animation: aiTwinkle 7s ease-in-out 4s infinite; }
+.hero-chat .ai-star .s2 { transform-box: fill-box; transform-origin: center; animation: aiTwinkle 7s ease-in-out 4.4s infinite; }
+.hero-chat::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%);
+  background: linear-gradient(105deg, transparent 35%, rgba(130,188,255,.35) 50%, rgba(184,166,255,.3) 58%, transparent 70%);
+  animation: aiGlint 1.6s ease 1.5s 1 both;
+}
+.hero-chat:hover { box-shadow: 0 0 28px -6px var(--ai-b); transform: translateY(-1px); }
+.hero-chat:hover .ai-star { transform: rotate(18deg) scale(1.12); transition: transform .3s ease; }
+@keyframes aiGlint { to { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) {
+  .nav-chat .nc-t, .nav-chat .ai-star, .nav-chat .ai-star path, .nav-chat-pill, .hero-chat, .hero-chat .nc-t, .hero-chat .ai-star, .hero-chat .ai-star path, .hero-chat::after { animation: none !important; }
+}

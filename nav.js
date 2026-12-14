@@ -24,6 +24,11 @@
       `<g class="tm-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">${rays}</g></svg>`;
   }
 
+  // AI sparkle (one big four point star and one small), filled with the shared blue to purple gradient
+  const aiStar = '<svg class="ai-star" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path class="s1" d="M10 4 Q10.8 11.2 18 12 Q10.8 12.8 10 20 Q9.2 12.8 2 12 Q9.2 11.2 10 4 Z"/>' +
+    '<path class="s2" d="M19 1.6 Q19.4 4.6 22.4 5 Q19.4 5.4 19 8.4 Q18.6 5.4 15.6 5 Q18.6 4.6 19 1.6 Z"/></svg>';
+
   // Apply dark mode: default ON unless user has explicitly turned it off
   const savedMode = localStorage.getItem('darkMode');
   const isDarkSaved = savedMode !== '0'; // null (never set) or '1' → dark
@@ -40,6 +45,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<svg class="ai-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><linearGradient id="aiGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ai-a)"/><stop offset="1" style="stop-color:var(--ai-b)"/></linearGradient></defs></svg>
 <nav>
   <a class="nav-logo" href="index.html"><img src="images/ml-logo.webp" alt="Marc Laurente" class="nav-logo-img" /></a>
   <ul class="nav-links">
@@ -47,7 +53,9 @@
     <li><a href="work.html"${isWorkActive ? ' class="active"' : ''}>Work</a></li>
     <li><a href="about.html"${isActive('about.html')}>About</a></li>
     <li><a href="resume.html"${isActive('resume.html')}>Resume</a></li>
+    <li><a href="chat.html" class="nav-chat"><span class="nc-t">Chat</span>${aiStar}</a></li>
   </ul>
+  <a href="chat.html" class="nav-chat nav-chat-pill" aria-label="Chat with Milo, Marc's AI assistant"><span class="nc-t">Chat</span>${aiStar}</a>
   <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode" onclick="window.__toggleDark()">
     <span id="darkToggleIcon">${themeIcon("tm-d", initMoon)}</span>
     <span id="darkToggleLabel">${initLabel}</span>
@@ -62,6 +70,7 @@
   <a href="work.html" onclick="window.__setMenu(false)">Work</a>
   <a href="about.html" onclick="window.__setMenu(false)">About</a>
   <a href="resume.html" onclick="window.__setMenu(false)">Resume</a>
+  <a href="chat.html" class="nav-chat" onclick="window.__setMenu(false)"><span class="nc-t">Chat</span>${aiStar}</a>
   <button class="mobile-dark-toggle" id="mobileDarkToggle" aria-label="Toggle dark mode" onclick="window.__toggleDark(); window.__setMenu(false)">
     <span id="mobileDarkToggleIcon">${themeIcon("tm-m", initMoon)}</span>
     <span id="mobileDarkToggleLabel">${initMobileLabel}</span>

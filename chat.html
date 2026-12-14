@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#07080c" />
+  <title>Ask Milo | Marc Laurente</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" />
+  <script>
+(function() {
+  var SUPABASE_URL = "https://xzprnvdfvzvwuumqythy.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_LdH4UHznTdm6dcs8g6UcTw_Lm1MR23j";
+  var sessionId = sessionStorage.getItem("_sid") || (function() {
+    var id = Math.random().toString(36).slice(2);
+    sessionStorage.setItem("_sid", id);
+    return id;
+  })();
+  var startTime = Date.now();
+  var maxScroll = 0;
+  window.addEventListener("scroll", function() {
+    var pct = Math.round((window.scrollY + window.innerHeight) / document.body.scrollHeight * 100);
+    if (pct > maxScroll) maxScroll = Math.min(pct, 100);
+  });
+  function getLocation(cb) {
+    // Primary: ipapi.co
+    fetch("https://ipapi.co/json/")
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (d.city) { cb({ city: d.city, country: d.country_name }); return; }
+        throw new Error("empty");
+      })
+      .catch(function() {
+        // Fallback: ip-api.com (no key needed, 1000 req/min free)
+        fetch("https://ip-api.com/json/?fields=city,country")
+          .then(function(r) { return r.json(); })
+          .then(function(d) { cb({ city: d.city || null, country: d.country || null }); })
+          .catch(function() { cb({}); });
+      });
+  }
+  // Set owner flag if ?me=1 in URL (run this before anything else)
+  if (new URLSearchParams(location.search).get('me') === '1') {
+    localStorage.setItem('_owner', '1');
+  }
+
+  function sendVisit() {
+    if (localStorage.getItem('_owner') === '1') return; // skip owner visits
+    getLocation(function(loc) {
+      var payload = JSON.stringify({
+        page: location.href,
+        referrer: document.referrer || "direct",
+        session_id: sessionId,
+        scroll_depth: maxScroll,
+        time_on_page: Math.round((Date.now() - startTime) / 1000),
+        city: loc.city || null,
+        country: loc.country || null,
+        user_agent: navigator.userAgent
+      });
+      fetch(SUPABASE_URL + "/rest/v1/page_views", {
+        method: "POST", keepalive: true,
+        headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY,
+                   "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: payload
+      });
+    });
+  }
+  window.addEventListener("beforeunload", sendVisit);
+  document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState === "hidden") sendVisit();
+  });
+})();
+  </script>
+  <style>
+    :root {
+      --bg: #07080c;
+      --ink: #f4f6fb;
+      --soft: #c9d0e0;
+      --mute: rgba(255,255,255,.5);
+      --line: rgba(255,255,255,.14);
+      --blue: #82BCFF;
+      --violet: #a48bff;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--bg); color: var(--ink); font-family: var(--sans);
+      -webkit-font-smoothing: antialiased; overflow: hidden;
+    }
+    a { color: inherit; }
+
+    /* ---------- Atmosphere ---------- */
+    .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .bg::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(70% 60% at 50% 35%, #000 0%, transparent 75%);
+              mask-image: radial-gradient(70% 60% at 50% 35%, #000 0%, transparent 75%);
+    }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; will-change: transform; }
+    .blob.b1 { width: 46vmax; height: 46vmax; left: 50%; top: -8vmax; margin-left: -23vmax;
+      background: radial-gradient(circle, rgba(130,188,255,.55), transparent 70%); animation: drift1 18s ease-in-out infinite alternate; }
+    .blob.b2 { width: 34vmax; height: 34vmax; right: -10vmax; bottom: -12vmax;
+      background: radial-gradient(circle, rgba(164,139,255,.5), transparent 70%); animation: drift2 22s ease-in-out infinite alternate; }
+    .blob.b3 { width: 26vmax; height: 26vmax; left: -8vmax; bottom: 8vmax; opacity: .3;
+      background: radial-gradient(circle, rgba(94,234,255,.5), transparent 70%); animation: drift1 26s ease-in-out infinite alternate-reverse; }
+    @keyframes drift1 { to { transform: translate3d(4vmax, 3vmax, 0) scale(1.08); } }
+    @keyframes drift2 { to { transform: translate3d(-5vmax, -3vmax, 0) scale(1.12); } }
+
+    /* ---------- Layout ---------- */
+    .app {
+      position: relative; z-index: 1; height: 100%; height: 100dvh;
+      display: flex; flex-direction: column;
+      padding-left: max(0px, env(safe-area-inset-left, 0px));
+      padding-right: max(0px, env(safe-area-inset-right, 0px));
+    }
+    .top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: max(18px, env(safe-area-inset-top, 0px)) 28px 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand .name { font-family: var(--serif); font-size: 1.15rem; letter-spacing: .01em; white-space: nowrap; }
+    .brand .sep { width: 1px; height: 18px; background: var(--line); }
+    .brand .tag.ai { text-transform: none; letter-spacing: .02em; color: var(--mute); }
+    .brand .tag { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+    .beta {
+      font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+      padding: 4px 9px; border-radius: 999px; color: var(--blue);
+      border: 1px solid rgba(130,188,255,.55); background: rgba(130,188,255,.1);
+    }
+    .tools { display: flex; align-items: center; gap: 10px; }
+    .iconbtn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+      color: var(--ink); background: rgba(255,255,255,.04); border: 1px solid var(--line);
+      font: 500 .85rem var(--sans); text-decoration: none; transition: background .2s, border-color .2s, transform .2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .iconbtn:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.3); }
+    .iconbtn:focus-visible, .chip:focus-visible, .link:focus-visible, .mic:focus-visible, .send:focus-visible {
+      outline: 2px solid var(--blue); outline-offset: 2px;
+    }
+    .iconbtn svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .iconbtn[aria-pressed="true"] { border-color: rgba(130,188,255,.7); background: rgba(130,188,255,.14); color: var(--blue); }
+    .exit { padding: 0 16px 0 18px; }
+    .exit:hover svg { transform: rotate(90deg); }
+    .exit svg { transition: transform .3s ease; }
+
+    .stage-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; }
+    .wave { width: 100%; height: clamp(130px, 22vh, 230px); flex: none; display: block; transition: height .6s ease; }
+    .app.convo .wave { height: clamp(84px, 13vh, 140px); }
+
+    .stage {
+      flex: 1; min-height: 0; width: 100%; max-width: 860px; overflow-y: auto; overscroll-behavior: contain;
+      padding: 0 28px 12px; text-align: center; display: flex; flex-direction: column;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+              mask-image: linear-gradient(transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    }
+    .stage::-webkit-scrollbar { display: none; }
+    .stage-inner { margin: auto 0; padding: 6px 0; }
+    .greet {
+      font-family: var(--serif); font-weight: 400; line-height: 1.12; margin: 0;
+      font-size: clamp(2rem, 5.2vw, 3.5rem); letter-spacing: -.005em;
+    }
+    .greet .hl { color: var(--blue); }
+    .q {
+      display: inline-block; max-width: 100%; margin: 0 0 18px; padding: 8px 16px; border-radius: 999px;
+      font-size: .95rem; color: var(--blue); background: rgba(130,188,255,.1); border: 1px solid rgba(130,188,255,.28);
+      overflow-wrap: anywhere; animation: rise .5s ease both;
+    }
+    .a { font-size: clamp(1.02rem, 1.9vw, 1.28rem); line-height: 1.6; color: var(--soft); margin: 0; font-weight: 400; }
+    .w { display: inline-block; opacity: 0; transform: translateY(8px); filter: blur(6px); transition: opacity .45s ease, transform .45s ease, filter .45s ease; white-space: pre; }
+    .w.in { opacity: 1; transform: none; filter: none; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; animation: rise .5s ease both; }
+    .link {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+      font-size: .9rem; font-weight: 500; text-decoration: none; color: var(--ink);
+      border: 1px solid rgba(255,255,255,.4); transition: background .2s, color .2s, border-color .2s;
+    }
+    .link:hover { background: var(--ink); color: #0b0c10; }
+    .link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Bottom dock ---------- */
+    .bottom {
+      flex: none; width: 100%; max-width: 860px; margin: 0 auto;
+      padding: 6px 28px max(18px, env(safe-area-inset-bottom, 0px));
+    }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; min-height: 42px; }
+    .chip {
+      font: 500 .9rem var(--sans); color: var(--soft); cursor: pointer; padding: 10px 16px; border-radius: 999px;
+      background: rgba(255,255,255,.04); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transition: border-color .2s, background .2s, transform .2s, color .2s; animation: rise .5s ease both; text-align: left;
+    }
+    .chip:hover { border-color: var(--blue); background: rgba(130,188,255,.1); color: var(--ink); transform: translateY(-1px); }
+    .chip.ghost { color: var(--mute); border-style: dashed; }
+
+    .dock {
+      display: flex; align-items: center; gap: 8px; padding: 7px 7px 7px 22px; border-radius: 999px;
+      background: rgba(255,255,255,.06); border: 1px solid var(--line);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .dock:focus-within { border-color: rgba(130,188,255,.8); box-shadow: 0 0 0 4px rgba(130,188,255,.14), 0 10px 40px rgba(130,188,255,.12); }
+    .dock input {
+      flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink);
+      font: 400 16px var(--sans); padding: 10px 0;
+    }
+    .dock input::placeholder { color: rgba(255,255,255,.42); }
+    .mic, .send {
+      width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; position: relative;
+      -webkit-tap-highlight-color: transparent; transition: transform .2s, background .2s, opacity .2s;
+    }
+    .mic { background: rgba(255,255,255,.08); color: var(--ink); }
+    .mic:hover { background: rgba(255,255,255,.16); }
+    .mic svg, .send svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .mic.on { background: linear-gradient(135deg, #ff7aa8, #a48bff); color: #0b0c10; }
+    .mic.on::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(255,122,168,.6); animation: ring 1.4s ease-out infinite; }
+    @keyframes ring { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+    .send { background: linear-gradient(135deg, var(--blue), var(--violet)); color: #0b0c10; }
+    .send:hover { transform: scale(1.06); }
+    .send:disabled { opacity: .35; cursor: default; transform: none; }
+    .fine { margin: 12px 4px 0; text-align: center; font-size: .76rem; line-height: 1.5; color: var(--mute); min-height: 1.5em; }
+    .fine a { color: var(--soft); }
+    .note { color: #ffd68a; }
+
+    /* start gate (browsers only allow sound after a tap) */
+    .gate { display: flex; flex-direction: column; align-items: center; gap: 16px; animation: rise .7s ease both; }
+    .gate .eyebrow { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); }
+    .gate h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 4.8vw, 3.1rem); line-height: 1.15; margin: 0; }
+    .gate h1 .hl { color: var(--blue); }
+    .gate p { margin: 0; color: var(--mute); font-size: .95rem; max-width: 34ch; line-height: 1.55; }
+    .gate p.purpose { color: var(--soft); font-size: 1.05rem; max-width: 36ch; margin-top: -2px; }
+        .gate p.tap { font-size: .85rem; margin-top: 4px; max-width: 46ch; }
+    /* start screen: never fade or crop the content, leave room at the bottom */
+    .app.pre .stage { -webkit-mask-image: none; mask-image: none; padding-bottom: 28px; }
+    .app.pre .chips, .app.pre .dock, .app.pre .fine, .app.pre .voice { position: absolute; left: 0; right: 0; bottom: 0; }
+    @media (max-height: 760px) {
+      .app.pre .wave { height: clamp(70px, 12vh, 110px); }
+      .gate { gap: 12px; }
+      .gate h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+      .gate p.purpose { font-size: 1rem; }
+    }
+    .start {
+      position: relative; display: inline-flex; align-items: center; gap: 12px; margin-top: 6px; padding: 16px 30px; border-radius: 999px; border: 0; cursor: pointer;
+      font: 600 1rem var(--sans); color: #0b0c10; background: linear-gradient(135deg, var(--blue), var(--violet)); box-shadow: 0 10px 44px rgba(130,188,255,.35);
+      transition: transform .2s; -webkit-tap-highlight-color: transparent;
+    }
+    .start:hover { transform: scale(1.04); }
+    .start::after { content: ""; position: absolute; inset: -6px; border-radius: 999px; border: 2px solid rgba(130,188,255,.5); animation: ring 2.2s ease-out infinite; }
+    .start svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .quiet { background: none; border: 0; padding: 6px; color: var(--mute); font: 500 .9rem var(--sans); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+    .quiet:hover { color: var(--ink); }
+    .start:focus-visible, .quiet:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .app.pre .chips, .app.pre .dock, .app.pre .fine, .app.pre .voice { visibility: hidden; opacity: 0; pointer-events: none; }
+    .app .chips, .app .dock, .app .fine, .app .voice { transition: opacity .6s ease; }
+    .send.stop { background: rgba(255,255,255,.92); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    @media (max-width: 720px) {
+      .top { padding-left: 16px; padding-right: 16px; }
+      .brand .sep, .brand .tag { display: none; }
+      .brand .beta { margin-left: -2px; }
+      .exit .lbl, .voice .lbl { display: none; }
+      .exit, .voice { padding: 0; width: 44px; justify-content: center; }
+      .stage { padding: 0 20px 8px; }
+      .bottom { padding-left: 16px; padding-right: 16px; }
+      .chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; margin-left: -16px; margin-right: -16px; padding: 2px 16px 6px; scrollbar-width: none; scroll-snap-type: x proximity; }
+      .chips::-webkit-scrollbar { display: none; }
+      .chip { flex: none; scroll-snap-align: start; white-space: nowrap; }
+      .wave { height: clamp(110px, 18vh, 160px); }
+      .app.convo .wave { height: 80px; }
+    }
+
+    /* ===== glimmer entrance ===== */
+    .app.glim {
+      -webkit-mask-image: linear-gradient(100deg, #000 0 35%, transparent 45% 100%);
+      mask-image: linear-gradient(100deg, #000 0 35%, transparent 45% 100%);
+      -webkit-mask-size: 300% 100%; mask-size: 300% 100%;
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+      animation: glimMask 1.7s cubic-bezier(.45,.05,.25,1) .1s backwards;
+    }
+    .bg.glim { animation: glimBg 1.7s ease .1s backwards; }
+    .glim-sweep {
+      position: fixed; top: -10vh; bottom: -10vh; left: 0; width: 46vw; z-index: 60; pointer-events: none;
+      transform: translateX(-140vw) skewX(-14deg);
+      background: linear-gradient(90deg, transparent 0%, rgba(130,188,255,.10) 30%, rgba(190,200,255,.55) 52%, rgba(184,166,255,.22) 70%, transparent 100%);
+      filter: blur(14px); mix-blend-mode: screen;
+      animation: glimSweep 1.7s cubic-bezier(.45,.05,.25,1) .1s both;
+    }
+    @keyframes glimMask { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+    @keyframes glimBg { from { opacity: 0; filter: brightness(2.2) blur(8px); } to { opacity: 1; filter: none; } }
+    @keyframes glimSweep { 0% { transform: translateX(-70vw) skewX(-14deg); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(125vw) skewX(-14deg); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .glim-sweep { display: none; }
+      .app.glim, .bg.glim { animation: none; -webkit-mask-image: none; mask-image: none; }
+      .blob, .chip, .q, .links { animation: none !important; }
+      .w { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glim-sweep" id="glimSweep" aria-hidden="true"></div>
+  <div class="bg glim" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+  <div class="app pre glim" id="app">
+    <header class="top">
+      <div class="brand">
+        <span class="name">Marc Laurente</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="tag">Ask Milo</span>
+        <span class="beta" title="This is a beta concept">Beta</span>
+        <span class="tag ai">AI Assistant</span>
+      </div>
+      <div class="tools">
+        <button type="button" class="iconbtn voice" id="voiceBtn" aria-pressed="false" aria-label="Mute voice" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path id="vwave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /><path id="vmute" d="M16 9l5 6M21 9l-5 6" style="display:none" /></svg>
+          <span class="lbl" id="voiceLbl">Sound on</span>
+        </button>
+        <a class="iconbtn exit" id="exitBtn" href="index.html" aria-label="Exit and return to the portfolio">
+          <span class="lbl">Exit</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas class="wave" id="wave" aria-hidden="true"></canvas>
+      <section class="stage" id="stage" aria-label="Conversation">
+        <div class="stage-inner" id="stageInner"></div>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <div class="chips" id="chips" aria-label="Suggested questions"></div>
+      <form class="dock" id="form" autocomplete="off">
+        <input id="input" type="text" maxlength="200" placeholder="Ask anything about Marc" aria-label="Ask a question about Marc" enterkeyhint="send" />
+        <button type="button" class="mic" id="mic" aria-label="Speak your question" title="Speak your question">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <button type="submit" class="send" id="send" aria-label="Send question" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </button>
+      </form>
+      <p class="fine" id="fine">Milo is Marc's AI assistant, in beta. Answers come from a prepared set of facts about Marc, so some questions may be missed. Email <a href="mailto:sayhello@marclaurente.com">sayhello@marclaurente.com</a> for anything else.</p>
+    </footer>
+  </div>
+  <div class="sr" id="live" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* =====================================================
+     FACT SHEET  (edit the answers here)
+     k = keywords the question is matched against
+     f = follow up question ids shown after the answer
+     l = link buttons shown under the answer
+     ===================================================== */
+  var EMAIL = "sayhello@marclaurente.com";
+  var LI = "https://www.linkedin.com/in/marclaurente";
+  var KB = {
+    hello: { q: "Say hello", a: "Hi there, I'm Milo! Ask me anything about Marc's work, his process or his background.",
+      k: ["hello","hi","hey","hiya","good morning","good afternoon","good evening","howdy","greetings"], f: ["recent","ai","contact"] },
+    intro: { q: "Who is Marc?", a: "Marc is a senior product designer with 10+ years of experience across SaaS, two sided marketplaces, ecommerce and travel. He solves digital problems through research, user data, iterative design and AI assisted workflows. He is based in New Jersey and works remotely.",
+      k: ["who is marc","who is he","tell me about marc","about marc","introduce","introduction","summary","overview of marc","bio","background","describe marc","what does marc do","what does he do"],
+      l: [{ t: "About Marc", h: "about.html" }], f: ["recent","experience","strengths"] },
+    recent: { q: "What has Marc worked on recently?", a: "Most recently Marc was a Senior Product Designer at Rentvine, a property management platform. He was the primary designer for the accounting team and led Bank Rec 2.0, a redesign of bank reconciliation. On the side he built an internal unmoderated research tool for the design team.",
+      k: ["recent","recently","latest","most recent","current","currently","now","lately","last job","rentvine","newest"],
+      l: [{ t: "Bank Rec 2.0", h: "rvbankrec2.html" }, { t: "Research tool", h: "rvuxrtool.html" }], f: ["bankrec","uxr","ai"] },
+    projects: { q: "Show me Marc's projects", a: "A few highlights: bank reconciliation for property managers at Rentvine, an unmoderated research tool he built with AI, the private listing flow at Cars.com, the Club Wyndham checkout funnel, and the customer chat at Benjamin Moore. You can open any of them from the work page.",
+      k: ["project","projects","portfolio","case study","case studies","work samples","show me his work","his work","examples","see his work","best work","favorite project","favourite project"],
+      l: [{ t: "See all work", h: "work.html" }, { t: "Bank Rec 2.0", h: "rvbankrec2.html" }], f: ["bankrec","uxr","results"] },
+    bankrec: { q: "Tell me about Bank Rec 2.0", a: "Bank Rec 2.0 is Marc's redesign of how property managers reconcile their books at Rentvine. Only about 1 in 3 reconciled regularly, so he interviewed property managers and designed three workflows: Match Assist for monthly statements, Bank Sync through Plaid, and Manual. Results are sorted into Matched, Needs Review and No Match, so people know what to check first. It opened to beta users in mid 2026 and was generally well received.",
+      k: ["bank rec","bank reconciliation","reconciliation","reconcile","bankrec","rec 2","accounting","match assist","bank sync","plaid","property manager","property managers","fintech","finance"],
+      l: [{ t: "Read the case study", h: "rvbankrec2.html" }], f: ["process","research","testimonials"] },
+    uxr: { q: "What is the research tool Marc built?", a: "After evaluating 8 vendors, Marc built an unmoderated testing tool for the Rentvine design team, because no vendor had the right mix of features at a fair price. It has screen and camera recording, prototype click through, session transcripts and participant management, with no browser extension and no seat limits. He built it with Claude and GitHub, and it became the first internal tool built in house at Rentvine.",
+      k: ["research tool","testing tool","unmoderated","usability tool","user research tool","uxr","uxr tool","internal tool","side project","vibe coding","vibe code","built a tool","tool he built","participant"],
+      l: [{ t: "Read the case study", h: "rvuxrtool.html" }], f: ["ai","research","skills"] },
+    ai: { q: "How does Marc use AI?", a: "AI is part of how Marc works every day. He used Claude and GitHub to build the research tool himself, and he uses AI tools like Claude and ChatGPT across research, prototyping and delivery. A teammate says he was one of the first to dig in when AI tools changed how the team worked, and he helped raise the bar for using them thoughtfully.",
+      k: ["ai","artificial intelligence","claude","chatgpt","llm","machine learning","ai tools","ai workflow","ai workflows","ai assisted","prompt","prompting","automation","copilot","gpt","uses ai","use ai"],
+      l: [{ t: "Built with AI: research tool", h: "rvuxrtool.html" }, { t: "AI Powered: Bank Rec 2.0", h: "rvbankrec2.html" }], f: ["uxr","skills","testimonials"] },
+    results: { q: "What results has Marc driven?", a: "A few numbers from his work: the Club Wyndham checkout redesign increased e-commerce conversion by 24%. A cash back upsell at Ziff Davis Shopping generated about 15,000 extra activations a month. The private listing flow he led at Cars.com brought in 400 to 500 new listings a day on average after launch.",
+      k: ["result","results","impact","metric","metrics","numbers","outcome","outcomes","achievement","achievements","accomplishment","accomplishments","success","wins","roi","conversion","increase","drove","driven","delivered","kpi"],
+      l: [{ t: "Wyndham checkout", h: "wyndhamcheckout.html" }, { t: "Private listing flow", h: "p2p.html" }], f: ["wyndham","cars","process"] },
+    experience: { q: "Where has Marc worked?", a: "Marc was most recently at Rentvine (May 2025 to Nov 2026). Before that he worked at Ziff Davis Shopping, Cars.com, Benjamin Moore and Wyndham Destinations, plus agencies like IMC and Costello Creative Group. He began his career at Apple, where he trained customers and colleagues.",
+      k: ["where has","where did","worked","work history","companies","company","employer","employers","experience","career","history","resume","cv","years of experience","how long","how many years","previous jobs","past jobs","employment"],
+      l: [{ t: "View resume", h: "resume.html" }], f: ["recent","cars","apple"] },
+    cars: { q: "What did Marc do at Cars.com?", a: "At Cars.com Marc led the Sell Your Car Privately flow from start to finish, working with engineering, UX research and stakeholders. The web version launched in March 2022 and the iOS and Android versions followed in summer 2023. He also redesigned the sell index page for the mobile apps to introduce the Instant Offer option, and updated the admin tool for private listings.",
+      k: ["cars","cars com","cars.com","car","cars commerce","marketplace","private listing","private seller","sell your car","sell index","instant offer","listing flow","automotive"],
+      l: [{ t: "Private listing flow", h: "p2p.html" }, { t: "Sell index for apps", h: "sellindex-apps.html" }], f: ["results","wyndham","process"] },
+    wyndham: { q: "Tell me about the Wyndham checkout project", a: "At Wyndham Destinations Marc redesigned the Club Wyndham checkout funnel, which increased e-commerce conversion by 24%. He was also part of the core team that created the company's first design system, and he mentored junior designers.",
+      k: ["wyndham","club wyndham","checkout","funnel","travel","timeshare","e commerce","ecommerce","design system","design systems"],
+      l: [{ t: "Read the case study", h: "wyndhamcheckout.html" }], f: ["results","leadership","benmoore"] },
+    benmoore: { q: "What did Marc do at Benjamin Moore?", a: "At Benjamin Moore Marc redesigned the look and flow of the customer chat, and worked on the homepage and the store locator. He also improved the component library and mentored coworkers on Figma.",
+      k: ["benjamin moore","paint","customer chat","chat experience","store locator","homepage"],
+      l: [{ t: "Read the case study", h: "bmchat.html" }], f: ["wyndham","skills","process"] },
+    process: { q: "What is Marc's design process?", a: "Marc starts with people. He interviews users, turns what he hears into clear problems and then into goals, such as moving from tedious to effortless. Then he iterates through design reviews with stakeholders, the team and customers until the design is ready to ship, working closely with engineers and product managers.",
+      k: ["process","how does marc work","how does he work","approach","method","methodology","workflow","how he designs","design process","way of working","how do you design","design thinking","collaborate","collaboration","engineers","stakeholders"],
+      l: [{ t: "See it in action", h: "rvbankrec2.html" }], f: ["research","bankrec","accessibility"] },
+    research: { q: "How does Marc approach user research?", a: "Research is at the center of his work. He has run multiple rounds of interviews with property managers, hosted research watch parties to share findings across the team at Ziff Davis Shopping, and built a tool so his team could run unmoderated tests. Colleagues say he excels at user research.",
+      k: ["research","user research","interview","interviews","usability","usability testing","user testing","testing","discovery","watch party","watch parties","customers","customer","insights","data"],
+      l: [{ t: "Research tool", h: "rvuxrtool.html" }], f: ["uxr","process","testimonials"] },
+    skills: { q: "What are Marc's skills and tools?", a: "Design thinking, user research, user flows, wireframing, prototyping, usability testing, responsive and app design, visual design, design systems, accessibility and QA. His tools include Figma, Claude, ChatGPT, GitHub, Photoshop, Illustrator, Jira, Linear, Pendo, PostHog and Final Cut Pro.",
+      k: ["skill","skills","tools","tool stack","tech stack","software","figma","good at","expertise","expert","capabilities","strengths in","proficient","proficiency","what can he do","prototype","prototyping","wireframe","wireframing"],
+      l: [{ t: "View resume", h: "resume.html" }], f: ["ai","process","strengths"] },
+    testimonials: { q: "What do people say about Marc?", a: "People who worked with him say he fights for users. Jake Heberlie, VP of Product and Design at Rentvine, calls him a kind and thoughtful designer. Meredith Tays says he excels at user research, and Jorge Villegas says he was one of the first to dig into AI tools.",
+      k: ["testimonial","testimonials","reviews","review","recommend","recommendation","recommendations","references","reference","what do people say","what do colleagues say","colleague","colleagues","coworkers","feedback","said about"],
+      l: [{ t: "Read them all", h: "about.html#testimonials" }], f: ["strengths","ai","contact"] },
+    strengths: { q: "Why should we hire Marc?", a: "Three things stand out. He leads with research, he handles complex products (accounting is one of the hardest areas to design for), and he is fluent with AI tools, building real software with them. Colleagues also point to his clarity and how he makes everyone on the team feel included.",
+      k: ["why hire","why should","strength","strengths","best at","stand out","unique","special","value","what makes","differentiator","fit","ideal","great designer","good designer","weakness"],
+      l: [{ t: "Testimonials", h: "about.html#testimonials" }], f: ["testimonials","results","contact"] },
+    availability: { q: "Is Marc open to new roles?", a: "Yes, Marc is open to new opportunities. He is looking for senior product design roles and works remotely from New Jersey. Email him to start a conversation.",
+      k: ["available","availability","open to","looking for","looking","hire marc","hiring","job","jobs","role","roles","opportunity","opportunities","freelance","contract","full time","remote","relocate","start date","notice"],
+      l: [{ t: "Email Marc", h: "mailto:" + EMAIL }, { t: "LinkedIn", h: LI }], f: ["experience","contact","strengths"] },
+    contact: { q: "How can I reach Marc?", a: "The best way to reach Marc is by email at " + EMAIL + ", or on LinkedIn. He is based in New Jersey and works remotely.",
+      k: ["contact","reach","email","e mail","linkedin","get in touch","talk to marc","speak to marc","message","phone","call","meet","schedule","book","connect","location","where is marc","where does marc live","where is he based","based","new jersey","nj"],
+      l: [{ t: "Email Marc", h: "mailto:" + EMAIL }, { t: "LinkedIn", h: LI }, { t: "Resume", h: "resume.html" }], f: ["availability","recent","testimonials"] },
+    salary: { q: "Salary", a: "Compensation is best discussed with Marc directly. You can reach him at " + EMAIL + ".",
+      k: ["salary","compensation","pay","rate","rates","how much","cost","price","pricing","budget","expectations"],
+      l: [{ t: "Email Marc", h: "mailto:" + EMAIL }], f: ["availability","contact","experience"] },
+    leadership: { q: "Has Marc mentored other designers?", a: "Yes. Marc has mentored and onboarded junior designers at Wyndham, helped coworkers at Benjamin Moore get better at Figma, and contributed to design system standards at Rentvine. He also helped his teammates adopt AI tools thoughtfully.",
+      k: ["mentor","mentored","mentoring","lead","leader","leadership","manage","managed","management","team","teammates","junior","onboard","onboarded","coach"],
+      l: [{ t: "View resume", h: "resume.html" }], f: ["wyndham","testimonials","ai"] },
+    accessibility: { q: "Does Marc design for accessibility?", a: "Accessibility is a habit for Marc. A former Cars.com colleague called him one of their best accessibility ambassadors, and an engineer says he always pushes for ADA compliance so sites work for all users.",
+      k: ["accessibility","accessible","ada","a11y","wcag","inclusive","inclusion","disability","disabilities","screen reader"],
+      l: [{ t: "Testimonials", h: "about.html#testimonials" }], f: ["process","cars","skills"] },
+    education: { q: "Where did Marc study?", a: "Marc studied User Experience Design and HTML, CSS and Web Design at General Assembly, and earned a BFA in Visual Communications and Graphic Design from Kean University.",
+      k: ["education","school","study","studied","degree","university","college","kean","general assembly","bfa","certification","certificate","bootcamp","graduate","learn"],
+      l: [{ t: "View resume", h: "resume.html" }], f: ["experience","skills","apple"] },
+    apple: { q: "What did Marc do at Apple?", a: "Marc's empathy for users started at Apple, where he trained customers and colleagues on new products and ran workshops. Watching someone go from confused to confident still shapes how he designs.",
+      k: ["apple","trainer","teaching","taught","teach","workshop","workshops","started","beginning","start his career","first job","empathy","why design","passion"],
+      l: [{ t: "About Marc", h: "about.html" }], f: ["experience","education","process"] },
+    photo: { q: "Does Marc do photography?", a: "Yes. Outside product design Marc is an avid photographer and used to run his own photography business, shooting social media influencers, couples and children. He also dabbled in video projects. You can see samples on the work page.",
+      k: ["photo","photos","photography","photographer","video","videography","hobby","hobbies","outside of work","fun","creative","camera","brand work","logo","logos","interests","free time"],
+      l: [{ t: "See photography", h: "work.html" }], f: ["projects","apple","contact"] },
+    whatch: { q: "What is the Whatch app?", a: "Whatch is a concept app that helps people decide what to watch. It matches mood, genre preferences and streaming services with a swipe based decision engine, to cut through choice paralysis.",
+      k: ["whatch","watch","movie","movies","tv","streaming","concept app","mobile app","swipe"],
+      l: [{ t: "View the concept", h: "whatchapp.html" }], f: ["projects","ai","process"] },
+    about_chat: { q: "How does this chat work?", a: "I'm Milo, Marc's AI assistant, and I'm still in beta. I answer from a prepared set of facts taken from his portfolio and resume, so I can miss things. For anything else, email Marc at " + EMAIL + ".",
+      k: ["milo","who is milo","are you ai","are you real","are you a bot","are you a robot","who are you","what are you","how do you work","how does this work","how does this chat work","this chat","chatbot","chat bot","who built you","who made you","are you human","are you chatgpt","are you claude","your name","built this"],
+      l: [{ t: "Email Marc", h: "mailto:" + EMAIL }], f: ["intro","recent","ai"] },
+    thanks: { q: "Thanks", a: "You're welcome! Anything else you'd like to know about Marc?",
+      k: ["thanks","thank you","thx","appreciate","great","awesome","cool","nice","perfect","helpful"], f: ["recent","results","contact"] },
+    bye: { q: "Bye", a: "Thanks for stopping by. You can always reach Marc at " + EMAIL + ".",
+      k: ["bye","goodbye","see you","later","good night","cya"], l: [{ t: "Email Marc", h: "mailto:" + EMAIL }], f: ["recent","ai","contact"] }
+  };
+  var STARTERS = ["recent", "bankrec", "ai", "results", "experience", "contact"];
+  var MORE = ["projects", "uxr", "process", "testimonials", "strengths", "availability", "research", "skills"];
+  var GREETING = "Hi, I'm Milo, Marc's AI assistant. What would you like to learn about Marc?";
+  var FALLBACK = { a: "I don't have that one yet. I only know what's on Marc's portfolio and resume. You can email him at " + EMAIL + ", or try one of these.",
+    l: [{ t: "Email Marc", h: "mailto:" + EMAIL }], f: ["recent", "ai", "results"] };
+
+  /* ---------- matching ---------- */
+  function stem(w) { if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + "y"; if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0, -1); return w; }
+  function toks(s) { return s.toLowerCase().replace(/[^a-z0-9\s.]/g, " ").replace(/\./g, " ").split(/\s+/).filter(function (t) { return t.length > 0 && !(t.length === 1 && t !== "a"); }).map(stem); }
+  var INDEX = Object.keys(KB).map(function (id) { return { id: id, keys: (KB[id].k || []).map(toks) }; });
+  function has(h, n) { if (!n.length) return false; for (var i = 0; i + n.length <= h.length; i++) { var ok = true; for (var j = 0; j < n.length; j++) if (h[i + j] !== n[j]) { ok = false; break; } if (ok) return true; } return false; }
+  function match(text) {
+    var t = toks(text), best = null, bs = 0;
+    INDEX.forEach(function (e) {
+      var s = 0;
+      e.keys.forEach(function (k) { if (has(t, k)) s += k.length > 1 ? 4 * k.length : 2; });
+      if (e.id === "hello" || e.id === "thanks" || e.id === "bye") { if (t.length > 4) s = 0; }
+      if (s > bs) { bs = s; best = e.id; }
+    });
+    return bs >= 2 ? KB[best] : null;
+  }
+
+  /* ---------- state ---------- */
+  var flags = { typing: false, tts: false, thinking: false, listening: false };
+  var asked = {}, timers = [], level = 0, voiceOn = false, finishNow = null;
+  var synth = window.speechSynthesis, SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function state() { return flags.listening ? "listening" : flags.thinking ? "thinking" : (flags.typing || flags.tts) ? "speaking" : "idle"; }
+  function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+  /* ---------- soundwave ---------- */
+  var cv = $("#wave"), ctx = cv.getContext("2d"), W = 0, H = 0, grad = null;
+  var layers = [
+    { f: 1.0, s: 0.9, p: 0.0, a: 1.00, w: 2.4 }, { f: 1.6, s: -1.3, p: 1.3, a: 0.78, w: 1.8 },
+    { f: 2.3, s: 1.7, p: 2.1, a: 0.55, w: 1.4 }, { f: 0.7, s: 0.6, p: 3.4, a: 0.90, w: 2.8 },
+    { f: 3.1, s: -2.2, p: 4.2, a: 0.36, w: 1.1 }
+  ];
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
+    W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    grad = ctx.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, "rgba(130,188,255,0)"); grad.addColorStop(0.2, "#82BCFF"); grad.addColorStop(0.5, "#b8a6ff");
+    grad.addColorStop(0.8, "#82BCFF"); grad.addColorStop(1, "rgba(130,188,255,0)");
+  }
+  var amp = 0.1, spd = 1, t = 0, last = performance.now();
+  function envNoise(x) { return Math.abs(Math.sin(x * 7.3) * Math.sin(x * 3.1 + 1)) * (0.6 + 0.4 * Math.sin(x * 1.7)); }
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt * (reduce ? 0.35 : 1);
+    var st = state(), tgt, tspd;
+    if (st === "idle") { tgt = 0.15 + 0.05 * Math.sin(t * 0.8); tspd = 0.7; }
+    else if (st === "thinking") { tgt = 0.26 + 0.1 * Math.sin(t * 6); tspd = 2.4; }
+    else if (st === "listening") { level *= 0.95; tgt = 0.2 + 0.1 * Math.sin(t * 3) + 0.5 * level; tspd = 1.6; }
+    else {
+      if (an && audio && !audio.paused && flags.tts) {
+        an.getByteTimeDomainData(abuf); var sum = 0; for (var j = 0; j < abuf.length; j++) { var dv = (abuf[j] - 128) / 128; sum += dv * dv; }
+        tgt = 0.12 + Math.min(0.8, Math.sqrt(sum / abuf.length) * 3.4);
+      } else tgt = 0.3 + 0.55 * envNoise(t);
+      tspd = 1.5;
+    }
+    if (reduce) tgt = Math.min(tgt, 0.18);
+    amp += (tgt - amp) * Math.min(1, dt * (tgt > amp ? 9 : 5)); spd += (tspd - spd) * Math.min(1, dt * 3);
+    if (W) {
+      ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = "lighter"; ctx.strokeStyle = grad; ctx.shadowColor = "#82BCFF"; ctx.shadowBlur = 16;
+      var mid = H / 2, maxA = H * 0.42;
+      for (var i = 0; i < layers.length; i++) {
+        var L = layers[i]; ctx.beginPath(); ctx.lineWidth = L.w; ctx.globalAlpha = 0.85 * L.a;
+        for (var x = 0; x <= W; x += 3) {
+          var u = x / W, e = Math.pow(Math.sin(Math.PI * u), 1.6);
+          var y = mid + Math.sin(u * Math.PI * 2 * L.f * 1.6 + t * L.s * spd + L.p) * maxA * amp * L.a * e * (1 + 0.28 * Math.sin(u * 8 + t * 2 + i));
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    }
+    if (typeof sync === "function") sync();
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- stage ---------- */
+  var inner = $("#stageInner"), stage = $("#stage"), chipsEl = $("#chips"), live = $("#live");
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function words(el, text, hlWord) {
+    var parts = text.split(" "), spans = [];
+    parts.forEach(function (w, i) {
+      var s = document.createElement("span"); s.className = "w" + (hlWord && w.replace(/[^A-Za-z]/g, "") === hlWord ? " hl" : "");
+      s.textContent = w + (i < parts.length - 1 ? " " : ""); el.appendChild(s); spans.push(s);
+    });
+    return spans;
+  }
+  function reveal(el, text, opt, done) {
+    opt = opt || {}; var spans = words(el, text, opt.hl), i = 0, gap = opt.gap || 45;
+    flags.typing = true;
+    function fin() { finishNow = null; flags.typing = false; spans.forEach(function (s) { s.classList.add("in"); }); if (done) done(); }
+    finishNow = fin;
+    if (reduce) { fin(); return; }
+    (function step() { if (i >= spans.length) { later(fin, 350); return; } spans[i++].classList.add("in"); later(step, gap); })();
+  }
+  function showGreeting() {
+    inner.innerHTML = ""; var h = document.createElement("h1"); h.className = "greet"; inner.appendChild(h);
+    live.textContent = GREETING;
+    var run = function (dur) {
+      var gap = dur ? Math.max(70, Math.min(340, dur * 900 / GREETING.split(" ").length)) : 80;
+      reveal(h, GREETING, { gap: gap, hl: "Marc" }, function () { renderChips(STARTERS.slice()); });
+    };
+    if (voiceOn) playClip("greeting", GREETING).then(run); else run(null);
+    return GREETING;
+  }
+  function renderChips(ids, withMore) {
+    chipsEl.innerHTML = "";
+    ids.forEach(function (id, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = KB[id].q; b.style.animationDelay = (i * 70) + "ms";
+      b.addEventListener("click", function () { ask(KB[id].q, { id: id }); }); chipsEl.appendChild(b);
+    });
+    if (withMore) {
+      var m = document.createElement("button"); m.type = "button"; m.className = "chip ghost"; m.textContent = "More questions"; m.style.animationDelay = (ids.length * 70) + "ms";
+      m.addEventListener("click", function () {
+        var pool = STARTERS.concat(MORE).filter(function (id) { return !asked[id]; }); if (pool.length < 3) pool = STARTERS.concat(MORE);
+        renderChips(pool.slice(0, 4), true);
+      }); chipsEl.appendChild(m);
+    }
+    chipsEl.scrollLeft = 0;
+  }
+  function addLinks(list) {
+    if (!list || !list.length) return; var d = document.createElement("div"); d.className = "links";
+    list.forEach(function (l) {
+      var a = document.createElement("a"); a.className = "link"; a.href = l.h; a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>' + esc(l.t);
+      if (/^https?:/.test(l.h)) { a.target = "_blank"; a.rel = "noopener noreferrer"; } d.appendChild(a);
+    }); inner.appendChild(d); try { d.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }); } catch (e) {}
+  }
+
+  /* ---------- speech out ---------- */
+  function pickVoice() {
+    var all = synth.getVoices().filter(function (x) { return /^en/i.test(x.lang); });
+    var male = /Guy|Christopher|Eric|Davis|Andrew|Brian|Roger|Steffan|Daniel|Aaron|Alex|Evan|Tom|Fred|Arthur|Oliver|Reed|Ryan|Google UK English Male|Male/i;
+    var female = /Female|Aria|Jenny|Samantha|Ava|Karen|Moira|Zira|Susan|Hazel|Fiona|Victoria|Allison|Kathy|Princess|Sara|Libby|Sonia|Emma|Michelle/i;
+    var best = [/Online \(Natural\)/i, /Natural/i, /Premium|Enhanced|Siri/i, /Google/i];
+    var men = all.filter(function (x) { return male.test(x.name) && !female.test(x.name); });
+    for (var i = 0; i < best.length; i++) { var m = men.filter(function (x) { return best[i].test(x.name); })[0]; if (m) return m; }
+    return men[0] || all.filter(function (x) { return !female.test(x.name); })[0] || all[0] || null;
+  }
+  function speak(text) {
+    if (!synth) return; try { synth.cancel(); } catch (e) {}
+    var clean = text.replace(/sayhello@marclaurente\.com/g, "say hello at marc laurente dot com");
+    var parts = clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [clean], v = pickVoice(), n = parts.length;
+    flags.tts = true;
+    parts.forEach(function (part, i) {
+      var u = new SpeechSynthesisUtterance(part.trim()); if (v) u.voice = v; u.rate = 1.02; u.pitch = 1;
+      u.onend = function () { if (i === n - 1) flags.tts = false; };
+      u.onerror = function () { flags.tts = false; };
+      try { synth.speak(u); } catch (e) { flags.tts = false; }
+    });
+  }
+  /* recorded clips (natural voice) with browser speech as backup */
+  var BASE = "audio/chat/", SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  var audio = null, ac = null, an = null, abuf = null, userMuted = false, askTok = 0;
+  try { audio = new Audio(); audio.preload = "auto"; } catch (e) { audio = null; }
+  function wireAnalyser() {
+    if (an || !audio || !/^https?:/.test(location.protocol)) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; ac = new AC();
+      var src = ac.createMediaElementSource(audio); an = ac.createAnalyser(); an.fftSize = 512; abuf = new Uint8Array(an.fftSize);
+      src.connect(an); an.connect(ac.destination);
+    } catch (e) { an = null; }
+  }
+  function unlockAudio() {
+    if (!audio) return; wireAnalyser();
+    try { if (ac && ac.state === "suspended") ac.resume(); } catch (e) {}
+    try { audio.src = SILENT; var pr = audio.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+  }
+  function stopSpeech() {
+    flags.tts = false;
+    if (audio) { try { audio.onended = null; audio.onerror = null; audio.pause(); } catch (e) {} }
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+  }
+  function playClip(clip, text) {
+    return new Promise(function (resolve) {
+      if (!audio) { speak(text); resolve(null); return; }
+      stopSpeech(); var settled = false;
+      function backup() { if (settled) return; settled = true; flags.tts = false; speak(text); resolve(null); }
+      audio.onended = function () { flags.tts = false; }; audio.onerror = backup;
+      audio.src = BASE + clip + ".mp3";
+      var pr; try { pr = audio.play(); } catch (e) { backup(); return; }
+      if (pr && pr.then) pr.then(function () { if (settled) return; settled = true; flags.tts = true; resolve(isFinite(audio.duration) && audio.duration > 0 ? audio.duration : null); }, backup);
+      else { settled = true; flags.tts = true; resolve(null); }
+    });
+  }
+
+  /* ---------- ask ---------- */
+  function cancelAll() { askTok++; clearTimers(); finishNow = null; flags.typing = false; flags.thinking = false; stopSpeech(); }
+  function doStop() {
+    clearTimers(); stopSpeech();
+    if (flags.thinking) { flags.thinking = false; renderChips(STARTERS, false); return; }
+    if (finishNow) finishNow();
+  }
+  function ask(text, opt) {
+    opt = opt || {}; text = (text || "").trim(); if (!text) return;
+    cancelAll(); input.value = ""; sync(); chipsEl.innerHTML = ""; document.querySelector(".app").classList.add("convo"); stage.scrollTop = 0;
+    inner.innerHTML = ""; var q = document.createElement("div"); q.className = "q"; q.textContent = text; var wrap = document.createElement("div"); wrap.appendChild(q); inner.appendChild(wrap);
+    flags.thinking = true;
+    later(function () {
+      flags.thinking = false;
+      var e = opt.id ? KB[opt.id] : (match(text) || FALLBACK), id = opt.id;
+      if (!id) for (var k in KB) if (KB[k] === e) id = k;
+      if (id) asked[id] = true;
+      var p = document.createElement("p"); p.className = "a"; inner.appendChild(p); live.textContent = e.a;
+      var tok = askTok, want = voiceOn || (opt.viaMic && !userMuted);
+      var go = function (dur) {
+        if (tok !== askTok) return;
+        var n = e.a.split(" ").length, gap = dur ? Math.max(38, Math.min(520, dur * 950 / n)) : 42;
+        reveal(p, e.a, { gap: gap }, function () {
+          addLinks(e.l);
+          var f = (e.f || []).filter(function (x) { return x !== id; }).slice(0, 2); renderChips(f, true);
+        });
+      };
+      if (want) playClip(id || "fallback", e.a).then(go); else go(null);
+    }, reduce ? 0 : 650);
+  }
+
+  /* ---------- input ---------- */
+  var input = $("#input"), sendBtn = $("#send"), form = $("#form"), mic = $("#mic"), fine = $("#fine"), fineDefault = fine.innerHTML;
+  var SEND_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+  var STOP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></svg>';
+  var sendMode = "send";
+  function sync() {
+    var busy = flags.typing || flags.tts || flags.thinking, has = !!input.value.trim(), mode = (busy && !has) ? "stop" : "send";
+    if (mode !== sendMode) {
+      sendMode = mode; sendBtn.innerHTML = mode === "stop" ? STOP_ICON : SEND_ICON; sendBtn.classList.toggle("stop", mode === "stop");
+      sendBtn.setAttribute("aria-label", mode === "stop" ? "Stop" : "Send question"); sendBtn.title = mode === "stop" ? "Stop" : "Send";
+    }
+    sendBtn.disabled = mode === "send" && !has;
+  }
+  sendBtn.addEventListener("click", function (ev) { if (sendMode === "stop") { ev.preventDefault(); doStop(); } });
+  input.addEventListener("input", sync);
+  form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });
+  function note(msg) { fine.innerHTML = '<span class="note">' + esc(msg) + "</span>"; later(function () { fine.innerHTML = fineDefault; }, 6000); }
+
+  var rec = null;
+  mic.addEventListener("click", function () {
+    if (flags.listening && rec) { try { rec.stop(); } catch (e) {} return; }
+    unlockAudio();
+    if (!SR) { note("Voice input is not supported in this browser. You can type your question instead."); return; }
+    cancelAll(); chipsEl.querySelectorAll(".chip").forEach(function (c) { c.blur(); });
+    var finalText = "", failed = false; rec = new SR(); rec.lang = "en-US"; rec.interimResults = true; rec.continuous = false;
+    rec.onstart = function () { flags.listening = true; mic.classList.add("on"); mic.setAttribute("aria-label", "Stop listening"); input.placeholder = "Listening..."; };
+    rec.onresult = function (ev) {
+      var interim = ""; level = 1;
+      for (var i = ev.resultIndex; i < ev.results.length; i++) { if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript; else interim += ev.results[i][0].transcript; }
+      input.value = (finalText + interim).trim(); sync();
+    };
+    rec.onerror = function (ev) {
+      failed = true;
+      if (ev.error === "not-allowed" || ev.error === "service-not-allowed") note("Microphone access was blocked. Allow it in your browser, or type your question instead.");
+      else if (ev.error === "no-speech") note("I didn't catch that. Tap the mic and try again.");
+      else if (ev.error !== "aborted") note("Voice input had a problem. You can type your question instead.");
+    };
+    rec.onend = function () {
+      flags.listening = false; mic.classList.remove("on"); mic.setAttribute("aria-label", "Speak your question"); input.placeholder = "Ask anything about Marc";
+      var tx = (finalText || input.value).trim(); if (tx && !failed) ask(tx, { viaMic: true });
+    };
+    try { rec.start(); } catch (e) { note("Voice input could not start. You can type your question instead."); }
+  });
+
+  /* ---------- sound (on after start, until muted) ---------- */
+  var vb = $("#voiceBtn"), vl = $("#voiceLbl"), vwave = $("#vwave"), vmute = $("#vmute");
+  function paintSound() {
+    vb.setAttribute("aria-pressed", String(!voiceOn)); vl.textContent = voiceOn ? "Sound on" : "Muted";
+    vb.setAttribute("aria-label", voiceOn ? "Mute voice" : "Unmute voice");
+    vwave.style.display = voiceOn ? "" : "none"; vmute.style.display = voiceOn ? "none" : "";
+  }
+  var canSound = !!(audio || synth);
+  if (canSound) {
+    vb.addEventListener("click", function () { voiceOn = !voiceOn; userMuted = !voiceOn; paintSound(); if (voiceOn) unlockAudio(); else stopSpeech(); });
+  }
+
+  /* ---------- start gate ---------- */
+  var app = $("#app");
+  function showGate() {
+    var g = document.createElement("div"); g.className = "gate";
+    g.innerHTML = '<span class="eyebrow">Marc\'s AI assistant</span><h1>Ask <span class="hl">Milo</span></h1>' +
+      '<p class="purpose">Milo helps you learn more about Marc\'s capabilities, past work and background.</p>' +
+      '<p class="tap">Tap to start. ' + (canSound ? 'Sound plays automatically until you mute it.' : 'Type or speak your question.') + '</p>' +
+      '<button type="button" class="start" id="startBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>' + (canSound ? 'Start with sound' : 'Start') + '</button>' +
+      (canSound ? '<button type="button" class="quiet" id="quietBtn">Continue without sound</button>' : '');
+    inner.innerHTML = ""; inner.appendChild(g);
+    $("#startBtn").addEventListener("click", function () { begin(canSound); });
+    var q = $("#quietBtn"); if (q) q.addEventListener("click", function () { begin(false); });
+    $("#startBtn").focus({ preventScroll: true });
+  }
+  function begin(sound) {
+    voiceOn = sound; if (canSound) { vb.hidden = false; paintSound(); } unlockAudio();
+    app.classList.remove("pre");
+    if (synth && sound) { try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} }
+    showGreeting();
+    if (window.matchMedia && matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true });
+  }
+
+  /* ---------- keys / exit ---------- */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { if (flags.listening && rec) { try { rec.stop(); } catch (x) {} } else { window.location.href = "index.html"; } }
+  });
+  window.addEventListener("beforeunload", stopSpeech);
+  window.addEventListener("resize", size);
+  if (window.ResizeObserver) new ResizeObserver(size).observe(cv);
+
+  /* ---------- go ---------- */
+  size(); requestAnimationFrame(frame);
+  showGate();
+  window.__aichat = { ask: ask, match: match, KB: KB, state: state, begin: begin, GREETING: GREETING, FALLBACK: FALLBACK };
+})();
+</script>
+<script>
+  // Glimmer entrance: sweep, then clear the mask so nothing stays clipped
+  (function () {
+    var app = document.getElementById('app'), sw = document.getElementById('glimSweep'), bg = document.querySelector('.bg');
+    var done = false;
+    function end() { if (done) return; done = true; if (app) app.classList.remove('glim'); if (bg) bg.classList.remove('glim'); if (sw && sw.parentNode) sw.parentNode.removeChild(sw); }
+    if (app) app.addEventListener('animationend', function (e) { if (e.target === app) end(); });
+    setTimeout(end, 2300);
+  })();
+</script>
+</body>
+</html>
