@@ -614,39 +614,83 @@
 
         <h2>Results</h2>
         <style>
-          .stat-block {
-            border-radius: 12px;
-            padding: 40px;
-            margin: 32px 0;
-            text-align: center;
-            background: #ededea;
-            color: #1a1a1a;
+          .rs-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin: 32px 0; }
+          .rs-side { display: flex; flex-direction: column; gap: 16px; }
+          .rs-hero {
+            position: relative; overflow: hidden; border-radius: 16px; padding: 36px;
+            background: linear-gradient(135deg, #d9f7e3 0%, #9be9b8 100%);
+            color: #0f3d22; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
           }
-          html.dark-init .stat-block {
-            background: #2e2e2e;
-            color: #e8e3d9;
+          .rs-hero::after {
+            content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.65), rgba(255,255,255,0) 70%); pointer-events: none;
           }
-          @media (prefers-color-scheme: dark) {
-            html.dark-init .stat-block {
-              background: #2e2e2e;
-              color: #e8e3d9;
-            }
-          }
-          .stat-block-sub {
-            font-size: 1.1rem;
-            margin: 0;
-            opacity: 0.65;
-            color: inherit;
+          .rs-num { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 10px;
+            font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(4rem, 10vw, 6.5rem); line-height: 1; }
+          .rs-num svg { width: clamp(28px, 4.5vw, 44px); height: auto; margin-top: 0.35em; color: #16a34a; flex-shrink: 0; }
+          .rs-label { position: relative; z-index: 1; margin: 6px 0 0; font-size: 1.1rem; line-height: 1.4; opacity: 0.85; }
+          .rs-bars { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 16px; height: 118px; }
+          .rs-bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; width: 72px; height: 100%; }
+          .rs-bar i { display: block; width: 100%; border-radius: 8px 8px 4px 4px; }
+          .rs-bar.before i { height: 73px; background: rgba(15,61,34,0.22); }
+          .rs-bar.after i { height: 90px; background: #16a34a; }
+          .rs-bar span { font-size: 12px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+          .rs-bars-note { font-size: 12px; line-height: 1.3; opacity: 0.7; align-self: center; max-width: 150px; }
+          .rs-card { flex: 1; border-radius: 16px; padding: 24px; display: flex; gap: 16px; align-items: flex-start; }
+          .rs-card .rs-ic { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
+          .rs-card .rs-ic svg { width: 22px; height: 22px; }
+          .rs-card h4 { margin: 0 0 4px; font-size: 1.05rem; line-height: 1.3; font-weight: 700; }
+          .rs-card p { margin: 0; font-size: 0.98rem; line-height: 1.55; opacity: 0.85; }
+          .rs-card.blue { background: rgba(59,110,240,0.10); border: 1px solid rgba(59,110,240,0.28); }
+          .rs-card.blue .rs-ic { background: #3b6ef0; }
+          .rs-card.purple { background: rgba(139,92,246,0.10); border: 1px solid rgba(139,92,246,0.28); }
+          .rs-card.purple .rs-ic { background: #8b5cf6; }
+          .rs-formula { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; line-height: 1.3; background: rgba(139,92,246,0.16); color: #6d3fd1; }
+          body.dark .rs-hero, html.dark-init .rs-hero { background: linear-gradient(135deg, #0b3a20 0%, #14532d 100%); color: #bbf7d0; }
+          body.dark .rs-hero::after, html.dark-init .rs-hero::after { background: radial-gradient(circle, rgba(74,222,128,0.28), rgba(74,222,128,0) 70%); }
+          body.dark .rs-num svg, html.dark-init .rs-num svg { color: #4ade80; }
+          body.dark .rs-bar.before i, html.dark-init .rs-bar.before i { background: rgba(187,247,208,0.25); }
+          body.dark .rs-bar.after i, html.dark-init .rs-bar.after i { background: #4ade80; }
+          body.dark .rs-card.blue, html.dark-init .rs-card.blue { background: rgba(130,188,255,0.10); border-color: rgba(130,188,255,0.28); }
+          body.dark .rs-card.purple, html.dark-init .rs-card.purple { background: rgba(184,166,255,0.10); border-color: rgba(184,166,255,0.28); }
+          body.dark .rs-formula, html.dark-init .rs-formula { background: rgba(184,166,255,0.18); color: #d4c9ff; }
+          @media (max-width: 700px) {
+            .rs-grid { grid-template-columns: 1fr; }
+            .rs-hero { padding: 28px 24px; }
           }
         </style>
-        <div class="stat-block">
-          <p style="font-size:clamp(3rem,8vw,5rem);font-family:'DM Serif Display',serif;font-weight:400;line-height:1;margin:0 0 8px;color:inherit;">24%</p>
-          <p class="stat-block-sub">increase in e-commerce conversion rate</p>
+        <div class="rs-grid">
+          <div class="rs-hero">
+            <div>
+              <div class="rs-num">24%
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4"/><path d="M5 11l7-7 7 7"/></svg>
+              </div>
+              <p class="rs-label">increase in e-commerce conversion rate</p>
+            </div>
+            <div class="rs-bars" role="img" aria-label="Conversion rate index: before the redesign 100, after the redesign 124">
+              <div class="rs-bar before"><i></i><span>Before</span></div>
+              <div class="rs-bar after"><i></i><span>After</span></div>
+              <div class="rs-bars-note">Conversion rate, before = 100 and after = 124</div>
+            </div>
+          </div>
+          <div class="rs-side">
+            <div class="rs-card blue">
+              <div class="rs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+              <div>
+                <h4>Mobile users increased</h4>
+                <p>More visitors came through the new mobile checkout experience.</p>
+              </div>
+            </div>
+            <div class="rs-card purple">
+              <div class="rs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+              <div>
+                <h4>How it is measured</h4>
+                <p>E-commerce conversion rate is calculated by transactions over visitors to site.</p>
+                <span class="rs-formula">Transactions ÷ visitors</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <ul>
-          <li>Mobile users increased.</li>
-          <li>With the redesign, there was a <strong>24% increase in e-commerce conversion rate</strong>. This is a metric that is calculated by transactions over visitors to site.</li>
-        </ul>
 
       </div>
 
