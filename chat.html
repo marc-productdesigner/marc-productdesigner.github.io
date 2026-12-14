@@ -285,6 +285,7 @@
       .chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; margin-left: -16px; margin-right: -16px; padding: 2px 16px 6px; scrollbar-width: none; scroll-snap-type: x proximity; }
       .chips::-webkit-scrollbar { display: none; }
       .chip { flex: none; scroll-snap-align: start; white-space: nowrap; }
+      .chip.ghost { order: -1; }
       .wave { height: clamp(110px, 18vh, 160px); }
       .app.convo .wave { height: 80px; }
     }
@@ -483,7 +484,8 @@
       k: ["bye","goodbye","see you","later","good night","cya"], l: [{ t: "Email Marc", h: "mailto:" + EMAIL }], f: ["recent","ai","contact"] }
   };
   var STARTERS = ["recent", "bankrec", "ai", "results", "experience", "contact"];
-  var MORE = ["projects", "uxr", "process", "testimonials", "strengths", "availability", "research", "skills"];
+  var MORE = ["projects", "uxr", "process", "testimonials", "strengths", "availability", "research", "skills", "saas", "nextrole"];
+  var moreAt = 0;
   var GREETING = "Hi, I'm Milo, Marc's AI assistant. What would you like to learn about Marc?";
   var FALLBACK = { a: "I don't have that one yet. I only know what's on Marc's portfolio and resume. You can email him at " + EMAIL + ", or try one of these.",
     l: [{ t: "Email Marc", h: "mailto:" + EMAIL }], f: ["recent", "ai", "results"] };
@@ -585,23 +587,25 @@
     live.textContent = GREETING;
     var run = function (dur) {
       var gap = dur ? Math.max(70, Math.min(340, dur * 900 / GREETING.split(" ").length)) : 80;
-      reveal(h, GREETING, { gap: gap, hl: "Marc" }, function () { renderChips(STARTERS.slice()); });
+      reveal(h, GREETING, { gap: gap, hl: "Marc" }, function () { renderChips(STARTERS.slice(), true, "starter"); });
     };
     if (voiceOn) playClip("greeting", GREETING).then(run); else run(null);
     return GREETING;
   }
-  function renderChips(ids, withMore) {
+  function renderChips(ids, withMore, via) {
     chipsEl.innerHTML = "";
     ids.forEach(function (id, i) {
       var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = KB[id].q; b.style.animationDelay = (i * 70) + "ms";
-      b.addEventListener("click", function () { ask(KB[id].q, { id: id, via: withMore ? "suggested" : "starter" }); }); chipsEl.appendChild(b);
+      b.addEventListener("click", function () { ask(KB[id].q, { id: id, via: via || (withMore ? "suggested" : "starter") }); }); chipsEl.appendChild(b);
     });
     if (withMore) {
       var m = document.createElement("button"); m.type = "button"; m.className = "chip ghost"; m.textContent = "More questions"; m.style.animationDelay = (ids.length * 70) + "ms";
       m.addEventListener("click", function () {
         track("click/more-questions");
-        var pool = STARTERS.concat(MORE).filter(function (id) { return !asked[id]; }); if (pool.length < 3) pool = STARTERS.concat(MORE);
-        renderChips(pool.slice(0, 4), true);
+        var all = MORE.concat(STARTERS); Object.keys(KB).forEach(function (id) { if (all.indexOf(id) < 0 && id !== "hello" && id !== "thanks" && id !== "bye") all.push(id); }); var pool = all.filter(function (id) { return !asked[id]; }); if (pool.length < 3) pool = all;
+        var batch = []; for (var n = 0; n < Math.min(4, pool.length); n++) batch.push(pool[(moreAt + n) % pool.length]);
+        moreAt = (moreAt + 4) % pool.length;
+        renderChips(batch, true);
       }); chipsEl.appendChild(m);
     }
     chipsEl.scrollLeft = 0;
@@ -720,7 +724,7 @@
   function cancelAll() { askTok++; clearTimers(); finishNow = null; flags.typing = false; flags.thinking = false; stopSpeech(); }
   function doStop() {
     clearTimers(); stopSpeech();
-    if (flags.thinking) { flags.thinking = false; renderChips(STARTERS, false); return; }
+    if (flags.thinking) { flags.thinking = false; renderChips(STARTERS.slice(), true, "starter"); return; }
     if (finishNow) finishNow();
   }
   function ask(text, opt) {
