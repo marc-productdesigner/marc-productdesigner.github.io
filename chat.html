@@ -612,11 +612,12 @@
     });
   }
   /* recorded clips (natural voice) with browser speech as backup */
-  var BASE = "audio/chat/", SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  var BASE = "audio/chat/", SILENT = "data:audio/wav;base64,UklGRoQJAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YWAJAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA=";
+  var IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var audio = null, ac = null, an = null, abuf = null, userMuted = false, askTok = 0;
   try { audio = new Audio(); audio.preload = "auto"; } catch (e) { audio = null; }
   function wireAnalyser() {
-    if (an || !audio || !/^https?:/.test(location.protocol)) return;
+    if (an || !audio || !/^https?:/.test(location.protocol) || IS_IOS) return;
     try {
       var AC = window.AudioContext || window.webkitAudioContext; ac = new AC();
       var src = ac.createMediaElementSource(audio); an = ac.createAnalyser(); an.fftSize = 512; abuf = new Uint8Array(an.fftSize);
@@ -637,11 +638,11 @@
     return new Promise(function (resolve) {
       if (!audio) { speak(text); resolve(null); return; }
       stopSpeech(); var settled = false;
-      function backup() { if (settled) return; settled = true; flags.tts = false; speak(text); resolve(null); }
-      audio.onended = function () { flags.tts = false; }; audio.onerror = backup;
+      function backup(err) { if (settled) return; settled = true; flags.tts = false; track("audio-fail/" + clip + "/" + (err && err.name ? err.name : "error")); resolve(null); }
+      audio.onended = function () { flags.tts = false; }; audio.onerror = function () { backup({ name: "load" }); };
       audio.src = BASE + clip + ".mp3";
-      var pr; try { pr = audio.play(); } catch (e) { backup(); return; }
-      if (pr && pr.then) pr.then(function () { if (settled) return; settled = true; flags.tts = true; resolve(isFinite(audio.duration) && audio.duration > 0 ? audio.duration : null); }, backup);
+      var pr; try { audio.load(); pr = audio.play(); } catch (e) { backup(e); return; }
+      if (pr && pr.then) pr.then(function () { if (settled) return; settled = true; flags.tts = true; resolve(isFinite(audio.duration) && audio.duration > 0 ? audio.duration : null); }, function (e) { backup(e); });
       else { settled = true; flags.tts = true; resolve(null); }
     });
   }
@@ -689,7 +690,9 @@
       if (!id) for (var k in KB) if (KB[k] === e) id = k;
       if (id) asked[id] = true;
       var via = opt.via || (opt.viaMic ? "mic" : "typed");
-      if (e === FALLBACK || id === "fallback") { track("ask/unmatched/" + via); track("unmatched/" + tkText(text)); } else if (id) track("ask/" + id + "/" + via);
+      var miss = (e === FALLBACK || id === "fallback");
+      if (miss) track("ask/unmatched/" + via); else if (id) track("ask/" + id + "/" + via);
+      if (via === "typed" || via === "mic") track((miss ? "unmatched/" : "typed/") + tkText(text));
       var p = document.createElement("p"); p.className = "a"; inner.appendChild(p); live.textContent = e.a;
       var tok = askTok, want = voiceOn || (opt.viaMic && !userMuted);
       var go = function (dur) {
