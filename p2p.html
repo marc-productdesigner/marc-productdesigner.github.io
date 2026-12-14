@@ -590,6 +590,48 @@
             width: 100%; }
           }
 
+
+          /* Sliding screen panels */
+          .scroll-panel {
+            container-type: inline-size;
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1138 / 529;
+            margin: 24px 0;
+            border-radius: 14px;
+            background: var(--panel-bg, #282828);
+            color: #fff;
+          }
+          .scroll-panel.v1 { --w: 40.6cqw; --l: 5.9cqw; --top: 6.7cqw; --copy-l: 52cqw; --copy-w: 40cqw; }
+          .scroll-panel.v2 { --w: 21.1cqw; --l: 10cqw; --top: -15.3cqw; --copy-l: 46cqw; --copy-w: 46cqw; }
+          .scroll-stage { position: absolute; inset: 0; overflow: hidden; }
+          .scroll-stage img {
+            position: absolute;
+            left: var(--l);
+            top: var(--top);
+            width: var(--w);
+            height: auto;
+            margin: 0;
+            border-radius: 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+          }
+          .scroll-copy {
+            position: absolute;
+            left: var(--copy-l);
+            width: var(--copy-w);
+            top: 50%;
+            transform: translateY(-50%);
+          }
+          .scroll-copy p { margin: 0; line-height: 1.65; color: #fff; font-size: 1.05rem; }
+          @media (max-width: 700px) {
+            .scroll-panel { aspect-ratio: auto; }
+            .scroll-stage { position: relative; inset: auto; height: 64cqw; }
+            .scroll-copy { position: static; transform: none; width: auto; padding: 22px 20px 26px; }
+            .scroll-copy p { font-size: 1rem; }
+            .scroll-panel.v1 { --w: 57cqw; --l: 21.5cqw; --top: 8cqw; }
+            .scroll-panel.v2 { --w: 40cqw; --l: 30cqw; --top: -56.7cqw; }
+          }
+
           /* Workshop image grid */
           .workshop-grid {
             display: grid;
@@ -703,16 +745,16 @@
           #wg-lb-prev:hover, #wg-lb-next:hover { background: rgba(255,255,255,0.25); }
         </style>
 
-        <div class="insight-row">
-          <img src="images/p2p/Valuation.webp" alt="Estimated Value" />
-          <div class="insight-copy">
+        <div class="scroll-panel v1" style="--panel-bg:#282828;">
+          <div class="scroll-stage"><img src="images/p2p/p2p-valuation-screen.webp" alt="Estimated Value" /></div>
+          <div class="scroll-copy">
             <p><strong>Estimated Value:</strong> Providing any pricing information too early may turn away some users before finishing a listing, let alone converting.</p>
           </div>
         </div>
 
-        <div class="insight-row">
-          <img src="images/p2p/Adding+photos.webp" alt="Adding photos" />
-          <div class="insight-copy">
+        <div class="scroll-panel v2" style="--panel-bg:#51297e;">
+          <div class="scroll-stage"><img src="images/p2p/p2p-adding-photos-screen.webp" alt="Adding photos" /></div>
+          <div class="scroll-copy">
             <p><strong>Adding photos:</strong> Great start but can be improved. Experienced users suggested providing static photos in addition to the image recommendations. Most users expect guidelines to have photo limits, file type restrictions, and other technical parameters.</p>
           </div>
         </div>
