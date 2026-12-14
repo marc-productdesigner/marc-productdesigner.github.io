@@ -663,6 +663,7 @@
     if (audio) { try { audio.onended = null; audio.onerror = null; audio.pause(); } catch (e) {} }
     if (synth) { try { synth.cancel(); } catch (e) {} }
   }
+  var RATE = 1.12; /* Milo speaking speed: 1 = recorded speed */
   function playClip(clip, text) {
     return new Promise(function (resolve) {
       if (!audio) { speak(text); resolve(null); return; }
@@ -670,8 +671,8 @@
       function backup(err) { if (settled) return; settled = true; flags.tts = false; track("audio-fail/" + clip + "/" + (err && err.name ? err.name : "error")); resolve(null); }
       audio.onended = function () { flags.tts = false; }; audio.onerror = function () { backup({ name: "load" }); };
       audio.src = BASE + clip + ".mp3";
-      var pr; try { audio.load(); pr = audio.play(); } catch (e) { backup(e); return; }
-      if (pr && pr.then) pr.then(function () { if (settled) return; settled = true; flags.tts = true; resolve(isFinite(audio.duration) && audio.duration > 0 ? audio.duration : null); }, function (e) { backup(e); });
+      var pr; try { audio.defaultPlaybackRate = RATE; audio.preservesPitch = true; audio.webkitPreservesPitch = true; audio.load(); audio.playbackRate = RATE; pr = audio.play(); } catch (e) { backup(e); return; }
+      if (pr && pr.then) pr.then(function () { if (settled) return; settled = true; flags.tts = true; resolve(isFinite(audio.duration) && audio.duration > 0 ? audio.duration / RATE : null); }, function (e) { backup(e); });
       else { settled = true; flags.tts = true; resolve(null); }
     });
   }
