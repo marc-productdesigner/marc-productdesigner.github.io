@@ -77,7 +77,6 @@
   <a href="work.html" onclick="window.__setMenu(false)">Work</a>
   <a href="about.html" onclick="window.__setMenu(false)">About</a>
   <a href="resume.html" onclick="window.__setMenu(false)">Resume</a>
-  <a href="chat.html" class="nav-chat" onclick="window.__setMenu(false)"><span class="nc-t">Chat</span>${aiStar}</a>
   <button class="mobile-dark-toggle" id="mobileDarkToggle" aria-label="Toggle dark mode" onclick="window.__toggleDark(); window.__setMenu(false)">
     <span id="mobileDarkToggleIcon">${themeIcon("tm-m", initMoon)}</span>
     <span id="mobileDarkToggleLabel">${initMobileLabel}</span>

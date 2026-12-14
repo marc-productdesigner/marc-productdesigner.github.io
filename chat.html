@@ -273,8 +273,11 @@
 
     @media (max-width: 720px) {
       .top { padding-left: 16px; padding-right: 16px; }
-      .brand .sep, .brand .tag { display: none; }
-      .brand .beta { margin-left: -2px; }
+      .brand { gap: 8px; }
+      .brand .sep, .brand .tag.ai { display: none; }
+      .brand .name { font-size: 1.02rem; }
+      .brand .tag { font-size: .68rem; letter-spacing: .12em; }
+      .brand .beta { margin-left: 0; }
       .exit .lbl, .voice .lbl { display: none; }
       .exit, .voice { padding: 0; width: 44px; justify-content: center; }
       .stage { padding: 0 20px 8px; }
@@ -284,6 +287,10 @@
       .chip { flex: none; scroll-snap-align: start; white-space: nowrap; }
       .wave { height: clamp(110px, 18vh, 160px); }
       .app.convo .wave { height: 80px; }
+    }
+    @media (max-width: 380px) {
+      .brand { flex-wrap: wrap; row-gap: 3px; }
+      .brand .name { flex-basis: 100%; }
     }
 
     /* ===== glimmer entrance ===== */
