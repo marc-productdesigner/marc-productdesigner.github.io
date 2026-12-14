@@ -2267,3 +2267,8 @@ html.dark-init .nav-links a.nav-chat:hover { display: inline-flex; align-items: 
   .nav-logo:hover .nav-logo-name, .nav-logo:focus-visible .nav-logo-name { opacity: 1; transform: translate(0, -50%); clip-path: inset(0 0 0 0); }
 }
 @media (prefers-reduced-motion: reduce) { .nav-logo-img, .nav-logo-name { transition: none !important; } }
+
+/* Chat nav item: entrance animation only on the first page of a visit */
+html.chat-seen .nav-chat .nc-t,
+html.chat-seen .nav-chat .ai-star,
+html.chat-seen .nav-chat-pill { animation: none; }

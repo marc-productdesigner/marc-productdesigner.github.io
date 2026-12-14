@@ -24,6 +24,12 @@
       `<g class="tm-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">${rays}</g></svg>`;
   }
 
+  // Chat item entrance animation plays only on the first page of a visit; later pages show it already settled
+  try {
+    if (sessionStorage.getItem('chatNavSeen')) document.documentElement.classList.add('chat-seen');
+    else sessionStorage.setItem('chatNavSeen', '1');
+  } catch (e) {}
+
   // AI sparkle (one big four point star and one small), filled with the shared blue to purple gradient
   const aiStar = '<svg class="ai-star" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
     '<path class="s1" d="M10 4 Q10.8 11.2 18 12 Q10.8 12.8 10 20 Q9.2 12.8 2 12 Q9.2 11.2 10 4 Z"/>' +
