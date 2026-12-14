@@ -672,6 +672,25 @@
   }
   function tkText(t) { return encodeURIComponent(String(t).replace(/\S+@\S+/g, "[email]").replace(/\d{6,}/g, "[num]").slice(0, 100)); }
 
+  /* ---------- soft cap: 20 questions per visitor per day (owner and localhost are exempt; ?qcap=3 previews a lower cap) ---------- */
+  var QCAP = (function () {
+    var n = parseInt(new URLSearchParams(location.search).get("qcap"), 10), forced = n > 0;
+    var exempt = false; try { exempt = localStorage.getItem("_owner") === "1"; } catch (e) {}
+    if (!forced && (exempt || isLocalHost)) return null;
+    return { max: forced ? n : 20 };
+  })();
+  var mem = 0;
+  function qUsed() {
+    var day = new Date().toISOString().slice(0, 10);
+    try { var o = JSON.parse(localStorage.getItem("_milo_q") || "null"); if (o && o.d === day) return o.n; return 0; } catch (e) { return mem; }
+  }
+  function qBump() {
+    var day = new Date().toISOString().slice(0, 10), n = qUsed() + 1; mem = n;
+    try { localStorage.setItem("_milo_q", JSON.stringify({ d: day, n: n })); } catch (e) {}
+    return n;
+  }
+  var LIMIT_MSG = "You've reached the question limit for this visit. Thank you for all the great questions! The best next step is to email Marc at " + EMAIL + " and he will get back to you.";
+
   /* ---------- ask ---------- */
   function cancelAll() { askTok++; clearTimers(); finishNow = null; flags.typing = false; flags.thinking = false; stopSpeech(); }
   function doStop() {
@@ -683,6 +702,14 @@
     opt = opt || {}; text = (text || "").trim(); if (!text) return;
     cancelAll(); input.value = ""; sync(); chipsEl.innerHTML = ""; document.querySelector(".app").classList.add("convo"); stage.scrollTop = 0;
     inner.innerHTML = ""; var q = document.createElement("div"); q.className = "q"; q.textContent = text; var wrap = document.createElement("div"); wrap.appendChild(q); inner.appendChild(wrap);
+    if (QCAP && qUsed() >= QCAP.max) {
+      track(qUsed() === QCAP.max && !window.__capSeen ? "limit/reached" : "limit/blocked"); window.__capSeen = true;
+      var lp = document.createElement("p"); lp.className = "a"; inner.appendChild(lp); live.textContent = LIMIT_MSG;
+      input.placeholder = "Question limit reached"; chipsEl.innerHTML = "";
+      reveal(lp, LIMIT_MSG, { gap: reduce ? 0 : 40 }, function () { addLinks([{ t: "Email Marc", h: "mailto:" + EMAIL }, { t: "LinkedIn", h: LI }]); });
+      return;
+    }
+    if (QCAP) qBump();
     flags.thinking = true;
     later(function () {
       flags.thinking = false;
