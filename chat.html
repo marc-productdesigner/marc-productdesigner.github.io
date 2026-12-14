@@ -352,7 +352,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
         </button>
       </form>
-      <p class="fine" id="fine">Milo is Marc's AI assistant, in beta. Answers come from a prepared set of facts about Marc, so some questions may be missed. Email <a href="mailto:sayhello@marclaurente.com">sayhello@marclaurente.com</a> for anything else.</p>
+      <p class="fine" id="fine">Milo is Marc's AI assistant, in beta. Answers come from a prepared set of facts about Marc, so some questions may be missed. Questions are logged anonymously to improve Milo. Email <a href="mailto:sayhello@marclaurente.com">sayhello@marclaurente.com</a> for anything else.</p>
     </footer>
   </div>
   <div class="sr" id="live" aria-live="polite"></div>
@@ -569,11 +569,12 @@
     chipsEl.innerHTML = "";
     ids.forEach(function (id, i) {
       var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = KB[id].q; b.style.animationDelay = (i * 70) + "ms";
-      b.addEventListener("click", function () { ask(KB[id].q, { id: id }); }); chipsEl.appendChild(b);
+      b.addEventListener("click", function () { ask(KB[id].q, { id: id, via: withMore ? "suggested" : "starter" }); }); chipsEl.appendChild(b);
     });
     if (withMore) {
       var m = document.createElement("button"); m.type = "button"; m.className = "chip ghost"; m.textContent = "More questions"; m.style.animationDelay = (ids.length * 70) + "ms";
       m.addEventListener("click", function () {
+        track("click/more-questions");
         var pool = STARTERS.concat(MORE).filter(function (id) { return !asked[id]; }); if (pool.length < 3) pool = STARTERS.concat(MORE);
         renderChips(pool.slice(0, 4), true);
       }); chipsEl.appendChild(m);
@@ -645,6 +646,31 @@
     });
   }
 
+  /* ---------- tracking (same page_views table as the rest of the site, virtual paths under /chat.html/) ---------- */
+  var TK = { url: "https://xzprnvdfvzvwuumqythy.supabase.co", key: "sb_publishable_LdH4UHznTdm6dcs8g6UcTw_Lm1MR23j" };
+  var isLocalHost = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname), tkLoc = null;
+  try { tkLoc = JSON.parse(sessionStorage.getItem("_loc") || "null"); } catch (e) {}
+  function tkSid() { try { return sessionStorage.getItem("_sid") || (function () { var i = Math.random().toString(36).slice(2); sessionStorage.setItem("_sid", i); return i; })(); } catch (e) { return "na"; } }
+  function tkPost(row) {
+    try {
+      fetch(TK.url + "/rest/v1/page_views", { method: "POST", keepalive: true,
+        headers: { "apikey": TK.key, "Authorization": "Bearer " + TK.key, "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify(row) });
+    } catch (e) {}
+  }
+  function track(path, immediate) {
+    try {
+      if (localStorage.getItem("_owner") === "1") return;
+      var row = { page: location.origin + "/chat.html/" + path, referrer: document.referrer || "direct", session_id: tkSid(), scroll_depth: 0, time_on_page: 0, user_agent: navigator.userAgent };
+      if (isLocalHost) { console.log("[chat tracking, local preview: not sent]", path); return; }
+      if (tkLoc || immediate) { row.city = tkLoc && tkLoc.city || null; row.country = tkLoc && tkLoc.country || null; tkPost(row); return; }
+      fetch("https://ipapi.co/json/").then(function (r) { return r.json(); }).then(function (d) {
+        if (!d.city) throw 0; tkLoc = { city: d.city, country: d.country_name }; try { sessionStorage.setItem("_loc", JSON.stringify(tkLoc)); } catch (e) {}
+      }).catch(function () { tkLoc = {}; }).then(function () { row.city = tkLoc.city || null; row.country = tkLoc.country || null; tkPost(row); });
+    } catch (e) {}
+  }
+  function tkText(t) { return encodeURIComponent(String(t).replace(/\S+@\S+/g, "[email]").replace(/\d{6,}/g, "[num]").slice(0, 100)); }
+
   /* ---------- ask ---------- */
   function cancelAll() { askTok++; clearTimers(); finishNow = null; flags.typing = false; flags.thinking = false; stopSpeech(); }
   function doStop() {
@@ -662,6 +688,8 @@
       var e = opt.id ? KB[opt.id] : (match(text) || FALLBACK), id = opt.id;
       if (!id) for (var k in KB) if (KB[k] === e) id = k;
       if (id) asked[id] = true;
+      var via = opt.via || (opt.viaMic ? "mic" : "typed");
+      if (e === FALLBACK || id === "fallback") { track("ask/unmatched/" + via); track("unmatched/" + tkText(text)); } else if (id) track("ask/" + id + "/" + via);
       var p = document.createElement("p"); p.className = "a"; inner.appendChild(p); live.textContent = e.a;
       var tok = askTok, want = voiceOn || (opt.viaMic && !userMuted);
       var go = function (dur) {
@@ -689,7 +717,7 @@
     }
     sendBtn.disabled = mode === "send" && !has;
   }
-  sendBtn.addEventListener("click", function (ev) { if (sendMode === "stop") { ev.preventDefault(); doStop(); } });
+  sendBtn.addEventListener("click", function (ev) { if (sendMode === "stop") { ev.preventDefault(); track("click/stop"); doStop(); } });
   input.addEventListener("input", sync);
   form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });
   function note(msg) { fine.innerHTML = '<span class="note">' + esc(msg) + "</span>"; later(function () { fine.innerHTML = fineDefault; }, 6000); }
@@ -697,6 +725,7 @@
   var rec = null;
   mic.addEventListener("click", function () {
     if (flags.listening && rec) { try { rec.stop(); } catch (e) {} return; }
+    track("click/mic");
     unlockAudio();
     if (!SR) { note("Voice input is not supported in this browser. You can type your question instead."); return; }
     cancelAll(); chipsEl.querySelectorAll(".chip").forEach(function (c) { c.blur(); });
@@ -729,7 +758,7 @@
   }
   var canSound = !!(audio || synth);
   if (canSound) {
-    vb.addEventListener("click", function () { voiceOn = !voiceOn; userMuted = !voiceOn; paintSound(); if (voiceOn) unlockAudio(); else stopSpeech(); });
+    vb.addEventListener("click", function () { voiceOn = !voiceOn; userMuted = !voiceOn; track(voiceOn ? "click/sound-unmute" : "click/sound-mute"); paintSound(); if (voiceOn) unlockAudio(); else stopSpeech(); });
   }
 
   /* ---------- start gate ---------- */
@@ -747,7 +776,7 @@
     $("#startBtn").focus({ preventScroll: true });
   }
   function begin(sound) {
-    voiceOn = sound; if (canSound) { vb.hidden = false; paintSound(); } unlockAudio();
+    voiceOn = sound; track("start/" + (sound ? "sound" : "silent")); if (canSound) { vb.hidden = false; paintSound(); } unlockAudio();
     app.classList.remove("pre");
     if (synth && sound) { try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} }
     showGreeting();
@@ -756,7 +785,12 @@
 
   /* ---------- keys / exit ---------- */
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { if (flags.listening && rec) { try { rec.stop(); } catch (x) {} } else { window.location.href = "index.html"; } }
+    if (e.key === "Escape") { if (flags.listening && rec) { try { rec.stop(); } catch (x) {} } else { track("click/exit-esc", true); window.location.href = "index.html"; } }
+  });
+  var exitEl = document.getElementById("exitBtn"); if (exitEl) exitEl.addEventListener("click", function () { track("click/exit", true); });
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest(".links a") : null; if (!a) return;
+    var h = a.getAttribute("href") || ""; track("click/link/" + encodeURIComponent(h.replace(/^https?:\/\/(www\.)?/, "").replace(/^mailto:/, "mailto-").slice(0, 80)), true);
   });
   window.addEventListener("beforeunload", stopSpeech);
   window.addEventListener("resize", size);

@@ -109,6 +109,24 @@
     if (mobileLabel) mobileLabel.textContent = isDark ? 'Dark mode' : 'Light mode';
   };
 
+  // Chat entry point tracking: which button sent the visitor to the chat page (rows in page_views at /chat.html/enter/<source>)
+  document.addEventListener('click', function(e) {
+    try {
+      var a = e.target && e.target.closest ? e.target.closest('a[href="chat.html"]') : null;
+      if (!a) return;
+      var src = a.closest('.mobile-menu') ? 'menu' : a.classList.contains('nav-chat-pill') ? 'nav-mobile' : a.closest('.nav-links') ? 'nav' : a.classList.contains('hero-learn-more') ? 'hero' : 'other';
+      if (localStorage.getItem('_owner') === '1') return;
+      if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) { console.log('[chat entry tracking, local preview: not sent]', src); return; }
+      var loc = null; try { loc = JSON.parse(sessionStorage.getItem('_loc') || 'null'); } catch (x) {}
+      var sid = sessionStorage.getItem('_sid') || (function() { var i = Math.random().toString(36).slice(2); sessionStorage.setItem('_sid', i); return i; })();
+      fetch('https://xzprnvdfvzvwuumqythy.supabase.co/rest/v1/page_views', {
+        method: 'POST', keepalive: true,
+        headers: { 'apikey': 'sb_publishable_LdH4UHznTdm6dcs8g6UcTw_Lm1MR23j', 'Authorization': 'Bearer sb_publishable_LdH4UHznTdm6dcs8g6UcTw_Lm1MR23j', 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ page: location.origin + '/chat.html/enter/' + src, referrer: location.href, session_id: sid, scroll_depth: 0, time_on_page: 0, city: loc && loc.city || null, country: loc && loc.country || null, user_agent: navigator.userAgent })
+      });
+    } catch (err) {}
+  }, true);
+
   // Border trace animation — fires once per browser session on first page load
   if (!sessionStorage.getItem('toggleSeen')) {
     sessionStorage.setItem('toggleSeen', '1');
