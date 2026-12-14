@@ -127,6 +127,9 @@
       padding: max(18px, env(safe-area-inset-top, 0px)) 28px 8px;
     }
     .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand a.name { text-decoration: none; color: inherit; border-radius: 6px; transition: opacity .2s ease; }
+    .brand a.name:hover { opacity: .75; }
+    .brand a.name:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
     .brand .name { font-family: var(--serif); font-size: 1.15rem; letter-spacing: .01em; white-space: nowrap; }
     .brand .sep { width: 1px; height: 18px; background: var(--line); }
     .brand .tag.ai { text-transform: none; letter-spacing: .02em; color: var(--mute); }
@@ -316,7 +319,7 @@
   <div class="app pre glim" id="app">
     <header class="top">
       <div class="brand">
-        <span class="name">Marc Laurente</span>
+        <a class="name" id="logoExit" href="index.html" aria-label="Marc Laurente, back to the portfolio">Marc Laurente</a>
         <span class="sep" aria-hidden="true"></span>
         <span class="tag">Ask Milo</span>
         <span class="beta" title="This is a beta concept">Beta</span>
@@ -817,6 +820,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { if (flags.listening && rec) { try { rec.stop(); } catch (x) {} } else { track("click/exit-esc", true); window.location.href = "index.html"; } }
   });
+  var logoEl = document.getElementById("logoExit"); if (logoEl) logoEl.addEventListener("click", function () { track("click/exit-logo", true); });
   var exitEl = document.getElementById("exitBtn"); if (exitEl) exitEl.addEventListener("click", function () { track("click/exit", true); });
   document.addEventListener("click", function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest(".links a") : null; if (!a) return;

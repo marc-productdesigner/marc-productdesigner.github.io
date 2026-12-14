@@ -47,7 +47,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <svg class="ai-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><linearGradient id="aiGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ai-a)"/><stop offset="1" style="stop-color:var(--ai-b)"/></linearGradient></defs></svg>
 <nav>
-  <a class="nav-logo" href="index.html"><img src="images/ml-logo.webp" alt="Marc Laurente" class="nav-logo-img" /></a>
+  <a class="nav-logo" href="index.html" aria-label="Marc Laurente, home"><img src="images/ml-logo.webp" alt="Marc Laurente" class="nav-logo-img" /><span class="nav-logo-name" hidden aria-hidden="true">Marc Laurente</span></a>
   <ul class="nav-links">
     <li><a href="index.html"${isActive('index.html')}>Home</a></li>
     <li><a href="work.html"${isWorkActive ? ' class="active"' : ''}>Work</a></li>
