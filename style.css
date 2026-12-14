@@ -2272,3 +2272,6 @@ html.dark-init .nav-links a.nav-chat:hover { display: inline-flex; align-items: 
 html.chat-seen .nav-chat .nc-t,
 html.chat-seen .nav-chat .ai-star,
 html.chat-seen .nav-chat-pill { animation: none; }
+
+/* Theme toggle: no animated border trace (static border only) */
+.dark-toggle::before { display: none !important; animation: none !important; }
