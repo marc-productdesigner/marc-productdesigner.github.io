@@ -156,7 +156,7 @@
       fontsReady.then(function() {
         requestAnimationFrame(function() {
           requestAnimationFrame(function() {
-            setTimeout(function() { b.classList.add('ai-in'); }, early ? 450 : 100);
+            setTimeout(function() { b.classList.add('ai-in'); setTimeout(function() { b.classList.add('ai-done'); }, 2600); }, early ? 450 : 100);
           });
         });
       });
@@ -207,4 +207,28 @@
   } catch (err) {
     document.documentElement.classList.remove('ai-anim');
   }
+})();
+
+// Project rows: the cover presses flat only while the pointer is over the cover itself
+// (not the title or copy). The hit area is the cover's layout box plus its 6px shadow gap,
+// so the press does not flicker at the bottom/right edge as the cover moves away.
+(function() {
+  function init() {
+  try {
+    document.querySelectorAll('.projects-list .project-row-image').forEach(function(img) {
+      var on = false;
+      function inside(x, y) {
+        var r = img.getBoundingClientRect();
+        var off = on ? 6 : 0;
+        var l = r.left - off, t = r.top - off;
+        return x >= l && x <= l + r.width + 6 && y >= t && y <= t + r.height + 6;
+      }
+      function set(v) { if (v !== on) { on = v; img.classList.toggle('is-pressed', v); } }
+      var row = img.closest('.project-row') || img;
+      row.addEventListener('pointermove', function(e) { set(inside(e.clientX, e.clientY)); });
+      row.addEventListener('pointerleave', function() { set(false); });
+    });
+  } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

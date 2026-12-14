@@ -6,7 +6,7 @@
   <title>Redesigning the Club Wyndham Checkout — Marc Laurente</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=23" />
   <script>if(localStorage.getItem("darkMode")!=="0")document.documentElement.classList.add("dark-init");</script>
   <script>
 (function() {
@@ -71,7 +71,7 @@
   </script>
 </head>
 <body>
-  <script src="nav.js?v=9"></script>
+  <script src="nav.js?v=11"></script>
 
   <div class="case-study">
     <div class="case-hero">
@@ -616,13 +616,13 @@
         <style>
           .rs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 28px 0 36px; }
           .rs-card {
-            --pc: #d6cbff;
+            --pc: #d4cbf2;
             position: relative; border-radius: 18px; padding: 18px 18px 22px;
             background: var(--pc); border: 2.5px solid #1a1a1a; box-shadow: 6px 6px 0 #1a1a1a; color: #1a1a1a;
           }
-          .rs-card.rs-green { --pc: #b6efc3; grid-column: 1 / -1; display: flex; align-items: center; gap: 36px; padding: 28px 32px; }
-          .rs-card.rs-purple { --pc: #d6cbff; }
-          .rs-card.rs-blue { --pc: #bcd8ff; display: flex; flex-direction: column; justify-content: center; }
+          .rs-card.rs-green { --pc: #bde7c9; grid-column: 1 / -1; display: flex; align-items: center; gap: 36px; padding: 28px 32px; }
+          .rs-card.rs-purple { --pc: #d4cbf2; }
+          .rs-card.rs-blue { --pc: #c4d8f3; display: flex; flex-direction: column; justify-content: center; }
           .rs-art svg { display: block; width: 100%; height: auto; }
           .rs-green .rs-copy { flex: 1 1 50%; }
           .rs-green .rs-art { flex: 1 1 46%; max-width: 420px; }
@@ -634,10 +634,6 @@
           .rs-card p.rs-body { margin: 0; font-size: 15.5px; line-height: 1.5; color: #1a1a1a; opacity: 0.85; }
           .rs-formula { display: inline-block; margin-top: 12px; padding: 4px 14px; border: 2px solid #1a1a1a; border-radius: 999px; background: #fff; font-size: 14px; font-weight: 700; line-height: 1.5; color: #1a1a1a; }
           body.dark .rs-card, html.dark-init .rs-card { box-shadow: 6px 6px 0 rgba(232,227,217,0.85); }
-          @media (min-width: 701px) {
-            .rs-card.rs-purple { transform: rotate(-1deg); }
-            .rs-card.rs-blue { transform: rotate(1deg); }
-          }
           @media (max-width: 700px) {
             .rs-grid { grid-template-columns: 1fr; }
             .rs-card.rs-green { flex-direction: column; align-items: stretch; gap: 18px; padding: 20px 18px 22px; }
@@ -655,7 +651,7 @@
   <rect x="18" y="96" width="28" height="40" rx="4" fill="#ffc233"/><rect x="54" y="78" width="28" height="58" rx="4" fill="#ff6b5e"/><rect x="90" y="56" width="28" height="80" rx="4" fill="#8b5cf6"/><rect x="126" y="30" width="28" height="106" rx="4" fill="#fff"/>
   <path d="M24 70l36-22 30 8 56-38" stroke-width="3.5"/><path d="M128 14h18v18" stroke-width="3.5"/>
   <rect x="176" y="14" width="68" height="122" rx="13" fill="#fff"/><path d="M200 22h20" stroke-width="2.5"/>
-  <rect x="186" y="36" width="48" height="26" rx="6" fill="#ffe08a"/><rect x="186" y="70" width="30" height="8" rx="4" fill="#d9d9d9" stroke-width="2"/><rect x="186" y="84" width="40" height="8" rx="4" fill="#d9d9d9" stroke-width="2"/>
+  <rect x="186" y="36" width="48" height="26" rx="6" fill="#f3dfa6"/><rect x="186" y="70" width="30" height="8" rx="4" fill="#d9d9d9" stroke-width="2"/><rect x="186" y="84" width="40" height="8" rx="4" fill="#d9d9d9" stroke-width="2"/>
   <rect x="186" y="102" width="48" height="24" rx="12" fill="#22c55e"/><path d="M200 114l6 6 11-11" stroke-width="3"/>
   <circle cx="160" cy="124" r="16" fill="#ffc233"/><text x="160" y="131" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="20" fill="#1a1a1a" stroke="none">$</text>
   <path d="M246 6v10M241 11h10" stroke-width="2.6"/>
