@@ -6,7 +6,7 @@
   <title>Resume — Marc Laurente</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=18" />
   <script>if(localStorage.getItem("darkMode")!=="0")document.documentElement.classList.add("dark-init");</script>
   <script>
 (function() {
@@ -273,5 +273,62 @@ function trackResumeDownload() {
   }
 }
 </script>
+
+  <script>
+(function () {
+  var block = document.querySelector('.resume-block .resume-block-title');
+  if (!block || block.textContent.trim() !== 'Experience') return;
+  var wrap = block.parentNode;
+  var jobs = wrap.querySelectorAll('.resume-job');
+  if (!jobs.length) return;
+  wrap.classList.add('js-collapsible');
+  var chev = '<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var n = 0;
+  function setOpen(job, open) {
+    job.classList.toggle('open', open);
+    var b = job.querySelector('.resume-job-toggle');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.firstChild.nodeValue = open ? 'Hide details' : 'Show details';
+    updateAll();
+  }
+  Array.prototype.forEach.call(jobs, function (job) {
+    var ul = job.querySelector('ul');
+    if (!ul) return;
+    n++;
+    var body = document.createElement('div');
+    body.className = 'resume-job-body';
+    body.id = 'job-body-' + n;
+    var inner = document.createElement('div');
+    inner.className = 'resume-job-inner';
+    ul.parentNode.insertBefore(body, ul);
+    body.appendChild(inner);
+    inner.appendChild(ul);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'resume-job-toggle';
+    btn.setAttribute('aria-controls', body.id);
+    btn.setAttribute('aria-expanded', 'false');
+    btn.appendChild(document.createTextNode('Show details'));
+    btn.insertAdjacentHTML('beforeend', chev);
+    job.insertBefore(btn, body);
+    btn.addEventListener('click', function () { setOpen(job, !job.classList.contains('open')); });
+  });
+  var all = document.createElement('button');
+  all.type = 'button';
+  all.className = 'resume-toggle-all';
+  block.classList.add('has-action');
+  block.appendChild(all);
+  function openCount() { return wrap.querySelectorAll('.resume-job.open').length; }
+  function updateAll() {
+    var total = wrap.querySelectorAll('.resume-job-toggle').length;
+    all.textContent = openCount() === total ? 'Collapse all' : 'Expand all';
+  }
+  all.addEventListener('click', function () {
+    var open = openCount() !== wrap.querySelectorAll('.resume-job-toggle').length;
+    Array.prototype.forEach.call(jobs, function (job) { if (job.querySelector('.resume-job-toggle')) setOpen(job, open); });
+  });
+  updateAll();
+})();
+  </script>
 </body>
 </html>
