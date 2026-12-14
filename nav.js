@@ -24,10 +24,11 @@
       `<g class="tm-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">${rays}</g></svg>`;
   }
 
-  // Chat item entrance animation plays only on the first page of a visit; later pages show it already settled
+  // Chat item entrance animation plays once per browser (again only after 12 hours); every other page load shows it already settled
   try {
-    if (sessionStorage.getItem('chatNavSeen')) document.documentElement.classList.add('chat-seen');
-    else sessionStorage.setItem('chatNavSeen', '1');
+    var seenAt = parseInt(localStorage.getItem('chatNavSeenAt') || '0', 10);
+    if (seenAt && Date.now() - seenAt < 12 * 3600 * 1000) document.documentElement.classList.add('chat-seen');
+    else localStorage.setItem('chatNavSeenAt', String(Date.now()));
   } catch (e) {}
 
   // AI sparkle (one big four point star and one small), filled with the shared blue to purple gradient
