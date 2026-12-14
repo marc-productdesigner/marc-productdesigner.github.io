@@ -2275,3 +2275,22 @@ html.chat-seen .nav-chat-pill { animation: none; }
 
 /* Theme toggle: no animated border trace (static border only) */
 .dark-toggle::before { display: none !important; animation: none !important; }
+
+/* ===== RESULT BADGES (green, quick-glance outcomes) ===== */
+.badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.badge-row .ai-badge, .project-row-info .badge-row .ai-badge { margin-bottom: 0; }
+.ai-badge--green {
+  background: rgba(34, 197, 94, 0.12);
+  color: #15803d;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.3;
+  border-radius: 16px;
+}
+body.dark .ai-badge--green,
+html.dark-init .ai-badge--green {
+  background: rgba(74, 222, 128, 0.12);
+  color: #86efac;
+  border-color: rgba(74, 222, 128, 0.3);
+}
