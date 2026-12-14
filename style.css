@@ -2321,3 +2321,20 @@ html.dark-init .ai-badge--green {
 /* Homepage spacing around the Featured work label: 40px below, 48px above */
 .hero:has(+ .projects-section) { padding-bottom: 28px; }
 @media (max-width: 900px) { .hero:has(+ .projects-section) { padding-bottom: 48px; } }
+
+/* ===== SITE BACKGROUND (grid + glow, from chat) ===== */
+.site-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.site-bg::before { content: ""; position: absolute; inset: 0;
+  background-image: none;
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(75% 65% at 50% 30%, #000 0%, transparent 80%);
+          mask-image: radial-gradient(75% 65% at 50% 30%, #000 0%, transparent 80%); }
+body.dark .site-bg::before { background-image: linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px); }
+.site-bg .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .32; will-change: transform; }
+body.dark .site-bg .blob { opacity: .5; }
+.site-bg .b1 { width: 46vmax; height: 46vmax; left: 50%; top: -10vmax; margin-left: -23vmax; background: radial-gradient(circle, rgba(130,188,255,.55), transparent 70%); animation: sbDrift1 18s ease-in-out infinite alternate; }
+.site-bg .b2 { width: 34vmax; height: 34vmax; right: -10vmax; top: 40vh; background: radial-gradient(circle, rgba(164,139,255,.5), transparent 70%); animation: sbDrift2 22s ease-in-out infinite alternate; }
+.site-bg .b3 { width: 26vmax; height: 26vmax; left: -8vmax; bottom: 4vmax; opacity: .22; background: radial-gradient(circle, rgba(94,234,255,.5), transparent 70%); animation: sbDrift1 26s ease-in-out infinite alternate-reverse; }
+@keyframes sbDrift1 { to { transform: translate3d(4vmax, 3vmax, 0) scale(1.08); } }
+@keyframes sbDrift2 { to { transform: translate3d(-5vmax, -3vmax, 0) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .site-bg .blob { animation: none; } }
