@@ -2364,3 +2364,6 @@ body.dark .site-bg .blob { opacity: .5; }
   .resume-job-company { grid-column: 1; }
   .resume-job-title { margin-top: 0; }
 }
+
+.ai-badge--gray { background: rgba(128,128,128,.12); color: #5f5f5c; border: 1px solid rgba(128,128,128,.3); }
+body.dark .ai-badge--gray, html.dark-init .ai-badge--gray { background: rgba(255,255,255,.07); color: #b5b5b0; border-color: rgba(255,255,255,.18); }

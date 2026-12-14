@@ -6,7 +6,7 @@
   <title>Work — Marc Laurente</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=19" />
+  <link rel="stylesheet" href="style.css?v=20" />
   <script>if(localStorage.getItem("darkMode")!=="0")document.documentElement.classList.add("dark-init");</script>
   <style>
     /* ---- Work page ---- */
@@ -62,12 +62,32 @@
       border-radius: 999px;
       background: transparent;
       letter-spacing: 0.01em;
-      transition: color 0.2s, background 0.25s;
+      transition: color 0.3s ease;
       white-space: nowrap;
     }
     .work-tab:hover { color: var(--black); }
-    .work-tab.active { color: var(--bg); background: var(--black); }
+    .work-tab { position: relative; z-index: 1; }
+    .work-tab.active { color: var(--bg); }
+    .work-tabs { position: relative; }
     .work-tab:focus-visible, .photo-tab-inner:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+
+
+    /* ---- Sliding indicators ---- */
+    .tab-slider {
+      position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none;
+      border-radius: 999px; background: var(--black); width: 0; height: 0; opacity: 0;
+      transition: transform .45s cubic-bezier(.34,1.3,.5,1), width .45s cubic-bezier(.34,1.3,.5,1), height .45s cubic-bezier(.34,1.3,.5,1), opacity .2s ease;
+      will-change: transform, width;
+    }
+    .tab-slider.ready { opacity: 1; }
+    .tab-slider.no-anim { transition: none !important; }
+    .work-tabs .tab-slider { box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .work-panel.active, .photo-subpanel.active { animation: panelIn .4s cubic-bezier(.2,.7,.2,1); }
+    @media (prefers-reduced-motion: reduce) {
+      .tab-slider { transition: none !important; }
+      .work-panel.active, .photo-subpanel.active { animation: none; }
+    }
 
     .work-panel { display: none; }
     .work-panel.active { display: block; }
@@ -97,11 +117,14 @@
       border-radius: 999px;
       background: transparent;
       letter-spacing: 0.01em;
-      transition: color 0.2s, background 0.2s, border-color 0.2s;
+      transition: color 0.3s ease;
       white-space: nowrap;
+      position: relative; z-index: 1;
     }
     .photo-tab-inner:hover { color: var(--black); }
-    .photo-tab-inner.active { color: var(--black); background: rgba(128,128,128,.16); border-color: rgba(128,128,128,.4); }
+    .photo-tab-inner.active { color: var(--black); }
+    .photo-tabs-inner { position: relative; }
+    .photo-tabs-inner .tab-slider { border: 1px solid rgba(128,128,128,.4); background: rgba(128,128,128,.16); }
 
     .photo-subpanel { display: none; }
     .photo-subpanel.active { display: block; }
@@ -263,7 +286,7 @@
           <div class="project-row-info">
             <div class="badge-row"><span class="ai-badge ai-badge--purple">AI-Assisted</span><span class="ai-badge ai-badge--green">Beta testers: 88% faster, 85% accurate</span></div>
             <h3>Redesigning bank reconciliation for property managers</h3>
-            <p>Redesigned the bank reconciliation experience for <span class="project-link-inline company-link" data-href="https://www.rentvine.com">Rentvine</span>, a modern property management platform. The new flow helps property managers match transactions faster, flag exceptions upfront, and close their books with confidence every month.</p>
+            <p>Only 30% of property managers reconcile consistently. I redesigned <span class="project-link-inline company-link" data-href="https://www.rentvine.com">Rentvine</span>'s bank reconciliation so the system suggests matches and flags exceptions first, and the user reviews and confirms each one.</p>
             <span class="view-project"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>View Project</span>
           </div>
         </a>
@@ -275,7 +298,7 @@
           <div class="project-row-info">
             <div class="badge-row"><span class="ai-badge ai-badge--orange">Built with AI</span><span class="ai-badge ai-badge--green">Rentvine's first in-house tool</span></div>
             <h3>Building an unmoderated user research tool from scratch</h3>
-            <p>After evaluating 8 vendors on the market, I built a custom unmoderated testing tool for the <span class="project-link-inline company-link" data-href="https://www.rentvine.com">Rentvine</span> design team. It includes screen and camera recording, prototype click-through, session transcripts, and participant management because no single vendor had the right combination of features at a price that made sense.</p>
+            <p>No vendor had the right features at the right price. After evaluating 8, I built an unmoderated testing tool for the <span class="project-link-inline company-link" data-href="https://www.rentvine.com">Rentvine</span> design team, with screen and camera recording, prototype click-through, transcripts and participant management.</p>
             <span class="view-project"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>View Project</span>
           </div>
         </a>
@@ -287,7 +310,7 @@
           <div class="project-row-info">
             <div class="badge-row"><span class="ai-badge ai-badge--green">Nearly 8,000 listings in month one, 400 to 500 a day</span></div>
             <h3>Creating the private listing creation flow</h3>
-            <p>A product feature that enables private-party sellers to create car listings on <span class="project-link-inline company-link" data-href="https://www.cars.com">Cars.com</span>, a leading digital marketplace and solutions provider for the automotive industry that connects car shoppers with sellers.</p>
+            <p>Private sellers had no easy way to list their car on <span class="project-link-inline company-link" data-href="https://www.cars.com">Cars.com</span>. I designed the full listing flow that lets them create a listing and reach shoppers.</p>
             <span class="view-project"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>View Project</span>
           </div>
         </a>
@@ -299,7 +322,7 @@
           <div class="project-row-info">
             <div class="badge-row"><span class="ai-badge ai-badge--green">24% e-commerce conversion lift</span></div>
             <h3>Redesigning the checkout funnel</h3>
-            <p>I was tasked to create a responsive, aesthetically pleasing, and functional checkout funnel that would result in a better experience for the Club Wyndham members, one of <span class="project-link-inline company-link" data-href="https://www.wyndhamdestinations.com">Wyndham Destinations'</span> premier brands in its portfolio.</p>
+            <p>The Club Wyndham checkout looked dated and broke on mobile. I redesigned it as a responsive, easy to follow funnel for members.</p>
             <span class="view-project"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>View Project</span>
           </div>
         </a>
@@ -311,7 +334,7 @@
           <div class="project-row-info">
             <div class="badge-row"><span class="ai-badge ai-badge--green">Influenced the project's direction</span></div>
             <h3>Improving the customer chat experience</h3>
-            <p>I was tasked to fix the issues of the customer chat experience of <span class="project-link-inline company-link" data-href="https://www.benjaminmoore.com">Benjamin Moore</span>, an American manufacturer of premium and commercial paints, stains, and other architectural coatings.</p>
+            <p>Customers were mostly talking to a bot instead of a person. I argued for routing them to live agents first, and improved the chat experience for <span class="project-link-inline company-link" data-href="https://www.benjaminmoore.com">Benjamin Moore</span>.</p>
             <span class="view-project"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>View Project</span>
           </div>
         </a>
@@ -322,7 +345,7 @@
           </div>
           <div class="project-row-info">
             <h3>Redesigning the sell index page for mobile apps</h3>
-            <p>I was tasked to redesign the sell index page for mobile apps (iOS and Android) to introduce the Instant Offer feature as an option for car sellers.</p>
+            <p>I redesigned the sell index page in the Cars.com iOS and Android apps to introduce Instant Offer as an option for car sellers.</p>
             <span class="view-project"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>View Project</span>
           </div>
         </a>
@@ -332,6 +355,7 @@
             <img src="images/whatch/Whatch+app+-+Cover.png" alt="Whatch App" />
           </div>
           <div class="project-row-info">
+            <div class="badge-row"><span class="ai-badge ai-badge--gray">Concept</span></div>
             <h3>The mobile app that will help you decide what to watch</h3>
             <p>A concept app that helps users discover what to watch next by matching their mood, genre preferences, and streaming services, cutting through choice paralysis with a swipe-based decision engine.</p>
             <span class="view-project"><svg class="btn-arrow" width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3431 0.92888L17.7071 7.29284C18.0976 7.68336 18.0976 8.31653 17.7071 8.70705L11.3431 15.071C10.9526 15.4615 10.3195 15.4615 9.92893 15.071C9.53841 14.6805 9.53841 14.0473 9.92893 13.6568L14.5858 8.99995H1C0.447715 8.99995 0 8.55223 0 7.99995C0 7.44766 0.447715 6.99995 1 6.99995L14.5858 6.99995L9.92893 2.34309C9.53841 1.95257 9.53841 1.3194 9.92893 0.92888C10.3195 0.538355 10.9526 0.538355 11.3431 0.92888Z" fill="currentColor"></path></svg>View Project</span>
@@ -692,6 +716,38 @@
         if (e.key === 'Escape' && lb.style.display === 'flex') closeLB();
       });
     })();
+  </script>
+
+  <script>
+(function () {
+  function slider(container, sel) {
+    if (!container) return;
+    var s = document.createElement('span');
+    s.className = 'tab-slider no-anim';
+    s.setAttribute('aria-hidden', 'true');
+    container.insertBefore(s, container.firstChild);
+    var first = true;
+    function place(animate) {
+      var a = container.querySelector(sel + '.active');
+      if (!a || !a.offsetWidth) return;
+      if (!animate) s.classList.add('no-anim');
+      s.style.width = a.offsetWidth + 'px';
+      s.style.height = a.offsetHeight + 'px';
+      s.style.transform = 'translate(' + a.offsetLeft + 'px,' + a.offsetTop + 'px)';
+      s.classList.add('ready');
+      if (!animate) { void s.offsetWidth; requestAnimationFrame(function () { s.classList.remove('no-anim'); }); }
+      if (animate && a.scrollIntoView && container.scrollWidth > container.clientWidth) { try { a.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+    }
+    var mo = new MutationObserver(function () { place(true); });
+    Array.prototype.forEach.call(container.querySelectorAll(sel), function (t) { mo.observe(t, { attributes: true, attributeFilter: ['class'] }); });
+    if (window.ResizeObserver) new ResizeObserver(function () { place(false); }).observe(container);
+    window.addEventListener('resize', function () { place(false); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(false); });
+    place(false);
+  }
+  slider(document.querySelector('.work-tabs'), '.work-tab');
+  slider(document.querySelector('.photo-tabs-inner'), '.photo-tab-inner');
+})();
   </script>
 </body>
 </html>
