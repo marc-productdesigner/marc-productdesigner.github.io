@@ -2427,7 +2427,9 @@ html.ai-anim .badge-row .ai-badge.ai-in::after { animation: badgeGlimmer 1s ease
 
 /* Badge animation plays once. After it finishes the badge is frozen, so hovering never replays it. */
 html.ai-anim .ai-badge.ai-done { animation: none !important; opacity: 1 !important; transform: none !important; }
-html.ai-anim .ai-badge.ai-done::after { animation: none !important; opacity: 0 !important; }
+html.ai-anim .ai-badge.ai-done::after { animation: none !important; }
+/* Hover replays only the white shimmer (the badge itself never moves or fades) */
+html.ai-anim .badge-row .ai-badge.ai-done:hover::after { animation: badgeGlimmer 0.9s ease-in-out 1 both !important; }
 .ai-badge, .ai-badge:hover { cursor: inherit; }
 
 /* Badges: fade-up entrance plus one shimmer when first seen; frozen afterwards (ai-done) so hover never replays it. */
