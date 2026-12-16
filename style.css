@@ -2438,3 +2438,11 @@ html.ai-anim .badge-row .ai-badge.ai-done:hover::after { animation: badgeGlimmer
 @media (max-width: 768px) {
   .hero-ctas { display: none; }
 }
+
+/* Hero: equal space above (nav to greeting) and below (last line to the Featured work divider) */
+.hero { padding-top: 80px; }
+.hero:has(+ .projects-section) { padding-bottom: 49px; }
+@media (max-width: 900px) {
+  .hero { padding-top: 75px; }
+  .hero:has(+ .projects-section) { padding-bottom: 36px; }
+}
