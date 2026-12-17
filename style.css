@@ -2114,19 +2114,21 @@ html.ai-anim .ai-badge.ai-in::after { animation: aiBadgeShimmer 0.9s ease-in-out
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--black);
+  color: #fff;
   padding: 14px 28px;
-  border: 1px solid var(--black);
+  border: 1px solid #3b6ef0;
   border-radius: 60px;
-  background: transparent;
-  transition: background 0.3s cubic-bezier(0.215, 0.61, 0.355, 1), color 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
+  background: #3b6ef0;
+  transition: background 0.3s cubic-bezier(0.215, 0.61, 0.355, 1), border-color 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 .more-work-btn .btn-arrow {
   transform: rotate(-45deg);
   transition: transform 0.2s cubic-bezier(0.215, 0.61, 0.355, 1);
   flex-shrink: 0;
 }
-.more-work-btn:hover { background: var(--black); color: var(--bg); }
+.more-work-btn:hover { background: #2f5ed4; border-color: #2f5ed4; }
+body.dark .more-work-btn { color: #141413; background: #82bcff; border-color: #82bcff; }
+body.dark .more-work-btn:hover { background: #aad4ff; border-color: #aad4ff; }
 .more-work-btn:hover .btn-arrow { transform: rotate(0deg); }
 @media (max-width: 768px) { .more-work { padding-top: 8px; } }
 
