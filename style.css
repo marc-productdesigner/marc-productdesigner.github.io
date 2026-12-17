@@ -2446,3 +2446,26 @@ html.ai-anim .badge-row .ai-badge.ai-done:hover::after { animation: badgeGlimmer
   .hero { padding-top: 75px; }
   .hero:has(+ .projects-section) { padding-bottom: 36px; }
 }
+
+/* Mobile: keep the hero greeting (e.g. "Good Afternoon. I'm Marc, a product designer") on one line */
+@media (max-width: 768px) {
+  .hero-greeting {
+    white-space: nowrap;
+    margin-left: -16px;
+    margin-right: -16px;
+    font-size: min(1.05rem, calc((100vw - 48px) / 22));
+  }
+}
+
+/* Hero "Ask about me" button: AI sparkle in front, animates on hover */
+.hero-learn-more .ai-star { width: 16px; height: 16px; flex-shrink: 0; transition: transform .35s cubic-bezier(.2,.9,.3,1.2), filter .3s ease; }
+.hero-learn-more .ai-star .s1,
+.hero-learn-more .ai-star .s2 { transform-box: fill-box; transform-origin: center; }
+.hero-learn-more:hover .ai-star { transform: rotate(18deg) scale(1.15); filter: drop-shadow(0 0 5px var(--ai-b)); }
+.hero-learn-more:hover .ai-star .s1 { animation: aiSparkleBig .7s ease-in-out; }
+.hero-learn-more:hover .ai-star .s2 { animation: aiSparkleSmall .7s ease-in-out .08s; }
+@keyframes aiSparkleBig { 0% { transform: scale(1) rotate(0); } 40% { transform: scale(1.3) rotate(-14deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes aiSparkleSmall { 0% { transform: scale(1) rotate(0); } 40% { transform: scale(1.6) rotate(20deg); } 100% { transform: scale(1) rotate(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-learn-more:hover .ai-star, .hero-learn-more:hover .ai-star .s1, .hero-learn-more:hover .ai-star .s2 { animation: none; transform: none; filter: none; }
+}

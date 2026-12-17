@@ -60,9 +60,9 @@
     <li><a href="work.html"${isWorkActive ? ' class="active"' : ''}>Work</a></li>
     <li><a href="about.html"${isActive('about.html')}>About</a></li>
     <li><a href="resume.html"${isActive('resume.html')}>Resume</a></li>
-    <li><a href="chat.html" class="nav-chat"><span class="nc-t">Chat</span>${aiStar}</a></li>
+    <li><a href="chat.html" class="nav-chat">${aiStar}<span class="nc-t">Chat</span></a></li>
   </ul>
-  <a href="chat.html" class="nav-chat nav-chat-pill" aria-label="Chat with Milo, Marc's AI assistant"><span class="nc-t">Chat</span>${aiStar}</a>
+  <a href="chat.html" class="nav-chat nav-chat-pill" aria-label="Chat with Milo, Marc's AI assistant">${aiStar}<span class="nc-t">Chat</span></a>
   <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode" onclick="window.__toggleDark()">
     <span id="darkToggleIcon">${themeIcon("tm-d", initMoon)}</span>
     <span id="darkToggleLabel">${initLabel}</span>
