@@ -232,3 +232,19 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+// Owner mode indicator: shown only in a browser marked as mine (opened once with ?me=1), so I can see tracking is off there
+(function () {
+  function show() {
+    try {
+      if (localStorage.getItem('_owner') !== '1') return;
+      if (document.getElementById('ownerPill')) return;
+      var p = document.createElement('div');
+      p.id = 'ownerPill';
+      p.textContent = 'Owner mode: my visits are not counted';
+      p.style.cssText = 'position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;background:rgba(26,26,26,.88);color:#fff;font:600 11px/1 system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:999px;letter-spacing:.01em;opacity:.92;max-width:calc(100vw - 24px);white-space:nowrap';
+      document.body.appendChild(p);
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+})();
