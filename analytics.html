@@ -324,6 +324,8 @@
   const SUPABASE_KEY = 'sb_publishable_LdH4UHznTdm6dcs8g6UcTw_Lm1MR23j';
   const PASSWORD = 'demo';
   let allData = [], currentFilter = 'all', currentDateFilter = 'all', hideMe = true;
+  // Opening the dashboard marks this browser as mine, so its own visits are not logged
+  try { localStorage.setItem('_owner', '1'); } catch (e) {}
 
   if (sessionStorage.getItem('analytics_auth') === '1') showDashboard();
 
@@ -412,9 +414,18 @@
     return d.getFullYear() === yest.getFullYear() && d.getMonth() === yest.getMonth() && d.getDate() === yest.getDate();
   }
 
+  // My visits: a row is mine if its city is one of mine, or if any row in the same visit (session_id) is.
+  // Click events (chat clicks, entry buttons) often have no city, so they are matched through their visit.
+  const MY_CITIES = ['rahway','edison','metuchen','woodbridge','linden','union','clark'];
+  function isMyCity(r) { return !!(r.city && MY_CITIES.includes(String(r.city).toLowerCase())); }
+  function hideOwn(data) {
+    const mine = new Set();
+    data.forEach(r => { if (r.session_id && isMyCity(r)) mine.add(r.session_id); });
+    return data.filter(r => !(isMyCity(r) || (r.session_id && mine.has(r.session_id))));
+  }
+
   function getFiltered(data) {
-    const MY_CITIES = ['rahway','edison','metuchen','woodbridge','linden','union','clark'];
-    let d = hideMe ? data.filter(r => !(r.city && MY_CITIES.includes(r.city.toLowerCase()))) : data;
+    let d = hideMe ? hideOwn(data) : data;
     // Date filter
     if (currentDateFilter === 'today') d = d.filter(r => isToday(r.created_at));
     else if (currentDateFilter === 'yesterday') d = d.filter(r => isYesterday(r.created_at));
@@ -525,7 +536,7 @@
   }
 
   function updateDateCounts(data) {
-    const base = hideMe ? data.filter(r => !(r.city && r.city.toLowerCase().includes('rahway'))) : data;
+    const base = hideMe ? hideOwn(data) : data;
     const todayCount = base.filter(r => isToday(r.created_at)).length;
     const yesterdayCount = base.filter(r => isYesterday(r.created_at)).length;
     document.getElementById('dateCountAll').textContent = base.length;
